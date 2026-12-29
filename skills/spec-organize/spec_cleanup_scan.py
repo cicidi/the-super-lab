@@ -44,6 +44,7 @@ STOP = set(" \t\r\n()<>[]{}\"'`|*,;:!?#=，。、；：！？（）《》「」�
 WHOLE, PART, DUP, MOVE, MAYBE = "整份可删", "部分清理", "重复", "先搬再清", "可能被引用"
 COLUMNS = ("类别", "路径", "大小", "最后改动", "为什么", "引用", "引用校验", "提到它的那句话", "建议", "保留", "校验和", "内容已读", "确认")
 NO_TRACKER = "没有查 tracker"
+NO_FOLDER = "还没有这个文件夹"
 OWN = "spec-cleanup"
 OWN_LABEL = f"feature:{OWN}"  # this feature's own issues name the candidates; that is no reason to keep them
 
@@ -210,11 +211,14 @@ def tracker_name(repo: Path) -> str | None:
     try:
         with redirect_stdout(said):
             found = store.open_tracker(OWN)
-            # walter-worker does not read AGENTS.local.md yet; a line there that names another tracker leaves it open which one counts.
-            if re.search(r"(?m)^tracker:", read_text(repo / "AGENTS.local.md") or ""):
+            # walter-worker does not read AGENTS.local.md yet, skips a line with text after the value, and puts its own settings
+            # above some lines. When the first line names another tracker than its answer, it is not certain which one counts.
+            files = (*store.private_files(repo), Path.home() / ".claude/CLAUDE.md")
+            if any(re.search(r"(?m)^tracker:[ \t]*\S", store._COMMENT.sub("", store.without_fences(read_text(f) or ""))) for f in files):
                 line = store._from_line(repo)
                 if line["kind"] != ("github" if found.repo else "local") or found.repo and store.GitHub(line["repo"], "", "").repo != found.repo:
-                    sys.exit("The `tracker:` line of AGENTS.local.md names another tracker than `ww tracker resolve`.")
+                    sys.exit(f"`ww tracker resolve` answers {found.repo or 'local files'}, but the first `tracker:` line of AGENTS.local.md, "
+                             f"CLAUDE.local.md and ~/.claude/CLAUDE.md says {line['kind']} {line['repo']}. Name the right one with --tracker.")
         # Local files also stand in for a GitHub tracker that was refused or not found; then something is said about it.
         if not found.repo and any(not line.startswith("Warning: ") for line in said.getvalue().splitlines()):
             return None
@@ -227,28 +231,28 @@ def tracker_name(repo: Path) -> str | None:
         print(said.getvalue(), end="", file=sys.stderr)
 
 
-def local_issues(folder: Path) -> list[tuple[str, str]] | None:
-    """[(name, text)] of the open tickets, briefs and maps of a local tracker, each a file that holds its comments; None when it cannot be read."""
+def local_issues(folder: Path) -> list[tuple[str, str]]:
+    """[(name, text)] of the open tickets, briefs and maps of a local tracker, each a file that holds its comments.
+    An OSError says that something in it cannot be read."""
     def stop(error: OSError):
         raise error
-    if not folder.parent.is_dir():  # walter-worker's own folder; without a ticket yet, only the one below it is missing
-        return None
     texts = []
-    try:
-        for at, dirs, names in os.walk(folder, onerror=stop, followlinks=True) if folder.exists() else ():
-            if Path(at) == folder:
-                dirs[:] = [d for d in dirs if d != OWN]
-            for path in [Path(at) / name for name in sorted(names) if name.endswith(".md")]:
-                text = path.read_text(encoding="utf-8", errors="replace")
-                if not re.search(r"(?m)^Status:[ \t]*(?:done|resolved|out-of-scope)\b", "".join(text.split("\n\n")[1:2])):
-                    texts.append((f"issue {path.relative_to(folder).as_posix()}", text))
-    except OSError:
-        return None
+    for at, dirs, names in os.walk(folder, onerror=stop, followlinks=True):
+        if Path(at) == folder:
+            dirs[:] = [d for d in dirs if d != OWN]
+        for path in [Path(at) / name for name in sorted(names)]:
+            path.stat()  # a link that leads nowhere stands among the files, also when it stood for a folder
+            if path.suffix != ".md":
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            if not re.search(r"(?m)^Status:[ \t]*(?:done|resolved|out-of-scope)\b", "".join(text.split("\n\n")[1:2])):
+                texts.append((f"issue {path.relative_to(folder).as_posix()}", text))
     return texts
 
 
-def load_issues(tracker: str | None, issues_file: Path | None) -> tuple[list[tuple[str, str]], str] | None:
-    """([(name, text of one open issue with its comments)], a line for the list); None when unreachable."""
+def load_issues(tracker: str | None, issues_file: Path | None, may_lack: bool = False) -> tuple[list[tuple[str, str]], str] | None:
+    """([(name, text of one open issue with its comments)], a line for the list); None when unreachable, and why is said on stderr.
+    `may_lack`: walter-worker names this folder, so when it is not there, no ticket was made yet."""
     if issues_file:
         data = [i for i in json.loads(issues_file.read_text(encoding="utf-8")) if i.get("state", "open").lower() == "open"]
         where = str(issues_file)
@@ -256,14 +260,23 @@ def load_issues(tracker: str | None, issues_file: Path | None) -> tuple[list[tup
         if not tracker:
             return None
         if os.path.isabs(tracker):
-            found = local_issues(Path(tracker))
-            return None if found is None else (found, f"{tracker}，读了 {len(found)} 个没有关闭的 issue")
+            folder = Path(tracker)
+            try:
+                if may_lack and folder.parent.is_dir() and not folder.is_symlink() and not folder.exists():
+                    return [], f"{tracker}，读了 0 个没有关闭的 issue（{NO_FOLDER}）"
+                found = local_issues(folder)
+            except OSError as why:
+                print(f"读不了本地的 tracker：{why}", file=sys.stderr)
+                return None
+            return found, f"{tracker}，读了 {len(found)} 个没有关闭的 issue"
         try:
             pages = [json.loads(subprocess.run(
                 ["gh", "api", "--paginate", "--slurp", f"repos/{tracker}/{what}"],
                 capture_output=True, check=True, timeout=300).stdout)
                 for what in ("issues?state=open&per_page=100", "issues/comments?per_page=100")]
-        except (OSError, subprocess.SubprocessError, ValueError):
+        except (OSError, subprocess.SubprocessError, ValueError) as why:
+            said = (getattr(why, "stderr", None) or b"").decode("utf-8", "replace").strip()
+            print(f"gh 没有给出 {tracker} 的 issue：{said or why}", file=sys.stderr)
             return None
         data = [i for page in pages[0] for i in page]
         by_number: dict[int, list] = {}
@@ -746,7 +759,7 @@ def render(root: Path, tracker: str | None, rows, similar, folder_files, now: da
 def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None) -> list[Path]:
     repo = Path(git(repo, "rev-parse", "--show-toplevel").strip())
     checkouts = [Checkout(p, i == 0) for i, p in enumerate(worktrees(repo))]
-    issues = load_issues(None if issues_file else tracker or tracker_name(checkouts[0].root), issues_file)
+    issues = load_issues(None if issues_file else tracker or tracker_name(checkouts[0].root), issues_file, may_lack=not tracker)
     refs = Refs(checkouts, issues[0] if issues else [])
     now, written = datetime.now(), []
     for co in checkouts:

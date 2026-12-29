@@ -578,6 +578,90 @@ def test_a_local_tracker_that_is_gone_or_cannot_be_read_is_refused(repo):
     assert "查不到 tracker" in apply_alone(target, env) and here(repo, "raw/a.md")
 
 
+@pytest.mark.parametrize("status", ["open", "done"])
+@pytest.mark.parametrize("left", ["nothing", "a dangling link"])
+def test_a_ticket_folder_that_went_away_after_the_scan(repo, status, left):
+    env = machine(repo)
+    ticket(repo, "issues/TICKET-01-x", f"# x\n\nStatus: {status}\n\nnothing\n")
+    target, _ = scan_alone(repo, env)
+    confirm(target, "raw/a.md")
+    folder = repo.parent / "home/.ww/tracker"
+    folder.rename(repo.parent / "home/moved")
+    if left != "nothing":
+        folder.symlink_to(repo.parent / "home/gone")
+    assert "查不到 tracker" in apply_alone(target, env) and here(repo, "raw/a.md")
+
+
+@pytest.mark.parametrize("link", [".ww/tracker", ".ww/tracker/demo"])
+def test_a_dangling_link_is_no_empty_tracker(repo, link):
+    env = machine(repo)
+    path = repo.parent / "home" / link
+    path.parent.mkdir(exist_ok=True)
+    path.symlink_to(repo.parent / "gone")
+    target, said = scan_alone(repo, env)
+    assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8") and str(path) in said
+
+
+def test_a_folder_named_by_hand_must_be_there(repo):
+    env = machine(repo)
+    target = scan(repo, "--tracker", f"{repo.parent}/home/.ww/trakcer", env=env)
+    assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8")
+    ticket(repo, "issues/TICKET-01-x", "# x\n\nStatus: open\n\nnothing\n")
+    odd = repo.parent / "home/票，据"  # the sign that ends the name of the tracker in the list
+    (repo.parent / "home/.ww/tracker").rename(odd)
+    target = scan(repo, "--tracker", str(odd), env=env)
+    confirm(target, "raw/a.md")
+    out = apply_alone(target, env)
+    assert not here(repo, "raw/a.md"), out
+
+
+def test_an_empty_tracker_that_is_not_the_one_of_walter_worker_any_more(repo):
+    """The list was made before the first ticket; since then walter-worker sends tickets to GitHub."""
+    env = machine(repo)
+    target, _ = scan_alone(repo, env)
+    confirm(target, "raw/a.md")
+    machine(repo, OPTION)
+    assert "查不到 tracker" in apply_alone(target, env) and here(repo, "raw/a.md")
+
+
+@pytest.mark.parametrize("file", ["repo/AGENTS.local.md", "repo/CLAUDE.local.md", "home/.claude/CLAUDE.md"])
+@pytest.mark.parametrize("settings", ["", "options:\n  tracker_repo: some/other\n"])
+def test_a_line_that_walter_worker_does_not_follow(repo, file, settings):
+    """The real ww skips a line with text after the value, and answers as if there were none."""
+    env = machine(repo, settings)
+    put(repo.parent, file, "tracker: github:mine/tracker (private)\n")
+    target, said = scan_alone(repo, env)
+    assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8") and "`tracker:` line" in said
+    confirm(target, "raw/a.md")
+    assert "没有查 tracker" in apply_alone(target, env) and here(repo, "raw/a.md")
+
+
+@pytest.mark.parametrize("settings", ["", OPTION])
+def test_an_example_of_a_line_names_no_tracker(repo, settings):
+    env = machine(repo, settings)
+    put(repo, "AGENTS.local.md", "```\ntracker: github:some/example\n```\n")
+    assert "，读了 0 个" in scan_alone(repo, env)[0].read_text(encoding="utf-8")
+
+
+def test_the_warning_that_local_tickets_are_not_shared_is_no_doubt(repo):
+    env = machine(repo)
+    put(repo, "docs/features/spec-driven-development/x.txt", "x\n")
+    target, said = scan_alone(repo, env)
+    assert "Warning: " in said and "，读了 0 个" in target.read_text(encoding="utf-8")
+
+
+def test_an_issues_file_asks_no_tracker(repo):
+    env = machine(repo, OPTION)
+    scan(repo, env=env)
+    assert not (repo.parent / "home/asked").exists()
+
+
+def test_the_reason_is_said_when_github_gives_no_issues(repo):
+    env = machine(repo, OPTION, issues="not json")
+    target, said = scan_alone(repo, env)
+    assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8") and "mine/tracker 的 issue" in said
+
+
 @pytest.mark.parametrize("why, settings, local_file", [
     ("gh is not logged in", {"settings": OPTION, "message": "gh is not logged in, so tracker items stay here"}, ""),
     ("gave no answer", {"ww": False}, ""),

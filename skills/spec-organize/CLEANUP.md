@@ -72,7 +72,8 @@ PROTECTED block never comes onto the list.
    ```
 
    It asks the tracker named at the top of the list again. This is the same for GitHub
-   and for local files, and needs no option. When it cannot, it refuses the whole list.
+   and for local files, and needs no option. When it cannot, also because the folder of
+   local tickets is gone, it refuses the whole list.
 
 Leave the cells `引用`, `引用校验` and `校验和` as they are: the second script compares
 them. A list is valid for 7 days. A file that changed, or whose citations are not
