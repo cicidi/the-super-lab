@@ -772,6 +772,21 @@ def test_a_linked_checkout_whose_tracker_is_read_too(repo, main, side, scanned):
     assert all("没有查 tracker" not in p.read_text(encoding="utf-8").split("## 候选")[0] for p in lists), said
 
 
+@pytest.mark.parametrize("ww, main, side, certain", [
+    ("missing", "github:mine/tracker", "", True), ("broken", "github:mine/tracker", "", False),
+    ("missing", "github:mine/tracker", "github:some/other", False), ("missing", "local", "", False)])
+def test_a_linked_checkout_without_a_line_and_without_walter_worker(repo, ww, main, side, certain):
+    """Without walter-worker nothing but a line names a tracker. When it is there and gives no answer, its settings may."""
+    env = machine(repo, ww=False)
+    if ww == "broken":
+        put(repo.parent, "bin/ww", "#!/bin/sh\nexit 1\n").chmod(0o755)
+    put(repo, "CLAUDE.local.md", f"tracker: {main}\n")
+    if side:
+        put(repo.parent / "side", "CLAUDE.local.md", f"tracker: {side}\n")
+    target, said = scan_alone(repo, env)
+    assert ("- tracker：没有查 tracker" not in target.read_text(encoding="utf-8")) == certain, said
+
+
 def asked(repo):
     """What gh was asked since the last time."""
     log = repo.parent / "home/asked"

@@ -231,10 +231,11 @@ def github_allowed(checkouts: tuple[Path, ...]) -> bool:
     return bool(store)
 
 
-def tracker_name(repo: Path, asked_in: Path | None = None) -> str | None:
+def tracker_name(repo: Path, asked_in: Path | None = None, beside_github: bool = False) -> str | None:
     """The tracker spec-ticket works with in this checkout (DSGN-D): owner/repo, or the folder of the local tickets.
     None when it cannot be reached or is not certain; why is said on stderr. `asked_in`: the checkout that is cleaned,
-    when it is another one of the same repository; an `offline:` line there counts too."""
+    when it is another one of the same repository; an `offline:` line there counts too. `beside_github`: this is a linked
+    checkout and the main one is on GitHub, so the local tickets are read anyway."""
     store, here, said, project = spec_ticket(), Path.cwd(), io.StringIO(), os.environ.get("CLAUDE_PROJECT_DIR")
     if not store:
         return None
@@ -250,8 +251,9 @@ def tracker_name(repo: Path, asked_in: Path | None = None) -> str | None:
             found = store.open_tracker(OWN)
             # walter-worker does not read AGENTS.local.md yet and skips a line with text after the value. A line that it would have
             # taken before the place its answer comes from, and that names another tracker, was not read: then nothing is certain.
+            asked = store.run("ww", "tracker", "resolve", "--project", str(repo))
             try:
-                source = json.loads(store.run("ww", "tracker", "resolve", "--project", str(repo)).stdout).get("source")
+                source = json.loads(asked.stdout).get("source")
             except (ValueError, AttributeError):
                 source = None
             files = (*store.private_files(repo), Path.home() / ".claude/CLAUDE.md")
@@ -269,7 +271,9 @@ def tracker_name(repo: Path, asked_in: Path | None = None) -> str | None:
                     sys.exit(f"`ww tracker resolve` answers {found.repo or 'local files'}, but the first `tracker:` line of AGENTS.local.md, "
                              f"CLAUDE.local.md and ~/.claude/CLAUDE.md says {line['kind']} {line['repo']}. Name the right one with --tracker.")
         # Local files also stand in for a GitHub tracker that was refused or not found; then something is said about it.
-        if not found.repo and any(not line.startswith("Warning: ") for line in said.getvalue().splitlines()):
+        # Beside GitHub it is enough that no line names a tracker, when walter-worker, which could name one, is not installed.
+        known = ("Warning: ", "`ww tracker resolve` gave no answer") if beside_github and asked.returncode == 127 else "Warning: "
+        if not found.repo and any(not line.startswith(known) for line in said.getvalue().splitlines()):
             return None
         return found.repo or str(found.dir.parent)
     except SystemExit as why:
@@ -830,7 +834,7 @@ def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None
     # The issues are those of the main checkout's tracker. A linked checkout may name another one, whose issues nobody read.
     unread = False
     for co in checkouts[1:] if issues and not by_hand else ():
-        own = tracker_name(co.root)
+        own = tracker_name(co.root, beside_github=not os.path.isabs(name))
         if own not in (name, str(kept_here())):
             unread = True
             print(f"{co.root} 的 tracker 是 {own or '不能确定的'}，主工作目录的是 {name}，只读了后一个；"
