@@ -240,7 +240,7 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
         raise Refused("清单开头没有生成时间") from None
     if age.days >= LIST_DAYS or age.total_seconds() < 0:
         raise Refused(f"清单过期了（有效期 {LIST_DAYS} 天），请重新扫描")
-    tracker = header.get("tracker", scan.NO_TRACKER).split("，")[0]
+    tracker = header.get("tracker", scan.NO_TRACKER).rsplit("，", 1)[0]
     if tracker == scan.NO_TRACKER:
         raise Refused("清单写着没有查 tracker")
     if issues_file and str(issues_file) != tracker:

@@ -35,9 +35,13 @@ PROTECTED block never comes onto the list.
 ## Steps
 
 1. **Scan.** `python3 <folder of this file>/spec_cleanup_scan.py <repo>`. It only
-   reads. It prints the path of one list for each worktree. When a list says
-   `没有查 tracker`, log in with `gh` or pass `--tracker <owner>/<repo>`, then
-   scan again: such a list cannot be used.
+   reads. It prints the path of one list for each worktree. It asks the tracker that
+   spec-ticket works with, on GitHub or in local files; nothing has to be set for it.
+   When a list says `没有查 tracker`, it cannot be used, and the scan has printed why.
+   Repair that, for example log in with `gh`, or name the tracker, then scan again:
+   `--tracker <owner>/<repo>`, or `--tracker <folder>` for local files (`~/.ww/tracker`).
+   Name the local folder only when the user says that the tickets are there, never
+   because GitHub cannot be reached.
 2. **Read every text file on the list** whose `内容已读` cell is empty: the rows
    nobody has confirmed too, because the user needs to know what is in them before
    deciding. For a folder row, read the text files in it. Look for conclusions and
@@ -66,6 +70,9 @@ PROTECTED block never comes onto the list.
    python3 <folder of this file>/spec_cleanup_apply.py <list> --dry-run
    python3 <folder of this file>/spec_cleanup_apply.py <list>
    ```
+
+   It asks the tracker named at the top of the list again. This is the same for GitHub
+   and for local files, and needs no option. When it cannot, it refuses the whole list.
 
 Leave the cells `引用`, `引用校验` and `校验和` as they are: the second script compares
 them. A list is valid for 7 days. A file that changed, or whose citations are not

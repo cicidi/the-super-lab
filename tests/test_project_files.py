@@ -31,7 +31,9 @@ CASES = [
 
 @pytest.fixture
 def project(world):  # noqa: F811
-    """Put exactly these private files into the checkout."""
+    """Put exactly these private files into the checkout. walter-worker gives no answer, so they decide about the tracker."""
+    world.set(world.ww_file, tracker=None)
+
     def put(files: dict) -> Path:
         (world.repo / OLD).unlink()
         for name, text in files.items():
