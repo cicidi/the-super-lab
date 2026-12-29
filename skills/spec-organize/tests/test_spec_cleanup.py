@@ -756,10 +756,12 @@ def two_trackers(repo, main, side, scanned):
 @pytest.mark.parametrize("scanned", ["repo", "side"])
 def test_a_linked_checkout_with_another_tracker(repo, main, side, scanned):
     env, (of_main, of_side), said = two_trackers(repo, main, side, scanned)
-    assert "- tracker：没有查 tracker" in of_side.read_text(encoding="utf-8") and "mine/tracker" in said
-    # What was asked for the main checkout holds for its own list, unless the other tracker is the one of the checkout that was scanned.
-    assert ("- tracker：没有查 tracker" in of_main.read_text(encoding="utf-8")) == (scanned == "side")
-    assert "没有查 tracker" in apply_alone(of_side, env) and here(repo.parent / "side", "raw/own.md")  # TST-AS
+    assert "mine/tracker" in said and (main.removeprefix("github:") if "/" in main else "home/.ww/tracker") in said and "--tracker" in said
+    confirm(of_main, "raw/a.md", 内容已读="没有未进 spec 的结论")
+    for target in (of_main, of_side):
+        assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8")
+        assert "没有查 tracker" in apply_alone(target, env)
+    assert here(repo, "raw/a.md") and here(repo.parent / "side", "raw/own.md")  # TST-AS
 
 
 @pytest.mark.parametrize("scanned", ["repo", "side"])

@@ -37,8 +37,8 @@ PROTECTED block never comes onto the list.
 1. **Scan.** `python3 <folder of this file>/spec_cleanup_scan.py <repo>`. It only
    reads. It prints the path of one list for each worktree. It asks the tracker that
    spec-ticket works with in the main checkout, on GitHub or in local files; nothing has
-   to be set for it. Next to GitHub it reads the tickets that stayed on this machine. A
-   linked checkout that names another tracker gets a list that cannot be used.
+   to be set for it. Next to GitHub it reads the tickets that stayed on this machine.
+   When a linked checkout names another tracker, no list of the scan can be used.
    When a list says `没有查 tracker`, it cannot be used, and the scan has printed why.
    Repair that, for example log in with `gh`, or name the tracker, then scan again:
    `--tracker <owner>/<repo>`, or `--tracker <folder>` for local files (`~/.ww/tracker`).

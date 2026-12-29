@@ -828,16 +828,16 @@ def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None
     name = tracker or (None if issues_file else tracker_name(main, repo))
     issues = load_issues(name, issues_file, (repo, main), may_lack=not tracker)
     # The issues are those of the main checkout's tracker. A linked checkout may name another one, whose issues nobody read.
-    others = []
+    unread = False
     for co in checkouts[1:] if issues and not by_hand else ():
         own = tracker_name(co.root)
         if own not in (name, str(kept_here())):
-            others.append(co.root)
+            unread = True
             print(f"{co.root} 的 tracker 是 {own or '不能确定的'}，主工作目录的是 {name}，只读了后一个；"
                   "请用 --tracker 写明要查哪一个", file=sys.stderr)
-    if repo in others:
+    if unread:
         issues = None
-    refs =Refs(checkouts, issues[0] if issues else [])
+    refs = Refs(checkouts, issues[0] if issues else [])
     now, written = datetime.now(), []
     for co in checkouts:
         rows, similar, folder_files = classify(co, refs, now)
@@ -849,7 +849,7 @@ def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None
         target, n = folder / f"{now:%Y-%m-%d}-candidates.md", 2
         while target.exists():
             target, n = folder / f"{now:%Y-%m-%d}-{n}-candidates.md", n + 1
-        target.write_text(render(co.root, issues[1] if issues and co.root not in others else None, rows, similar, folder_files, now), encoding="utf-8")
+        target.write_text(render(co.root, issues and issues[1], rows, similar, folder_files, now), encoding="utf-8")
         written.append(target)
         print(f"{target}  候选 {len(rows)} 项")
         if subprocess.run(["git", "-C", str(co.root), "check-ignore", "-q", str(target)]).returncode:
