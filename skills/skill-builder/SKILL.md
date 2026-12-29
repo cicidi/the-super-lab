@@ -111,8 +111,9 @@ List current skills and ask what the user wants to do.
    behavior needs no spec change
 4. Draft the same change to SKILL.md, and add the `Spec:` line when it is
    missing, while preserving: no TBD/TODO, no emoji in body, description must
-   stay ≤1024 chars and start with "Use when", and a rule is written once and
-   cited (CONVENTIONS.md, Citing)
+   stay ≤1024 chars and start with "Use when" (a skill that is only read:
+   CONVENTIONS.md, Description rules), and a rule is written once and cited
+   (CONVENTIONS.md, Citing)
 5. Show the diff of the spec and of SKILL.md, and confirm before saving
    either. Not confirmed: save neither
 6. After saving, run the two checks of step 9 of the create workflow; fix every
