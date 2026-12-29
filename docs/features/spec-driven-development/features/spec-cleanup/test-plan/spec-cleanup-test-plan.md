@@ -42,6 +42,7 @@ last_verified: 2026-12-14
 测试仓库还有第二个工作目录，里面有一份没提交的文档，引用了 `raw/p.md`（旧，别处没有引用）。
 
 tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读它，测试不访问网络。要测“查不到 tracker”时，用一个总是失败的假 `gh` 命令。
+TST-AN 到 TST-AS 不给这个参数：它们用假的 `gh`、假的 `ww` 和一个临时的用户主目录。
 执行一组的用例开始之前，清单里文本文件的“内容已读”栏都已经填好，除非用例另外说明。
 
 脚本的用例都在 `skills/spec-organize/tests/test_spec_cleanup.py`。它还测了表里没有单列的情况：各种写引用的方式、不是 UTF-8 的文本、损坏的字节、网页用到的素材、等待输入时才出现的引用、同时运行两次、处理到一半出错、怪文件名。
@@ -93,6 +94,12 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | TST-AJ | 先进回收目录，能拿回来 | 确认 `raw/a.md` 后执行：它在回收目录里，校验和没变，日志写着位置；移回原处后和原来一样。裁剪 `raw/long.md` 之后，回收目录里有裁剪前的整份 | PRD-L | 通过 2026-12-14 |
 | TST-AK | 放满 30 天、再确认一次才真正删 | 回收目录里放一批 29 天前的和一批 31 天前的：只列出 31 天的那批；输入错的项数或者没有终端，都不删；输入对了，只有那批被删 | PRD-L、PRD-H | 通过 2026-12-14 |
 | TST-AM | 有受保护块的文件不清理 | 整份旧的、有引用的长文件、重复的两份、网页目录，里面都有受保护块：都不在清单里；只在句子里提到标记的照常列出；手改过校验和的清单行被跳过，文件还在 | PRD-H | 通过 2026-12-26 |
+| TST-AN | 只在 walter-worker 的设置 `tracker_repo` 里写了 tracker | 清单开头写着那个仓库；被它的 issue 引用的文件不在清单里；确认 `raw/a.md` 后不带 `--issues` 执行，它移走了 | PRD-C、PRD-H | 通过 2026-12-28 |
+| TST-AO | 默认的本地 tracker | 没完成的工单引用的文件不在清单里，完成了的不算；不带 `--issues` 执行，确认的文件移走，扫描后才被工单引用的跳过；文件夹读不了、扫描后不见了、是断掉的链接，或者 `--tracker` 写错时，整份拒绝 | PRD-C、PRD-H | 通过 2026-12-28 |
+| TST-AP | 不能确定 tracker 时不许删 | `ww` 没有答复、它附带提醒、是 Jira、`gh` 失败、三份文件之一的 `tracker:` 行写着另一个 tracker：清单都写“没有查 tracker”，执行时拒绝 | PRD-C、PRD-H | 通过 2026-12-28 |
+| TST-AQ | 不让联网时不问 GitHub | `offline:` 行在扫描前就有、扫描后才加、只在被扫描的那个工作目录里，或者用 `--tracker` 指定仓库：脚本都不调用 `gh`，写明原因，执行时拒绝；本地的 tracker 照常。真的 `ww` 自己可能会问 `gh`，这里用的是假的 | PRD-C、PRD-H | 通过 2026-12-28 |
+| TST-AR | tracker 是 GitHub，本地还留着工单 | 留下的工单引用的文件不在清单里；扫描后才被它引用的，执行时跳过；那个文件夹读不了或后来不见了，整份拒绝 | PRD-C、PRD-H | 通过 2026-12-28 |
+| TST-AS | 第二个工作目录写着另一个 tracker | 从哪一个扫描，两份清单都写“没有查 tracker”，执行时拒绝，文件还在；两边查到的一样，或者主工作目录的是 GitHub、它的是本地时，清单照常能用 | PRD-C、PRD-H | 通过 2026-12-28 |
 
 ### agent 的步骤和文字
 
@@ -109,7 +116,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 
 1. TST-A 到 TST-I、TST-Q、TST-Z 到 TST-AD、TST-AF、TST-AG、TST-AL：impl-plan 的 IMPL-A 做完就能跑。
 2. TST-R：IMPL-D 做完以后跑，和上一步谁先谁后都行。
-3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK、TST-AM：IMPL-B 做完以后跑。
+3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK、TST-AM 到 TST-AS：IMPL-B 做完以后跑。
 4. TST-O、TST-P、TST-AE：IMPL-C 做完以后跑。每个场景跑三次，人对照上表来判。
 5. TST-S：IMPL-E。它会真的删文件，所以排在前面的用例都通过之后。
 6. TST-T：IMPL-F 做完以后跑。
@@ -117,7 +124,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 ## Expected Pass Threshold
 
 - 除了 TST-O、TST-P、TST-S、TST-AE，其余用例都是脚本和文字的检查，必须全部通过。
-- TST-J、TST-L、TST-M、TST-U 到 TST-Z、TST-AH 到 TST-AK、TST-AM 不通过就是整体不通过：它们守的是“不误删”。
+- TST-J、TST-L、TST-M、TST-U 到 TST-Z、TST-AH 到 TST-AK、TST-AM 到 TST-AS 不通过就是整体不通过：它们守的是“不误删”。
 - TST-O、TST-P、TST-AE 是 agent 的行为，每个跑三次。TST-O 至少两次符合才算通过。TST-P 和 TST-AE 三次都必须符合：漏掉一条结论，或者 agent 替人删了文件，都找不回来。
 - TST-S 由用户确认结果。
 - “三次里对两次”是 agent 提的数字，用户还没有确认。
@@ -128,12 +135,12 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 |---|---|
 | PRD-A | TST-A；TST-AC |
 | PRD-B | TST-A；TST-E |
-| PRD-C | TST-B；TST-C；TST-D；TST-F；TST-H；TST-X；TST-AA；TST-AB；TST-AG |
+| PRD-C | TST-B；TST-C；TST-D；TST-F；TST-H；TST-X；TST-AA；TST-AB；TST-AG；TST-AN；TST-AO；TST-AP；TST-AQ；TST-AR；TST-AS |
 | PRD-D | TST-E；TST-I |
 | PRD-E | TST-O；TST-AD |
 | PRD-F | TST-P；TST-Y；TST-AD |
 | PRD-G | TST-G；TST-Q；TST-AF；TST-AI；TST-AL |
-| PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK；TST-AM |
+| PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK；TST-AM；TST-AN；TST-AO；TST-AP；TST-AQ；TST-AR；TST-AS |
 | PRD-I | TST-I；TST-T；TST-Z |
 | PRD-J | TST-R |
 | PRD-K | TST-S；TST-AC；TST-AG |
@@ -153,3 +160,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | 0.2.0 | 2026-12-26 | 新增 TST-AM：有受保护块的文件不清理 |
 | 0.3.0 | 2026-12-27 | TST-R：skill 的两处文字指向 `CLEANUP.md`，不再指向本 feature；改后重跑通过（design 的 DSGN-L，skill-factory 的 ARD-S） |
 | 0.3.1 | 2026-12-27 | 按 ARD-EK（SDD 的决定）删减：Test Assets 里 TST-O、TST-P、TST-AE 的运行经过缩成最近一次结果和一个已知的弱点；用例和测试仓库的文件表没有动；按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.4.0 | 2026-12-28 | 新增 TST-AN、TST-AO、TST-AP：tracker 从哪里来，不能确定时拒绝（the-super-lab #147） |
+| 0.5.0 | 2026-12-28 | TST-AO、TST-AP 加上审查找到的情况；新增 TST-AQ：不让联网时不问 GitHub（the-super-lab #147） |
+| 0.6.0 | 2026-12-28 | 新增 TST-AR、TST-AS：留在本地的工单，写着另一个 tracker 的工作目录（the-super-lab #147） |
+| 0.6.1 | 2026-12-28 | TST-AS：两份清单都拒绝；改正什么时候清单照常能用（the-super-lab #147） |

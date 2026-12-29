@@ -196,7 +196,12 @@ A changed draft is shown again. Without a yes, file nothing.
    gh issue create --repo {owner}/{repo} --title "$(cat "{dir}/title")" \
      --body-file "{dir}/body" --label "{labels}"
    ```
-   Without any label, leave `--label` out.
+   Without any label, leave `--label` out. A `gh` before 2.94.0 answers `unknown flag` to
+   `--blocked-by` and creates nothing; then create the issue without it and send GitHub's GraphQL
+   mutation `addBlockedBy` with the node ids of the two issues: `issueId` is the later one,
+   `blockingIssueId` is `<n>`. When only the link fails, the issue is there, though a newer `gh`
+   prints just an error: look for its title, tell the user which link is missing, and do not
+   create the issue again.
 4. Give the user the address of the issue, and stop. Do not claim it or start on it: that is for
    the one who picks it up. For a mistake of an AI agent, load `bug` to record the correction.
 

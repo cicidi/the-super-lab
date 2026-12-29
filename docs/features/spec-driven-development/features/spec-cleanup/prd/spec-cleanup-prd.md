@@ -66,7 +66,7 @@ spec 文档旁边有两类辅助材料：`raw/` 目录放原始材料（调研�
 - 限制：`raw/` 被 git 忽略，删除之后无法从 git 恢复，所以先放回收目录（PRD-L）。提交到 git 的 `research/` 文件删除后可以恢复。
 - 偏好：用户希望能推荐的由 agent 定，只把关键的问题留给用户（会话 8f2adb13）。
 - 时间：UNKNOWN，用户没有给期限。
-- 资源：查 tracker 里的 issue 要用 `gh` 命令行工具，并且已登录。
+- 资源：tracker 在 GitHub 上时，查 issue 要用 `gh` 命令行工具，并且已登录。
 - 工具：`git`、`gh`、Python 3。
 
 ## Change Log
@@ -81,3 +81,4 @@ spec 文档旁边有两类辅助材料：`raw/` 目录放原始材料（调研�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | 目标二不再抄“什么算被引用”，改成引用 PRD-C；Overview、目标一和 Out of Scope 的“自动删除”注明 PRD-B、PRD-H（SDD 的 ARD-EF） |
 | 0.1.2 | 2026-12-27 | 按 ARD-EK（SDD 的决定）删掉 User Stories：三条说的事在 Overview、PRD-B、PRD-F、PRD-H 和 Resources Needed 里都有；按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.1.3 | 2026-12-28 | Resources Needed：只有 tracker 在 GitHub 上时才要 `gh`（the-super-lab #147） |

@@ -29,7 +29,7 @@ last_verified: 2026-12-14
 
 **目标：** 写扫描脚本 `skills/spec-organize/spec_cleanup_scan.py`，只读。
 它接收仓库路径，按 design 的 [DSGN-B](../design/spec-cleanup-design.md) 找文件，按 [DSGN-C](../design/spec-cleanup-design.md) 算多旧，按 [DSGN-D](../design/spec-cleanup-design.md) 查引用（包括同名文件、目录和网页目录的规则；网页目录是装着导出的网页和它的样式、图片的目录），按 [DSGN-E](../design/spec-cleanup-design.md) 和 [DSGN-H](../design/spec-cleanup-design.md) 分类，按 [DSGN-I](../design/spec-cleanup-design.md) 写出清单。
-查 tracker 用 `gh`；读哪个仓库、读到哪里为止、查不到时怎么办，也按 [DSGN-D](../design/spec-cleanup-design.md)。
+GitHub 上的 tracker 用 `gh` 查；读哪个 tracker、读到哪里为止、查不到时怎么办，也按 [DSGN-D](../design/spec-cleanup-design.md)。
 
 **依赖：** 无。**挡住：** IMPL-B、IMPL-C、IMPL-E、IMPL-F。
 
@@ -118,3 +118,4 @@ the-super-lab 自己也扫一遍，包括每个工作目录；2026-12-14 只读�
 | 0.1.0 | 2026-12-26 | 开始用三段版本号（SDD 的 ARD-DN） |
 | 0.1.1 | 2026-12-27 | Global Constraints、IMPL-A、IMPL-B、IMPL-D、IMPL-E、IMPL-F 里抄的规则去掉，改成引用 design 的 DSGN-B 到 DSGN-F、DSGN-H 到 DSGN-L、DSGN-N 和 SDD 的 PRD-C（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.1.2 | 2026-12-27 | 按 ARD-EK（SDD 的决定）删减：IMPL-A 到 IMPL-D、IMPL-F 去掉动手时的提醒，IMPL-B 里哪些清单要拒绝的那句移到 design 的 DSGN-J，IMPL-E 去掉预览和试算的细节，Global Constraints 里重复 design 的话改成引用；状态、依赖和 Verify 没有动；按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.1.3 | 2026-12-28 | IMPL-A：tracker 不一定在 GitHub 上（the-super-lab #147） |
