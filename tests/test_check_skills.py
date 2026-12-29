@@ -39,6 +39,22 @@ def test_clean_method_file_passes_and_needs_no_frontmatter(tmp_path, capsys):
     assert "findings: 0" in capsys.readouterr().out
 
 
+def test_a_description_starts_with_use_when(tmp_path, capsys):
+    d = make(tmp_path, "# Method\n")
+    said = "frontmatter: description does not start with"
+    for wrong in ("Load this FIRST, whenever something is tested.", "Testing. Use when testing.",
+                  "Not an entry skill. Use demo-write."):  # only the skills in REFERENCE_ONLY may say this
+        (d / "SKILL.md").write_text(SKILL.replace("Use when testing.", wrong), encoding="utf-8")
+        assert check_skills.main([str(d)]) == 1, wrong
+        assert said in capsys.readouterr().out, wrong
+    d = d.rename(tmp_path / "spec-pipeline")
+    text = SKILL.replace("name: demo", "name: spec-pipeline")
+    for description, code in (("Not an entry skill. Use spec-write.", 0), ("Holds the standard. Not an entry skill.", 1)):
+        (d / "SKILL.md").write_text(text.replace("Use when testing.", description), encoding="utf-8")
+        assert check_skills.main([str(d)]) == code, description
+        assert (said in capsys.readouterr().out) == bool(code), description
+
+
 def test_a_conflict_left_by_a_merge_is_reported(tmp_path, capsys):
     # `update_imported_skills.py merge` records the new commit, so its `check` says nothing about the marks.
     d = make(tmp_path, "# Method\n\n```\n<<<<<<< ours\na\n=======\nb\n>>>>>>> source now\n```\n")

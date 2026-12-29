@@ -5,7 +5,8 @@ usage: check_skills.py [SKILL_DIR ...]     (default: every skill in skills/, imp
 
 Checks each SKILL.md, and every other top-level `.md` file beside it (method files, standards;
 these need no frontmatter), for:
-  frontmatter  YAML parses; `name` equals the directory name; `description` is set (SKILL.md only)
+  frontmatter  YAML parses; `name` equals the directory name; `description` is set and starts with
+               "Use when"; the skills in REFERENCE_ONLY start with "Not an entry skill" instead (SKILL.md only)
   skill-ref    every `/name` in backticks names a skill that exists
   link         every relative markdown link resolves to a file; when that file is markdown in the skill's folder,
                its `#fragment` is a heading or an `<a id>` of the file
@@ -50,6 +51,8 @@ EXTERNAL = {
     "walter-worker-setup-in-project", "walter-worker-setup-graphify", "write-doc", "graphify",
     "code-review", "simplify", "loop", "schedule", "review", "security-review",
 }
+# Skills that are read, never started: their description starts with "Not an entry skill".
+REFERENCE_ONLY = {"spec-organize", "spec-pipeline"}
 SKILL_REF = re.compile(r"(?<![\w.~/:<-])/([a-z][a-z0-9-]*[a-z0-9])(?![\w/.-])")
 LINK = re.compile(r"""\]\(\s*(?:<([^<>]+)>|([^)\s<]+))(?:\s+(?:"[^"]*"|'[^']*'))?\s*\)""")  # [x](a.md), (<a b.md>), (a.md "title")
 REPO_PATH = re.compile(r"`((?:skills|import-skills|personal-skills|tools)/[^`\s*<>{}]+)`")
@@ -108,8 +111,11 @@ def check_frontmatter(path, text):
     out = []
     if meta.get("name") != path.parent.name:
         out.append(f"{path}:1 frontmatter: name {meta.get('name')!r} != directory {path.parent.name!r}")
+    start = "Not an entry skill" if path.parent.name in REFERENCE_ONLY else "Use when"
     if not meta.get("description"):
         out.append(f"{path}:1 frontmatter: description missing")
+    elif not str(meta["description"]).startswith(start):
+        out.append(f"{path}:1 frontmatter: description does not start with {start!r} (CONVENTIONS.md, Description rules)")
     return out
 
 

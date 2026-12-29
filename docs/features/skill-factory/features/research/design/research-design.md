@@ -136,7 +136,7 @@ investigate 一词只表示查 bug，在本 skill 里指向查 bug 的方法，�
 `INTERVIEW.md` 是访谈，`COMPARE.md` 是比较方案，`DEBUG.md` 是查 bug，`LOOKUP.md` 是查资料，`QUIZ.md` 是小测验，`SOURCES.md` 讲各个来源怎么用。
 根 `SKILL.md` 只留入口：触发词、何时用、DSGN-O 的判断、DSGN-N 的三条规则，和一张“什么情况读哪份文件”的表。
 每次只读选中的那一份；要查事实时再读 `SOURCES.md`。方法文件不写 frontmatter。
-根 `SKILL.md` 的 `description` 第一句写什么时候先加载它，看着简单的问题也算；接着才是关键触发词。agent 选 skill 时只看得到名字和描述（PRD-AG、ARD-AC）。
+根 `SKILL.md` 的 `description` 开头两句写什么时候用它、要先加载它，看着简单的问题也算；接着才是关键触发词。agent 选 skill 时只看得到名字和描述（PRD-AG、ARD-AC）。
 `tools/check_skills.py` 查不查方法文件，见 skill-builder 的 [ARD-M](../../skill-builder/decision-history/skill-builder-decision-history.md#ard-m)。
 
 **DSGN-Q 查 bug（PRD-AA、ARD-P）。** 线上的问题一律用深入调查。开发中的 bug 默认用快速调试：收集、推理、验证假设、修复、记录。
@@ -1148,7 +1148,7 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 风险 | 缓解 |
 |---|---|
 | wayfinder 用无人值守的子 agent 调用 research，子 agent 卡在提问上或替用户作答 | 入口先看是否无人在场；无人在场就全程不提问，照常判断目的，再按各方法无人在场的规则做（DSGN-O、ARD-W） |
-| 请求没进到 research，被别的带描述的 skill 接走 | 描述第一句写什么时候先加载它，接着写触发词；设置里显示描述；测试里有不带 `/research` 的场景（PRD-AG） |
+| 请求没进到 research，被别的带描述的 skill 接走 | 描述开头两句写什么时候用它、要先加载它，接着写触发词；设置里显示描述；测试里有不带 `/research` 的场景（PRD-AG） |
 | 入口分错了方法 | 第一条回复的开头说明选了什么方法和依据，用户看到后可以纠正；要等这条回复出来才看得到（PRD-Y、ARD-Z） |
 | 内部信息被带进公开查询 | `SOURCES.md` 写明公开查询不带内部信息（PRD-AF） |
 | B5 直接写 `docs/features/` 下的设计文档，格式不符合 SPEC-STANDARD.md | SDD 仓库里 B5 交给 spec-write（ARD-M） |
@@ -1213,3 +1213,4 @@ Branch C 靠 agent 自己判断"是否有人在场"。判断错了，就会在�
 | 0.6.0 | 2026-12-27 | DSGN-S 和图：离线开关（skill-factory ARD-T） |
 | 0.6.1 | 2026-12-28 | Flow：提 issue 改用 github-issue-reporter |
 | 0.7.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |
+| 0.7.1 | 2026-12-28 | 根 `SKILL.md` 的描述以 "Use when" 开头，第二句写先加载它（issue #145） |

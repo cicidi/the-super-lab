@@ -44,7 +44,8 @@ metadata:               # arbitrary string-to-string map for extensions
 
 ### Description rules (per obra CSO)
 
-- Start with "Use when..." to focus on triggering conditions
+- Start with "Use when..." to focus on triggering conditions. A skill that is only read starts with
+  "Not an entry skill" and is listed in `REFERENCE_ONLY` of `tools/check_skills.py`, which checks both
 - Say first which kind of request it is for, in general words; then quote what users really say, in English and Chinese
 - When the skill must be read before anything is done, add "Load it first, before you open a file or run a command"
 - Describe the problem, not the solution
