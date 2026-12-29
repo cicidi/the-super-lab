@@ -134,6 +134,7 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | PRD-V 名字带出处 | DSGN-BD 到 DSGN-BI | 做到（2026-12-25）：Claude Code 里带前缀，见[分篇](skill-factory-design-namespace.md#现在做到哪里) |
 | PRD-W 装成插件后仍找得到文件 | DSGN-BG、DSGN-W、DSGN-AA | 做到：`check_skills.py` 查路径存不存在、链接出没出文件夹；`CONVENTIONS.md` 在 git 里由 TST-AE 查（ARD-R）；skill 不靠 spec 也完整由 TST-AF 查（ARD-S） |
 | PRD-Y 离线开关 | DSGN-BU | 做到（2026-12-27）：五个 skill 引用同一节规则 |
+| PRD-Z 新旧两种文件名都认得 | DSGN-BV | 做到（2026-12-28）：工具由 TST-AI 查，skill 引用同一节规则 |
 | PRD-X 每个分支都写明怎么走 | DSGN-BA | 做到（2026-12-26 查过）：图里没有「没有写」的标记 |
 
 还没做到的，要做什么写在 [impl-plan](../impl-plan/skill-factory-impl-plan.md) 里。
@@ -145,9 +146,24 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 现在没有脚本检查 skill 里有没有混进个人信息。
 
 **DSGN-BU 离线开关（PRD-Y、[ARD-T](../decision-history/skill-factory-decision-history.md#ard-t)）。**
-开关是一行 `offline: true`，写在项目的 `CLAUDE.local.md`，或者全局的 `~/.claude/CLAUDE.md`；两处都有时项目的算。除了 `false`，写什么值都算打开，写错字也不会悄悄上网。
+开关是一行 `offline: true`，写在项目的 `AGENTS.local.md`，或者全局的 `~/.claude/CLAUDE.md`；两处都有时项目的算。除了 `false`，写什么值都算打开，写错字也不会悄悄上网。
 规则和查开关的命令只写在 `CONVENTIONS.md` 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：`research`、`devil-advocate`、`spec-review`、`skill-builder` 不上网搜，`github-issue-reporter` 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。
 在 Claude Code 里，插件的 hook `hooks/offline.sh` 会在整个会话里拒绝 `WebSearch` 和 `WebFetch`。别的命令（`gh`、`curl`、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，`tracker: local` 才让它留在本机。
+
+**DSGN-BV 项目的两个文件（PRD-Z）。**
+每个项目有两个给 agent 读的文件。私有的一个不进 git，写着正在做的 feature、总 issue、`tracker:` 和 `offline:`；共用的一个写项目的规则，进 git。
+
+| 内容 | 文件 | 旧名字 |
+|---|---|---|
+| 私有的 | `AGENTS.local.md` | `CLAUDE.local.md` |
+| 共用的规则 | `AGENTS.md` | `CLAUDE.md` |
+
+读的时候先看新文件，没有才看旧的。写进已经有的那一个；两个都有或者都没有，就写新的，不新建旧文件。旧文件只有一行 `@AGENTS.local.md` 或 `@AGENTS.md` 时，它只是指向新文件，不算有。
+共用的规则有一处例外：很多项目两个文件各写各的，而 Claude Code 见到 `CLAUDE.md`，默认就不读 `AGENTS.md`（[walter-worker #286](https://github.com/cicidi/walter-worker/issues/286) 查过它的文档）。
+所以这时两个都读，说法不同时以 `AGENTS.md` 为准；新规则写进 `CLAUDE.md`，除非它用 `@AGENTS.md` 引入了新文件。
+`offline:` 一行在两个私有文件里都找，先看新的。留下来的旧文件里写着离线，就不能悄悄上网。
+规则只写在 `CONVENTIONS.md` 的 Project Files 一节，`skills/` 下的 skill 引用它。`implement` 在另一个包里，引用不到，所以自己写出两个名字。
+用户给所有项目写的 `~/.claude/CLAUDE.md` 不改名。本仓库的文档只写新名字，在还没有迁移的项目里指的是旧文件；决策记录和旧的变更记录保持原样。
 
 ## Testing Decisions
 
@@ -269,3 +285,4 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 | 0.7.0 | 2026-12-27 | PRD-W 一行：skill 不靠 spec 也完整，加 TST-AF（ARD-S） |
 | 0.8.0 | 2026-12-27 | 加 DSGN-BU：离线开关（PRD-Y、ARD-T） |
 | 0.8.1 | 2026-12-28 | 离线时写本地文件的 skill 由 bug 改成 github-issue-reporter |
+| 0.9.0 | 2026-12-28 | 加 DSGN-BV：项目的两个文件；DSGN-BU 改用新名字（PRD-Z、issue #138） |

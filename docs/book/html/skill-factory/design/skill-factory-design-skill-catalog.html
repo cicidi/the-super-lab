@@ -323,7 +323,7 @@
   VPP --&gt; PTT
   YS[youtube-summarize] -. 功能重复 .-&gt; TA</pre>
 <p>图中虚线不是调用，只表示功能重复。</p>
-<p><strong><a class="id-ref" href="#DSGN-AM">DSGN-AM</a> 自愈和 bug 循环。</strong> 自愈（self-heal）指 AI 记下用户对它的纠正，同类纠正重复出现后，自动写成预防规则。 bug 现在只做 Heal：把纠正写进 <code>.self-healing/traces/</code>，同类纠正出现 2 次以上，就生成规则写进项目的 CLAUDE.md。</p>
+<p><strong><a class="id-ref" href="#DSGN-AM">DSGN-AM</a> 自愈和 bug 循环。</strong> 自愈（self-heal）指 AI 记下用户对它的纠正，同类纠正重复出现后，自动写成预防规则。 bug 现在只做 Heal：把纠正写进 <code>.self-healing/traces/</code>，同类纠正出现 2 次以上，就生成规则写进项目的 <code>AGENTS.md</code>（旧名字见 <a href="skill-factory-design.html">DSGN-BV</a>）。</p>
 <p>找根因归 research 的 <a href="../../../../../skills/research/DEBUG.md"><code>DEBUG.md</code></a>，修好以后再问用户要不要跑 Heal。 Heal 要由用户发起。记录和生成规则现在没有接上：</p>
 <ul>
 <li>本机注册了 walter-worker 的 <code>on-correction.py</code>，它会把疑似的纠正记成草稿，写在 <code>~/.ww/analytics/traces/</code>。它会误报，例如把子 agent 的报告当成用户的纠正。</li>
@@ -583,6 +583,11 @@
 <td>0.6.0</td>
 <td>2026-12-28</td>
 <td>目录加 github-issue-reporter，现在是 29 个；bug 只留 Heal，调用图和 <a class="id-ref" href="#DSGN-AM">DSGN-AM</a> 跟着改</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 <a class="id-ref" href="skill-factory-design.html#DSGN-BV">DSGN-BV</a>、issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

@@ -15,7 +15,7 @@ last_verified: 2026-12-14
 
 ## PIPE-H-I — 改文件之前必须有 feature
 
-每个检出（git 仓库的主目录，或它的一个 worktree）的根目录都要有 `CLAUDE.local.md`，里面恰好有一个 feature 块：
+每个检出（git 仓库的主目录，或它的一个 worktree）的根目录都要有 `AGENTS.local.md`（没有迁移的检出里是 `CLAUDE.local.md`，见 skill-factory 的 [DSGN-BV](../../../../skill-factory/design/skill-factory-design.md)），里面恰好有一个 feature 块：
 
 ```markdown
 <!-- FEATURE:<f> START -->
@@ -24,7 +24,7 @@ Tracker issue: <owner>/<repo>#<编号>
 <!-- FEATURE:<f> END -->
 ```
 
-有一个这样的块，就算这个检出有 feature；没有，或者有两个以上，都算没有。别的文件（例如 `CLAUDE.md`）里写的不算。`Tracker issue:` 指向这个 feature 的总 issue，放在块里面，这样切换 feature 时两者一起换。编号存在 walter-worker 的 feature 记录（walter-worker 在本机给每个 feature 存的一份资料）里；没有记录时按 `feature:<f>` 标签去 tracker 找。缺这一行只提醒，不拦。进度不写在这个文件里，免得和 tracker 对不上。
+有一个这样的块，就算这个检出有 feature；没有，或者有两个以上，都算没有。别的文件（例如 `AGENTS.md`）里写的不算。`Tracker issue:` 指向这个 feature 的总 issue，放在块里面，这样切换 feature 时两者一起换。编号存在 walter-worker 的 feature 记录（walter-worker 在本机给每个 feature 存的一份资料）里；没有记录时按 `feature:<f>` 标签去 tracker 找。缺这一行只提醒，不拦。进度不写在这个文件里，免得和 tracker 对不上。
 
 Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在的检出，看它有没有 feature。没有就拒绝这次修改，并告诉 Claude 原因和下一步（PIPE-H-J）。检查的是被改的文件，不是会话的启动目录，所以会话开在放了很多检出的容器目录里，或者中途换到别的 worktree，规则都一样。用 shell 命令写文件没法全部认出来，所以 Claude 运行 `git commit` 时再查一次。
 
@@ -35,7 +35,7 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 | 情况 | 原因 |
 |---|---|
 | 读文件、搜索、回答问题 | 没有改东西 |
-| `CLAUDE.local.md` 自己 | 不放行就没法补上 feature |
+| `AGENTS.local.md` 自己 | 不放行就没法补上 feature |
 | 系统临时目录，以及 `~/.claude/`、`~/.ww/`（还没有搬家的机器上叫 `~/.coworker/`，下同）下的文件 | 不属于任何项目 |
 | 既不在 git 仓库里，也不在 `~/.ww/project.yaml` 登记过的目录 | 不是项目。登记过的目录不是 git 仓库时，以登记的路径作根目录 |
 | 启动时设了环境变量 `WW_FEATURE_GATE=off` 的会话 | 没有人在场回答问题的自动任务，由启动它的程序设置。这种会话也不写自动交接 |
@@ -54,7 +54,7 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 
 ## PIPE-H-K — 新的 worktree
 
-`CLAUDE.local.md` 不进 git，所以新建的 worktree 里没有它。会话第一次改新 worktree 里的文件时，如果改动记录里有这个会话在同一个仓库用过的 feature，hook 就替它补上：项目笔记从主检出复制，feature 用最近用过的那一个，不用主检出里写的那个。补完以后告诉 Claude 填的是哪个 feature，不对就换。改动记录里没有时，按 [PIPE-H-J](#pipe-h-j--没有-feature-时怎么补) 问用户。
+`AGENTS.local.md` 不进 git，所以新建的 worktree 里没有它。会话第一次改新 worktree 里的文件时，如果改动记录里有这个会话在同一个仓库用过的 feature，hook 就替它补上：项目笔记从主检出复制，feature 用最近用过的那一个，不用主检出里写的那个。补完以后告诉 Claude 填的是哪个 feature，不对就换。改动记录里没有时，按 [PIPE-H-J](#pipe-h-j--没有-feature-时怎么补) 问用户。
 
 这条规则不管 worktree 是怎么建的。以前留下的没有 feature 的检出不批量补，用到时再补。
 
@@ -134,3 +134,4 @@ Claude 用编辑工具改一个文件之前，hook 先找到这个文件所在�
 | 0.3.1 | 2026-12-27 | 按 ARD-EK 删减：PIPE-H-N 去掉试跑的日期和条数，删掉和 parent test-plan 重复的 Testing Decisions；按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.3.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.3.3 | 2026-12-28 | 解释 TST-V 报出来的词，意思没有变 |
+| 0.4.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

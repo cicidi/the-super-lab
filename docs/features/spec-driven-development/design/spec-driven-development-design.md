@@ -100,18 +100,18 @@ decision-history 只记已经对外生效、或者已经逼着现实改变的方
 
 没提交的草稿和 `raw/design/` 不能代替 decision-history。要把草稿里的结论正式写进文档时，按上表判断要不要记。AI 补写 feature spec 时，默认不自动往 decision-history 里加条目；拿不准就问人。
 
-<a id="6-agent-规范落地claudemd-skill"></a><a id="dsgn-c"></a>
+<a id="6-agent-规范落地claudemd-skill"></a><a id="dsgn-c"></a><a id="dsgn-c--规范要同时写进-claudemd-和-skill"></a>
 
-### DSGN-C — 规范要同时写进 CLAUDE.md 和 skill
+### DSGN-C — 规范要同时写进 AGENTS.md 和 skill
 
 DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档的职责，要让 AI 在任何会话里都记得，不能只写在本仓库的 skill 正文里（PRD-H：复用已有的机制）。
 
 | 渠道 | 作用 |
 |---|---|
-| `~/.claude/CLAUDE.md`，以及项目里的 `CLAUDE.md`、`CLAUDE.local.md` | 跨会话、跨 feature 的默认 AI 行为 |
+| `~/.claude/CLAUDE.md`，以及项目里的 `AGENTS.md`、`AGENTS.local.md` | 跨会话、跨 feature 的默认 AI 行为 |
 | spec-write、spec-review、wayfinder 三个 skill | 具体任务的操作步骤；规则来自三份标准文件 |
 
-项目里写哪个文件：有 `CLAUDE.local.md` 就写它，没有就写 `CLAUDE.md`，两个都没有就问用户要不要新建（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)）。记录当前 feature 是哪个时例外：一律写在 `CLAUDE.local.md`，没有就新建（ARD-DB）。
+项目里写哪个文件：有 `AGENTS.local.md` 就写它，没有就写 `AGENTS.md`，两个都没有就问用户要不要新建（[ARD-CG](../decision-history/spec-driven-development-decision-history.md#ard-cg)）。记录当前 feature 是哪个时例外：一律写在 `AGENTS.local.md`，没有就新建（ARD-DB）。没有迁移的项目里两个文件用旧名字，见 skill-factory 的 [DSGN-BV](../../skill-factory/design/skill-factory-design.md)。
 
 实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。
 
@@ -331,7 +331,7 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | Mermaid | 一种用文字描述流程图、由浏览器画出来的格式 |
 | 检查脚本（checker） | `tools/run_spec_checks.py` 等 Python 脚本，自动检查路径、章节、编号这类机械规则 |
 | MUST 清单（registry） | `must_registry.yaml`，列出所有 MUST 规则以及每条由谁来检查（脚本或 LLM） |
-| CLAUDE.md、CLAUDE.local.md、CLAUDE 层 | AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层。`CLAUDE.local.md` 只在本地，不提交 |
+| AGENTS.md、AGENTS.local.md、CLAUDE 层 | AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层，旧名字是 `CLAUDE.md` 和 `CLAUDE.local.md`。`AGENTS.local.md` 只在本地，不提交 |
 | wayfinder、research | 已有的 skill：wayfinder 规划路线；research 做追问式访谈和调研（原来的 grill-with-docs 已并入 research）。wayfinder 还负责进度记录，是交付物（ARD-CH） |
 | 交付物 | SDD 要交给用户安装的东西：spec-write、spec-review、wayfinder 三个 skill |
 | 地图（map） | wayfinder 给 feature 建的进度记录：私有 tracker 里带 `wayfinder:map` 标签的 issue，记阶段、已做的决定、还没想清的事。什么时候建，见 [ARD-CT](../decision-history/spec-driven-development-decision-history.md#ard-ct) |
@@ -448,3 +448,4 @@ DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档�
 | 0.9.2 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.9.3 | 2026-12-28 | DSGN-E：研究类 feature 的齐备要求链到 `SPEC-STANDARD.md`（IMPL-BP） |
 | 0.9.4 | 2026-12-28 | 解释 TST-V 报出来的词，意思没有变 |
+| 0.10.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

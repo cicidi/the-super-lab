@@ -61,7 +61,7 @@ category 五选一：code-conventions、workflow、security、architecture、too
 
 **DSGN-H Heal 分析规律。** 读所有 trace，按 category 分组，统计每条纠正出现的次数（PRD-I）。
 同一条纠正出现 2 次及以上才算规律，单次纠正不生成规则（decision-history 的 ARD-H）。
-把规则写成一段 markdown，放进项目 CLAUDE.md：已有 SELF-ANALYZE 块就替换，没有就追加到末尾。
+把规则写成一段 markdown，放进项目共用的规则文件：已有 SELF-ANALYZE 块就在它所在的文件里替换；没有就追加到末尾，写哪个文件照 skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)。
 最后报告分析了几条 trace、找到几个规律、写入几条规则。
 
 **DSGN-I 质量门。** MUST 会挡住交付：只要有一条没过，就不写 trace 或规则，全部通过才继续（`CONVENTIONS.md` 的 Quality Gate Policy：block until all pass）。Hunt 的质量门已搬到 research 的 `DEBUG.md`（DSGN-K）。
@@ -109,10 +109,10 @@ flowchart TD
   once{"某种纠正只出现过一次吗？"}
   noRule["它不会产生规则"]
   c2c["3. 生成一段写有规则的 markdown<br/>（只包含重复出现的模式）"]
-  c2d["4. 写进项目的 CLAUDE.md"]
-  blk{"已经有 SELF-ANALYZE 这一段了吗？"}
-  rep["替换它"]
-  app["把这一段加在末尾"]
+  c2d["4. 写进项目共用的规则文件：<br/>AGENTS.md 或旧的 CLAUDE.md"]
+  blk{"哪个文件里已经有<br/>SELF-ANALYZE 这一段了吗？"}
+  rep["在那个文件里替换它"]
+  app["照 CONVENTIONS.md 的 Project Files<br/>选文件，把这一段加在末尾"]
   c2e(["结束：5. 报告：分析了多少条 trace，<br/>找到多少个模式，写进了多少条规则"])
   start --> c0
   c0 --> miss
@@ -184,7 +184,7 @@ bug-sleuth 单独保留：被否决，用户要求并入 Hunt（ARD-D）。
 |---|---|
 | hook 按 no、never 等词匹配，普通句子也会被记成纠正 | 分析时只取出现 2 次以上的规律（ARD-H） |
 | 2026-08-02 合并丢了用户 06-23 要的改动 | 2026-11-24 已按 walter-worker 原文恢复（ARD-K、ARD-L、ARD-M） |
-| 自动写 CLAUDE.md 会改动用户的项目文件 | 只替换 SELF-ANALYZE 注释块内的内容，块外不动 |
+| 自动写规则文件会改动用户的项目文件 | 只替换 SELF-ANALYZE 注释块内的内容，块外不动 |
 
 ## Open Questions
 
@@ -201,7 +201,7 @@ bug-sleuth 单独保留：被否决，用户要求并入 Hunt（ARD-D）。
 ## Reversibility
 
 所有改动都落在 git 跟踪的 `skills/bug/SKILL.md`，用 `git revert` 即可撤回。
-Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉这个块即可撤回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
+Heal 写进规则文件的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉这个块即可撤回。已安装的副本要更新安装才同步（skill-factory 的 [DSGN-AA](../../../design/skill-factory-design-verify-upgrade.md)）。
 
 ## Change Log
 
@@ -230,3 +230,4 @@ Heal 写入 CLAUDE.md 的规则只在 SELF-ANALYZE 块里（DSGN-H），删掉�
 | 0.2.0 | 2026-12-27 | 命令改用 `ww`，文件夹先看 `~/.ww` 再看 `~/.coworker`（walter-worker 的 ARD-Q）；标题前缀改成 `[walter-worker]` |
 | 0.3.0 | 2026-12-27 | DSGN-F 和图：离线开关打开时写成本地文件（skill-factory ARD-T） |
 | 0.4.0 | 2026-12-28 | Report 搬到 github-issue-reporter：DSGN-A、DSGN-F、DSGN-I、Flow 和测试一节跟着改（ARD-P）。用户同意了拆分方案 (one edit over the limit, agreed by the user: SDD ARD-ED) |
+| 0.5.0 | 2026-12-28 | DSGN-H 和图：规则写进 `AGENTS.md` 或旧的 `CLAUDE.md`，已有的块在原处替换（issue #138） |

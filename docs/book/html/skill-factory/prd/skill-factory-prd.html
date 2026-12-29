@@ -110,7 +110,7 @@
 </tr>
 <tr>
 <td>第一版没有标，或者是后来提出的</td>
-<td><a class="id-ref" href="#PRD-H">PRD-H</a>、<a class="id-ref" href="#PRD-M">PRD-M</a>、<a class="id-ref" href="#PRD-Q">PRD-Q</a>、<a class="id-ref" href="#PRD-R">PRD-R</a>、<a class="id-ref" href="#PRD-S">PRD-S</a>、<a class="id-ref" href="#PRD-T">PRD-T</a>、<a class="id-ref" href="#PRD-U">PRD-U</a>、<a class="id-ref" href="#PRD-V">PRD-V</a>、<a class="id-ref" href="#PRD-W">PRD-W</a>、<a class="id-ref" href="#PRD-X">PRD-X</a></td>
+<td><a class="id-ref" href="#PRD-H">PRD-H</a>、<a class="id-ref" href="#PRD-M">PRD-M</a>、<a class="id-ref" href="#PRD-Q">PRD-Q</a>、<a class="id-ref" href="#PRD-R">PRD-R</a>、<a class="id-ref" href="#PRD-S">PRD-S</a>、<a class="id-ref" href="#PRD-T">PRD-T</a>、<a class="id-ref" href="#PRD-U">PRD-U</a>、<a class="id-ref" href="#PRD-V">PRD-V</a>、<a class="id-ref" href="#PRD-W">PRD-W</a>、<a class="id-ref" href="#PRD-X">PRD-X</a>、<a class="id-ref" href="#PRD-Z">PRD-Z</a></td>
 </tr>
 </tbody></table></div>
 <h4 id="skill-的一生">skill 的一生</h4>
@@ -124,7 +124,7 @@
 <p><strong><a class="id-ref" href="#PRD-G">PRD-G</a> 配置和隐私。</strong> 密钥和个人信息不写进 skill 文件夹，放在 <code>~/.person_info.md</code> 或环境变量里。只在某一台机器上成立的路径也不写进去，放在本机的配置文件或环境变量里，运行时再读。</p>
 <p><strong><a class="id-ref" href="#PRD-H">PRD-H</a> 可以整个搬走。</strong> 除了一个读得懂 <code>SKILL.md</code> 的 agent，skill 不要求别的运行环境。确实需要外部工具（例如 Playwright、Whisper）时，在 <code>SKILL.md</code> 里写明。</p>
 <h4 id="质量">质量</h4>
-<p><strong><a class="id-ref" href="#PRD-I">PRD-I</a> 从纠正中学习。</strong> 用户对 AI 的纠正可以记下来；同类纠正重复出现时，可以变成写进 <code>CLAUDE.md</code> 的预防规则。</p>
+<p><strong><a class="id-ref" href="#PRD-I">PRD-I</a> 从纠正中学习。</strong> 用户对 AI 的纠正可以记下来；同类纠正重复出现时，可以变成写进 <code>AGENTS.md</code> 的预防规则。</p>
 <p><strong><a class="id-ref" href="#PRD-J">PRD-J</a> 自动检查。</strong> 每个 skill 在合并前都要通过一个脚本检查，至少查元数据、断掉的引用、失效的链接和不存在的路径。凡是改到 skill 的 pull request，都自动跑这个检查。 <code>SKILL.md</code> 旁边的方法文件（把一种做法单独写成的 <code>.md</code> 文件）也要查。 每个 skill 还要查：有没有写明 spec 在哪，那个文件存不存在，文件里有没有流程图一节。导入的 skill 如果还没有 spec，则是例外。</p>
 <p><strong><a class="id-ref" href="#PRD-K">PRD-K</a> 帮助测试的 skill。</strong> 工厂里有帮助别的工作做测试的 skill，供其他 skill 调用。</p>
 <p><strong><a class="id-ref" href="#PRD-L">PRD-L</a> 通过检查并经过批准才合并。</strong> 改动走 pull request，检查通过并且用户同意后，才进入 master 分支。</p>
@@ -142,6 +142,7 @@
 <p><strong id="PRD-W"><a id="prd-w"></a><a class="id-ref" href="#PRD-W">PRD-W</a> 装成插件后仍找得到文件。</strong> 插件（plugin）是 Claude Code 安装 skill 的单位，安装时整个文件夹会被拷到别处。 skill 引用自己文件夹以外的文件时，从插件的根目录写起（<code>${CLAUDE_PLUGIN_ROOT}/…</code>），不用 <code>../</code> 这样的相对路径。 写 skill 的规矩 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 和 skill 一起部署，在 <code>the-super-lab</code> 包的根目录。所有 skill 共用的规则只写在它里面，skill 引用它（<a href="../decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>）。 skill 不靠 spec 也完整：模型照着它做事要用的规则、取值和格式，都写在 skill 自己的文件里（<a href="../decision-history/skill-factory-decision-history.html#ard-s">ARD-S</a>）。</p>
 <p><strong id="PRD-X"><a id="prd-x"></a><a class="id-ref" href="#PRD-X">PRD-X</a> 每个分支都写明怎么走。</strong> skill 里每个判断的每个分支，都要写明接下来做什么。 画流程图时如果发现有分支没写明，先在图里标「没有写」，不猜；等规则补进 skill 以后，图里就不再留这个标记（design 的 <a class="id-ref" href="../design/skill-factory-design.html#QUES-K">QUES-K</a>）。</p>
 <p><strong id="PRD-Y"><a id="prd-y"></a><a class="id-ref" href="#PRD-Y">PRD-Y</a> 离线开关。</strong> 有的机器上，数据不许往外发。用户写一行设置以后，skill 不上网搜，也不往外部服务发内容；本机能做的部分照做，并说明跳过了哪几步（<a href="../decision-history/skill-factory-decision-history.html#ard-t">ARD-T</a>）。</p>
+<p><strong id="PRD-Z"><a id="prd-z"></a><a class="id-ref" href="#PRD-Z">PRD-Z</a> 新旧两种文件名都认得。</strong> walter-worker 把项目的私有内容和共用规则搬到 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>。skill 和工具在搬过的项目里找得到它们，在没有搬的项目里照旧找到 <code>CLAUDE.local.md</code> 和 <code>CLAUDE.md</code>。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <ul>
 <li><strong>规定要有哪些 skill。</strong> 本篇讲平台，不讲某个 skill 的内容。</li>
@@ -235,7 +236,7 @@
 <td>划掉</td>
 </tr>
 </tbody></table></div>
-<p><a class="id-ref" href="#PRD-Q">PRD-Q</a>、<a class="id-ref" href="#PRD-R">PRD-R</a>、<a class="id-ref" href="#PRD-S">PRD-S</a>、<a class="id-ref" href="#PRD-U">PRD-U</a>、<a class="id-ref" href="#PRD-V">PRD-V</a> 是用户后来提出的，旧版没有。 <a class="id-ref" href="#PRD-W">PRD-W</a>、<a class="id-ref" href="#PRD-X">PRD-X</a> 是 2026-12-26 按已经实现的做法补写的，旧版也没有。</p>
+<p><a class="id-ref" href="#PRD-Q">PRD-Q</a>、<a class="id-ref" href="#PRD-R">PRD-R</a>、<a class="id-ref" href="#PRD-S">PRD-S</a>、<a class="id-ref" href="#PRD-U">PRD-U</a>、<a class="id-ref" href="#PRD-V">PRD-V</a> 是用户后来提出的，旧版没有。 <a class="id-ref" href="#PRD-W">PRD-W</a>、<a class="id-ref" href="#PRD-X">PRD-X</a> 是 2026-12-26 按已经实现的做法补写的，旧版也没有。 <a class="id-ref" href="#PRD-Z">PRD-Z</a> 来自 <a href="https://github.com/cicidi/the-super-lab/issues/138">issue #138</a>，2026-12-28 加入。</p>
 <h3 id="change-log">Change Log</h3>
 <div class="table-wrap"><table><thead><tr>
 <th>Version</th>
@@ -331,6 +332,11 @@
 <td>0.8.0</td>
 <td>2026-12-27</td>
 <td>加 <a class="id-ref" href="#PRD-Y">PRD-Y</a>：离线开关（<a class="id-ref" href="../decision-history/skill-factory-decision-history.html#ARD-T">ARD-T</a>）</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-28</td>
+<td>加 <a class="id-ref" href="#PRD-Z">PRD-Z</a>：新旧两种文件名都认得；<a class="id-ref" href="#PRD-I">PRD-I</a> 改用新名字（issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

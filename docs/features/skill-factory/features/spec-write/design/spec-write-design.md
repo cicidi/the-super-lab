@@ -74,13 +74,13 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 - 改完逐句对照原文，意思变了的退回。
 - 没装对应的 skill 就跳过，并告诉用户。
 
-**DSGN-G 起点。** 做 spec 的事从这个 skill 开始，用户不用先知道别的 SDD skill（PRD-H，[SDD 的 ARD-EI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ei)）。第 0 步先弄清现在在哪一步，看三处：检出的 `CLAUDE.local.md` 里有没有 feature；`docs/features/<f>/` 下有哪些文档；用户这次带来了什么。然后用最多三行告诉用户：现在在哪一步，这次做什么，做完以后是什么。说完接着往下做，不等用户回话；这三处看得出来的事不问用户。
+**DSGN-G 起点。** 做 spec 的事从这个 skill 开始，用户不用先知道别的 SDD skill（PRD-H，[SDD 的 ARD-EI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ei)）。第 0 步先弄清现在在哪一步，看三处：检出的 `AGENTS.local.md`（旧名字见 skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)）里有没有 feature；`docs/features/<f>/` 下有哪些文档；用户这次带来了什么。然后用最多三行告诉用户：现在在哪一步，这次做什么，做完以后是什么。说完接着往下做，不等用户回话；这三处看得出来的事不问用户。
 
 下表用到四个词。检出是仓库的主目录，或者它的一个 worktree。hook 是 walter-worker 装的脚本，Claude Code 改文件之前自动运行它，检出没有 feature 时它拒绝修改。Skill 工具是 agent 用来加载另一个 skill 的工具。分拣表是 spec-ingest 把材料拆成一条一条、标好各归哪种文档的表。
 
 | 现在的情况 | 怎么走 |
 |---|---|
-| 还没有 feature：检出的 `CLAUDE.local.md` 里没有 feature，或者 feature 还没有目录 | 和用户定下这件事归哪个 feature；装了 walter-worker 时，用 `ww feature activate` 把它设进这个检出，hook 拒绝修改时给出的也是这条命令（SDD pipeline 的 [PIPE-H-J](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-j--没有-feature-时怎么补)）。先设好再用脚本写文件，因为 hook 不一定认得出脚本写的文件。然后从第 1 步做起。目录等人确认名字和拆分以后才建（第 3 步） |
+| 还没有 feature：检出的 `AGENTS.local.md` 里没有 feature，或者 feature 还没有目录 | 和用户定下这件事归哪个 feature；装了 walter-worker 时，用 `ww feature activate` 把它设进这个检出，hook 拒绝修改时给出的也是这条命令（SDD pipeline 的 [PIPE-H-J](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-j--没有-feature-时怎么补)）。先设好再用脚本写文件，因为 hook 不一定认得出脚本写的文件。然后从第 1 步做起。目录等人确认名字和拆分以后才建（第 3 步） |
 | 手里有材料、还没有文档：结论已经在对话里，或者在本地的 md、pdf、txt 文件里，spec-ingest 还没有分拣过 | 用 Skill 工具调用 spec-ingest；它把分拣表交回来，再从第 1 步做起。带着分拣表回来时不再调用它 |
 | 有草稿要写完 | 从第 1 步做起 |
 | 要改已有的文档 | 从第 1 步做起 |
@@ -104,7 +104,7 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：skill 被调用"])
-  s0["0. 看三处，弄清现在在哪一步：CLAUDE.local.md 里<br/>有没有 feature；docs/features 下有哪些文档；<br/>用户这次带来了什么"]
+  s0["0. 看三处，弄清现在在哪一步：AGENTS.local.md 里<br/>有没有 feature；docs/features 下有哪些文档；<br/>用户这次带来了什么"]
   tell["用最多三行告诉用户：现在在哪一步、<br/>这次做什么、做完以后是什么；<br/>说完接着做，不等回话"]
   where{"是哪一种情况？"}
   nofeat["还没有 feature：和用户定下这件事归哪个 feature；<br/>装了 walter-worker 时，先用 ww feature activate 设好；<br/>目录等人确认名字和拆分以后才建（第 3 步）"]
@@ -784,7 +784,7 @@ flowchart TD
 flowchart TD
   start(["开始：需要收集资料<br/>或质疑结论"])
   note["这不是本 skill 的工作；用哪个工具<br/>看题目是哪一种。不要问用户是哪一种"]
-  pers{"用户说过这个题目是个人的吗？或者项目的<br/>CLAUDE.local.md 明明白白写了<br/>这个项目是个人的吗？"}
+  pers{"用户说过这个题目是个人的吗？或者项目的<br/>AGENTS.local.md 明明白白写了<br/>这个项目是个人的吗？"}
   work["工作题目：绝不用<br/>academic-research-skills 插件"]
   wsrc[["用 research skill 收集资料：稳定的事实<br/>查官方文档，探索性的问题<br/>做公开搜索"]]
   wch["用别的办法质疑结论"]
@@ -878,3 +878,4 @@ flowchart TD
 | 0.14.0 | 2026-12-28 | 固定的步骤改由脚本做，skill 只留判断和要问人的事：DSGN-D 的表、DSGN-E，Flow 的「起点」「第 1 到 5 步」「第 6 到 9 步」「第 14 到 16 步」「提交之前」和两张「By type」（SDD 的 ARD-EM）。DSGN-B：第 2 步按这次的工作读标准的几节，拿不准读整份。撞名的检查从第 14 步移到第 3 步。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.0 | 2026-12-28 | Flow 的「上游文档」一图：用户不同意就不改文档标准。这条规则原来写在 spec-pipeline 里，那几个文件删掉以后由本 skill 写。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.0 | 2026-12-28 | 试用后修改 DSGN-D 和 Flow：何时开地图，Tracker 一行从哪里来，别的 feature 的问题只告诉用户，版本号在第 13 步以后记一次。按例外做（ARD-ED；这次改动是用户要求的） |
+| 0.17.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

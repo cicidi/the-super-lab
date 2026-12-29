@@ -103,7 +103,7 @@ wayfinder 把规划记在 tracker 上。地图（map）是一个 issue，brief �
 第一，先判断这次查找是探索型还是定向型：自己这边没有材料就先去公开网络，有材料就先读自己的材料。
 第二，发到外面的查询不带内部信息。「外面」指公开网络和第三方的服务，例如网页搜索和 `last30days` 这个 skill；内部信息指内部的编号、主机名、客户数据和代码。
 第三，课题分个人课题和工作课题。`academic-research-skills` 这个 plugin 只在个人课题里用，而且要已经安装；工作课题一律不用。
-用户在请求里说了这是个人课题，或者项目的 `CLAUDE.local.md` 明文写着这个项目是个人项目，才算个人课题；文件标题里有 Personal Working Context 这样的字样不算。其余都按工作课题处理，research 不为这件事问用户（`skills/research/SOURCES.md` 的 The academic-research-skills plugin 一节；[SDD 的 ARD-CV](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cv)）。
+用户在请求里说了这是个人课题，或者项目的 `AGENTS.local.md` 明文写着这个项目是个人项目，才算个人课题；文件标题里有 Personal Working Context 这样的字样不算。其余都按工作课题处理，research 不为这件事问用户（`skills/research/SOURCES.md` 的 The academic-research-skills plugin 一节；[SDD 的 ARD-CV](../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-cv)）。
 
 domain-modeling 和 prototype 也可以由用户直接叫名字来用，做的事和 DSGN-BK 的第 2 步、第 5 步一样。
 research 在写 spec 的各个阶段算哪一种工具，见 SDD pipeline design 的 [PIPE-G](../../spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-g--每个阶段推荐的-skill)。
@@ -157,3 +157,4 @@ SDD 仓库指有 `docs/features/spec-driven-development/` 这个目录的仓库�
 | 0.2.0 | 2026-12-27 | 命令和文件夹改用现在的名字 `ww`、`~/.ww`（walter-worker 的 ARD-Q） |
 | 0.3.0 | 2026-12-28 | wayfinder 改用 spec-ticket 的脚本：DSGN-BK、DSGN-BM 的出处改成现在的小节，DSGN-BN 写明标签和找 tracker 由脚本做（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.3.1 | 2026-12-28 | 提 issue 改用 github-issue-reporter |
+| 0.4.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |

@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git 14eac8a7 -->
+<!-- SDD reader · source .md · git 329a00d5 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -699,15 +699,15 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 </tr>
 </tbody></table>
 <p>没提交的草稿和 <code>raw/design/</code> 不能代替 decision-history。要把草稿里的结论正式写进文档时，按上表判断要不要记。AI 补写 feature spec 时，默认不自动往 decision-history 里加条目；拿不准就问人。</p>
-<a id="6-agent-规范落地claudemd-skill"></a><a id="dsgn-c"></a>
-<a id="dsgn-c--规范要同时写进-claudemd-和-skill"></a><h4 id="DSGN-C">DSGN-C — 规范要同时写进 CLAUDE.md 和 skill</h4>
+<a id="6-agent-规范落地claudemd-skill"></a><a id="dsgn-c"></a><a id="dsgn-c--规范要同时写进-claudemd-和-skill"></a>
+<a id="dsgn-c--规范要同时写进-agentsmd-和-skill"></a><h4 id="DSGN-C">DSGN-C — 规范要同时写进 AGENTS.md 和 skill</h4>
 <p>DSGN-A（改动上限）、DSGN-B（什么时候记决定）以及各篇文档的职责，要让 AI 在任何会话里都记得，不能只写在本仓库的 skill 正文里（PRD-H：复用已有的机制）。</p>
 <table><thead><tr>
 <th>渠道</th>
 <th>作用</th>
 </tr></thead><tbody>
 <tr>
-<td><code>~/.claude/CLAUDE.md</code>，以及项目里的 <code>CLAUDE.md</code>、<code>CLAUDE.local.md</code></td>
+<td><code>~/.claude/CLAUDE.md</code>，以及项目里的 <code>AGENTS.md</code>、<code>AGENTS.local.md</code></td>
 <td>跨会话、跨 feature 的默认 AI 行为</td>
 </tr>
 <tr>
@@ -715,7 +715,7 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>具体任务的操作步骤；规则来自三份标准文件</td>
 </tr>
 </tbody></table>
-<p>项目里写哪个文件：有 <code>CLAUDE.local.md</code> 就写它，没有就写 <code>CLAUDE.md</code>，两个都没有就问用户要不要新建（<a href="decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>）。记录当前 feature 是哪个时例外：一律写在 <code>CLAUDE.local.md</code>，没有就新建（ARD-DB）。</p>
+<p>项目里写哪个文件：有 <code>AGENTS.local.md</code> 就写它，没有就写 <code>AGENTS.md</code>，两个都没有就问用户要不要新建（<a href="decision-history/spec-driven-development-decision-history.html#ard-cg">ARD-CG</a>）。记录当前 feature 是哪个时例外：一律写在 <code>AGENTS.local.md</code>，没有就新建（ARD-DB）。没有迁移的项目里两个文件用旧名字，见 skill-factory 的 <a href="../skill-factory/design/skill-factory-design.html">DSGN-BV</a>。</p>
 <p>实现 SDD 或文档标准时，计划里必须同时包含 skill 的修改和 CLAUDE 层的条目，两边写的是同一套规范。规则的细节写在 sub-feature 的 design 里，本文只定「两个渠道都要写」这条原则。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
 <a id="7-deliverable-与测试"></a><a id="dsgn-d"></a>
@@ -1318,8 +1318,8 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td><code>must_registry.yaml</code>，列出所有 MUST 规则以及每条由谁来检查（脚本或 LLM）</td>
 </tr>
 <tr>
-<td>CLAUDE.md、CLAUDE.local.md、CLAUDE 层</td>
-<td>AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层。<code>CLAUDE.local.md</code> 只在本地，不提交</td>
+<td>AGENTS.md、AGENTS.local.md、CLAUDE 层</td>
+<td>AI 每次会话都会读的说明文件，合起来叫 CLAUDE 层，旧名字是 <code>CLAUDE.md</code> 和 <code>CLAUDE.local.md</code>。<code>AGENTS.local.md</code> 只在本地，不提交</td>
 </tr>
 <tr>
 <td>wayfinder、research</td>
@@ -1826,6 +1826,11 @@ figure.fig figcaption{font-family:var(--serif);font-style:italic;font-size:14px;
 <td>0.9.4</td>
 <td>2026-12-28</td>
 <td>解释 TST-V 报出来的词，意思没有变</td>
+</tr>
+<tr>
+<td>0.10.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 DSGN-BV、issue #138）</td>
 </tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>design/spec-driven-development-design-skill-contracts.md</code></p>
@@ -7757,7 +7762,7 @@ payment-impl-plan-01-schema.md         impl-plan 分篇：序号加阶段，有�
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：做 spec 的一次会话&quot;])
-  z1[&quot;Step 0，1. 弄清是哪个 feature：CLAUDE.local.md&lt;br/&gt;里写着的那个；slug 还没有时，&lt;br/&gt;用 --feature 给出暂定名&quot;]
+  z1[&quot;Step 0，1. 弄清是哪个 feature：AGENTS.local.md&lt;br/&gt;里写着的那个；slug 还没有时，&lt;br/&gt;用 --feature 给出暂定名&quot;]
   z2[[&quot;Step 0，2. sdd_tracker.py resume（spec-ticket）：&lt;br/&gt;找到 map issue 或母工单，打印最新的交接；&lt;br/&gt;读完它再做别的事&quot;]]
   z3{&quot;Step 0，3. 推断阶段：&lt;br/&gt;现在是哪一个？&quot;}
   toCreate([&quot;转到：Step 1：Create&quot;])
@@ -8458,6 +8463,11 @@ flowchart TD
 <td>2026-12-28</td>
 <td>改掉读起来别扭或指代不清的句子，意思没有变</td>
 </tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 DSGN-BV、issue #138）</td>
+</tr>
 </tbody></table>
 </div>
 <p class="src">Canonical: <code>docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md</code></p>
@@ -8974,7 +8984,7 @@ flowchart TD
 <li>没有取回到本机的分支，<code>id</code> 看不到，所以两个分支仍可能取到同一个编号。</li>
 <li><code>mark</code> 换掉整个旧标记，并把旧的打印出来；决定的复核和复议不换旧的，在那一条末尾加一行。它不检查测试是不是真的跑过，也不检查提交存不存在。</li>
 <li>分拣表和审查报告不提交。git 没有忽略它们时，脚本在本机的 <code>.git/info/exclude</code> 里加两行，不改 <code>.gitignore</code>。</li>
-<li>walter-worker 的 dashboard 会数到这里写的标记，因为它直接读文件。但它不会因此知道会话在做哪个 feature：那是从 Edit 和 Write 工具、提交和 <code>CLAUDE.local.md</code> 得知的。这一点是读代码得出的，没有在运行着的 dashboard 上试。</li>
+<li>walter-worker 的 dashboard 会数到这里写的标记，因为它直接读文件。但它不会因此知道会话在做哪个 feature：那是从 Edit 和 Write 工具、提交和 <code>AGENTS.local.md</code>（旧名字 <code>CLAUDE.local.md</code>）得知的。这一点是读代码得出的，没有在运行着的 dashboard 上试。</li>
 </ul>
 <p><strong>为什么 INDEX 只更新、不重建。</strong> 有的仓库按书的顺序手工排过 INDEX，还写了说明，重建会把这些冲掉。代价是手写的标题会换成文档的一级标题，所以一个仓库第一次运行 <code>index</code> 时，单独做成一个提交。</p>
 <h3 id="document-standard-testing-decisions">Testing Decisions</h3>
@@ -9559,6 +9569,11 @@ flowchart TD
 <td>2026-12-28</td>
 <td>解释 TST-V 报出来的词，意思没有变</td>
 </tr>
+<tr>
+<td>0.18.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 DSGN-BV、issue #138）</td>
+</tr>
 </tbody></table>
 <hr><p class="src-inline">Source: <code>features/document-standard/design/SPEC-STANDARD.md</code></p>
 <h2 id="document-standard-spec-standard">Spec Standard</h2>
@@ -9822,7 +9837,7 @@ flowchart TD
 <li>The frontmatter <code>version</code> of the parent PRD is the skill bundle&#x27;s build number, not this one.</li>
 <li><code>change_log</code> checks the form and the order of rows from 2026-12-27 on and of every three-part row, and reports such a row in a log without the column. It cannot tell which part should have been raised: the writer judges that, and spec-review checks it.</li>
 </ul>
-<p>A plan that implements SDD or the document standard includes both the skill edits and the entries in the CLAUDE layer, the instruction files the AI reads in every session (<code>~/.claude/CLAUDE.md</code>, and the project&#x27;s <code>CLAUDE.md</code> and <code>CLAUDE.local.md</code>); both carry the same rules (parent DSGN-C).</p>
+<p>A plan that implements SDD or the document standard includes both the skill edits and the entries in the CLAUDE layer, the instruction files the AI reads in every session (<code>~/.claude/CLAUDE.md</code>, and the project&#x27;s <code>AGENTS.md</code> and <code>AGENTS.local.md</code>, or <code>CLAUDE.md</code> and <code>CLAUDE.local.md</code> under their old names); both carry the same rules (parent DSGN-C).</p>
 <h3 id="document-standard-conflicts-must">Conflicts (MUST)</h3>
 <p><strong>Report, never pick a side (MUST).</strong> When two documents, or a spec and the code, disagree: detect, then report, then ask; never silently change one of them, and never silently pick the spec side or the code side (<strong>DSGN-G</strong>).</p>
 <p>Authority goes by concern, not to one source:</p>

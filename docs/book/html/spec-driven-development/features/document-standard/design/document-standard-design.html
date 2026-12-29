@@ -489,7 +489,7 @@
 <li>没有取回到本机的分支，<code>id</code> 看不到，所以两个分支仍可能取到同一个编号。</li>
 <li><code>mark</code> 换掉整个旧标记，并把旧的打印出来；决定的复核和复议不换旧的，在那一条末尾加一行。它不检查测试是不是真的跑过，也不检查提交存不存在。</li>
 <li>分拣表和审查报告不提交。git 没有忽略它们时，脚本在本机的 <code>.git/info/exclude</code> 里加两行，不改 <code>.gitignore</code>。</li>
-<li>walter-worker 的 dashboard 会数到这里写的标记，因为它直接读文件。但它不会因此知道会话在做哪个 feature：那是从 Edit 和 Write 工具、提交和 <code>CLAUDE.local.md</code> 得知的。这一点是读代码得出的，没有在运行着的 dashboard 上试。</li>
+<li>walter-worker 的 dashboard 会数到这里写的标记，因为它直接读文件。但它不会因此知道会话在做哪个 feature：那是从 Edit 和 Write 工具、提交和 <code>AGENTS.local.md</code>（旧名字 <code>CLAUDE.local.md</code>）得知的。这一点是读代码得出的，没有在运行着的 dashboard 上试。</li>
 </ul>
 <p><strong>为什么 INDEX 只更新、不重建。</strong> 有的仓库按书的顺序手工排过 INDEX，还写了说明，重建会把这些冲掉。代价是手写的标题会换成文档的一级标题，所以一个仓库第一次运行 <code>index</code> 时，单独做成一个提交。</p>
 <h3 id="testing-decisions">Testing Decisions</h3>
@@ -1073,6 +1073,11 @@
 <td>0.17.1</td>
 <td>2026-12-28</td>
 <td>解释 <a class="id-ref" href="../../../test-plan/spec-driven-development-test-plan.html#TST-V">TST-V</a> 报出来的词，意思没有变</td>
+</tr>
+<tr>
+<td>0.18.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 <a class="id-ref" href="../../../../skill-factory/design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>、issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

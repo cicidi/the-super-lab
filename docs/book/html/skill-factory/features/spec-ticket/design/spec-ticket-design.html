@@ -110,7 +110,7 @@
 <td>有两张开着的总 issue（<a class="id-ref" href="#DSGN-U">DSGN-U</a>）</td>
 </tr>
 </tbody></table></div>
-<p>feature 默认是 <code>CLAUDE.local.md</code> 里正在做的那个，<code>--feature &lt;名字&gt;</code> 换成别的。用哪个 tracker 照 <a class="id-ref" href="#DSGN-C">DSGN-C</a>。支持 GitHub 和本地文件，本地的 <code>&lt;n&gt;</code> 是文件名，也可以只写开头的编号，例如 <code>TICKET-01</code>，brief 是 <code>01</code>；Jira 会停下，模型改照 <a href="../../../../../../../skills/spec-ticket/JIRA.md"><code>JIRA.md</code></a> 手工做（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）；这份文件只在 tracker 是 Jira 时才读，所以它自己写全了解析、工单内容、评论写法和交接表。tracker 不是私有仓库时先打印警告。新建了母工单时打印它的位置；<code>add</code> 建了 brief，而地图的 <code>## Not yet specified</code> 一节还有内容时，提醒把这个问题从那里去掉。没有机器名时不带 <code>host:</code> 标签，开工单时命令会说出来，模型把这一句写进报告（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。 退出码：0 是做完了，也包括「没有可做的」；1 是拒绝或失败，文字说明原因和怎么修；2 是命令写错了。</p>
+<p>feature 默认是 <code>AGENTS.local.md</code>（旧名字见 skill-factory 的 <a href="../../../design/skill-factory-design.html">DSGN-BV</a>）里正在做的那个，<code>--feature &lt;名字&gt;</code> 换成别的。用哪个 tracker 照 <a class="id-ref" href="#DSGN-C">DSGN-C</a>。支持 GitHub 和本地文件，本地的 <code>&lt;n&gt;</code> 是文件名，也可以只写开头的编号，例如 <code>TICKET-01</code>，brief 是 <code>01</code>；Jira 会停下，模型改照 <a href="../../../../../../../skills/spec-ticket/JIRA.md"><code>JIRA.md</code></a> 手工做（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-W">ARD-W</a>）；这份文件只在 tracker 是 Jira 时才读，所以它自己写全了解析、工单内容、评论写法和交接表。tracker 不是私有仓库时先打印警告。新建了母工单时打印它的位置；<code>add</code> 建了 brief，而地图的 <code>## Not yet specified</code> 一节还有内容时，提醒把这个问题从那里去掉。没有机器名时不带 <code>host:</code> 标签，开工单时命令会说出来，模型把这一句写进报告（<a class="id-ref" href="#DSGN-I">DSGN-I</a>）。 退出码：0 是做完了，也包括「没有可做的」；1 是拒绝或失败，文字说明原因和怎么修；2 是命令写错了。</p>
 <p><strong id="DSGN-Q"><a id="dsgn-q"></a><a class="id-ref" href="#DSGN-Q">DSGN-Q</a> 标签和评论的写法。</strong> 标签见 SDD 的 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-b--issue-和标签">PIPE-H-B</a> 和 <a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-d--认领">PIPE-H-D</a>，另有 <a class="id-ref" href="#DSGN-E">DSGN-E</a> 的 <code>ready-for-agent</code>。除了 <code>ready-for-agent</code>，缺的标签由命令建好。 每种评论的开头固定，命令靠开头认出它。walter-worker 的 <code>ww</code> 也认其中五种：<code>claimed-by:</code>、<code>released:</code>、<code>handed-off:</code>、<code>done:</code> 和 <code>## Handoff</code>，所以这几种不能改写法。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>开头</th>
@@ -178,7 +178,7 @@
 <li>总 issue 是地图时，更新它的 <code>last_action:</code> 一行：日期，加上「本次做了」的第一条。</li>
 </ol>
 <p>没有 <code>ww</code> 时，私有的 tracker 直接写评论，否则写进本机的 <code>map.md</code>。文字里像密钥的内容，有 <code>ww</code> 时由它去掉；没有时，命令看到几种常见的密钥写法就拒绝发送，别的写法它认不出。 tracker 是公开仓库时，交接的正文不发上去，也不为它建母工单。第 4、5 步照做，但地图的 <code>last_action:</code> 只写日期和「handoff kept off this public tracker」，不写「本次做了」的内容。 <code>resume</code> 打印最近的交接、各文档和任务的状态、阻塞的问题、有人认领的工单、可能还在做的其他分支，以及这个阶段接下来用哪个 skill。没有记录时照 <a class="id-ref" href="#DSGN-O">DSGN-O</a>，什么都不建。 本地的交接在 <code>map.md</code>，登记的分支可能在 <code>_feature.md</code>（<a class="id-ref" href="../decision-history/spec-ticket-decision-history.html#ARD-X">ARD-X</a>），两边都没有可比的时间；所以在本地，一个分支只要写过交接，就不再说它可能还在做。</p>
-<p><strong id="DSGN-U"><a id="dsgn-u"></a><a class="id-ref" href="#DSGN-U">DSGN-U</a> 总 issue 和限制。</strong> 在 GitHub 上，命令按这个顺序找总 issue：feature 的记录（正在做的 feature 看 <code>CLAUDE.local.md</code> 的 <code>Tracker issue:</code> 一行，其他的看 <code>ww</code> 自己的记录）；开着的地图；<a class="id-ref" href="#DSGN-N">DSGN-N</a> 的母工单。没有记录，又有两张开着的地图，或者没有地图却有两张开着的母工单，就停下，问用户留哪一张。本地只看文件：<code>map.md</code> 里有 <code>phase:</code> 一行时它就是总 issue，否则是 <code>_feature.md</code>。 在 GitHub 上，<code>add</code>、<code>open --yes</code> 和 <code>handoff --file</code> 找到或新建总 issue 以后，用 <code>ww</code> 记进 feature 的记录；feature 不是这个检出里正在做的那个时，不切换过去。 用 <code>add --type map</code> 建地图时已经有母工单，GitHub 上就把那一张变成地图：标题不变，正文换成地图的，原来的链接移到末尾的 <code>## Documents</code> 一节。 总 issue 已关闭时，不在它下面建新的，也不另开一个，因为一个 feature 只有一个总 issue（<a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图">PIPE-H-C</a>）；要不要重新打开，问用户。</p>
+<p><strong id="DSGN-U"><a id="dsgn-u"></a><a class="id-ref" href="#DSGN-U">DSGN-U</a> 总 issue 和限制。</strong> 在 GitHub 上，命令按这个顺序找总 issue：feature 的记录（正在做的 feature 看 <code>AGENTS.local.md</code> 的 <code>Tracker issue:</code> 一行，其他的看 <code>ww</code> 自己的记录）；开着的地图；<a class="id-ref" href="#DSGN-N">DSGN-N</a> 的母工单。没有记录，又有两张开着的地图，或者没有地图却有两张开着的母工单，就停下，问用户留哪一张。本地只看文件：<code>map.md</code> 里有 <code>phase:</code> 一行时它就是总 issue，否则是 <code>_feature.md</code>。 在 GitHub 上，<code>add</code>、<code>open --yes</code> 和 <code>handoff --file</code> 找到或新建总 issue 以后，用 <code>ww</code> 记进 feature 的记录；feature 不是这个检出里正在做的那个时，不切换过去。 用 <code>add --type map</code> 建地图时已经有母工单，GitHub 上就把那一张变成地图：标题不变，正文换成地图的，原来的链接移到末尾的 <code>## Documents</code> 一节。 总 issue 已关闭时，不在它下面建新的，也不另开一个，因为一个 feature 只有一个总 issue（<a href="../../../../../../features/spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-c--什么时候建地图">PIPE-H-C</a>）；要不要重新打开，问用户。</p>
 <p>命令做不到的事：</p>
 <ul>
 <li><code>done</code> 只能证明有提交，不能证明测试通过，也不查还有没有没提交的文件。</li>
@@ -540,7 +540,7 @@ flowchart TD
 flowchart TD
   start([&quot;开始：ww 不在 PATH 上、没有 tracker 命令、&lt;br/&gt;退出码不是 0，或者没有打印出一个 JSON 对象；&lt;br/&gt;脚本会说明这一点&quot;])
   fb[&quot;找写着 tracker: VALUE 的一行；&lt;br/&gt;先找到的那一行算数&quot;]
-  inProj{&quot;这一行在项目的&lt;br/&gt;CLAUDE.local.md 里吗？&quot;}
+  inProj{&quot;这一行在项目的 AGENTS.local.md 里吗？&lt;br/&gt;（没有这个文件时看 CLAUDE.local.md）&quot;}
   inUser{&quot;这一行在 ~/.claude/CLAUDE.md 里吗？&quot;}
   fall[&quot;用 local，本地 tracker 在&lt;br/&gt;~/.ww/tracker 下&quot;]
   val{&quot;值是哪一个？&quot;}
@@ -857,11 +857,11 @@ flowchart TD
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：找出这个 feature 唯一的总 issue&lt;br/&gt;（工单挂在它下面；交接是&lt;br/&gt;它上面的评论）&quot;])
-  slug{&quot;给了 --feature，或者 CLAUDE.local.md&lt;br/&gt;里有正在做的 feature 吗？&quot;}
+  slug{&quot;给了 --feature，或者 AGENTS.local.md&lt;br/&gt;里有正在做的 feature 吗？&quot;}
   askF([&quot;停止：要问用户是哪个 feature&quot;])
   loc{&quot;tracker 是 local 吗？&quot;}
   lmap[&quot;map.md 里有 phase: 一行时它就是总 issue，&lt;br/&gt;否则是 _feature.md&quot;]
-  line{&quot;feature 的记录里写了总 issue 吗&lt;br/&gt;（正在做的看 CLAUDE.local.md 的&lt;br/&gt;Tracker issue: 一行，别的看 ww 的记录）？&quot;}
+  line{&quot;feature 的记录里写了总 issue 吗&lt;br/&gt;（正在做的看 AGENTS.local.md 的&lt;br/&gt;Tracker issue: 一行，别的看 ww 的记录）？&quot;}
   useLine[&quot;那个 issue 就是总 issue&quot;]
   map{&quot;有几张开着的 map issue，带着标签&lt;br/&gt;wayfinder:map 和 feature:F，&lt;br/&gt;并且通过了 host 过滤？&quot;}
   useMap[&quot;这个 map issue 就是总 issue&quot;]
@@ -1403,6 +1403,11 @@ flowchart TD
 <td>0.8.0</td>
 <td>2026-12-28</td>
 <td>试用后修改：公开的 tracker 上 <code>add</code> 先问；重跑 <code>handoff --file</code> 会再发一次；本地交过班的分支不算在做；打印的 <code>gh</code> 写明仓库；jira 加 next。按例外做（ARD-ED；这次改动是用户要求的）</td>
+</tr>
+<tr>
+<td>0.9.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>、issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

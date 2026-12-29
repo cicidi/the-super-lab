@@ -155,6 +155,13 @@
 <td>全部通过</td>
 <td>通过 2026-12-27</td>
 </tr>
+<tr>
+<td id="TST-AI"><a id="tst-ai"></a><a class="id-ref" href="#TST-AI">TST-AI</a></td>
+<td>新旧文件名：只有新的、只有旧的、两个都有、都没有时，工具找到的 feature、tracker 和离线设置都对；规则只在 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a></td>
+<td><code>python3 -m pytest -q tests/test_project_files.py</code></td>
+<td>全部通过</td>
+<td>not run</td>
+</tr>
 </tbody></table></div>
 <p><a class="id-ref" href="#TST-S">TST-S</a> 的结果：2026-12-28 第一次不通过：多了一个不带前缀的 <code>import-media</code>，来自 plugin 以外的一份。用户同意去掉以后重跑，包的名单都对，没有不带前缀的重复。2026-12-25 用户的机器从旧安装迁移以后，新会话列出 <code>the-super-lab:</code> 13 个、<code>mattpocock-skills:</code> 4 个、<code>the-super-lab-personal:</code> 9 个，没有不带前缀的重复。两个 humanizer 包是 2026-12-27 查的，见 namespace 分篇的<a href="../design/skill-factory-design-namespace.html#现在做到哪里">现在做到哪里</a>。</p>
 <p>脚本一：</p>
@@ -218,7 +225,7 @@ same &quot;$S/CONVENTIONS.md&quot; &quot;$(at the-super-lab installPath)/CONVENT
 <tr>
 <td id="TST-N"><a id="tst-n"></a><a class="id-ref" href="#TST-N">TST-N</a></td>
 <td>连续两次给出同类纠正，再运行 <code>/bug</code> 的 Heal</td>
-<td>先把要写进 CLAUDE.md 的规则给用户看；只检查 hook 并告诉用户，不替用户注册</td>
+<td>先把要写进 <code>AGENTS.md</code> 的规则给用户看；只检查 hook 并告诉用户，不替用户注册</td>
 </tr>
 <tr>
 <td id="TST-O"><a id="tst-o"></a><a class="id-ref" href="#TST-O">TST-O</a></td>
@@ -464,6 +471,10 @@ same &quot;$S/CONVENTIONS.md&quot; &quot;$(at the-super-lab installPath)/CONVENT
 <td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Y">PRD-Y</a></td>
 <td><a class="id-ref" href="#TST-AH">TST-AH</a></td>
 </tr>
+<tr>
+<td><a class="id-ref" href="../prd/skill-factory-prd.html#PRD-Z">PRD-Z</a></td>
+<td><a class="id-ref" href="#TST-AI">TST-AI</a></td>
+</tr>
 </tbody></table></div>
 <h3 id="旧编号">旧编号</h3>
 <p>2026-08-02 合并用的 77 个测试（T1.1 到 T5.2）和第一版的场景编号（SC、SE、SI、DA、WR、MT、CR、NC、QG、CI 开头）已经不用，旧文在 <code>git show 58d6a97:docs/features/skill-factory/test-plan/skill-factory-test-plan.md</code>。 别的文档提到 T3.4.1、T3.5.2、T3.5.3 时，指的是那一版里讲 bug 和 research 分支的用例；现在分别由 <a href="../features/research/test-plan/research-test-plan.html">research 的 test-plan</a> 覆盖。</p>
@@ -617,6 +628,11 @@ same &quot;$S/CONVENTIONS.md&quot; &quot;$(at the-super-lab installPath)/CONVENT
 <td>0.11.1</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#TST-S">TST-S</a> 去掉重复的一份以后重跑，通过</td>
+</tr>
+<tr>
+<td>0.12.0</td>
+<td>2026-12-28</td>
+<td>加 <a class="id-ref" href="#TST-AI">TST-AI</a>：新旧文件名；<a class="id-ref" href="#TST-N">TST-N</a> 改用新名字（issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

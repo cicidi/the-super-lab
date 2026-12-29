@@ -77,7 +77,7 @@
 <p><strong id="PRD-AB"><a id="prd-ab"></a><a class="id-ref" href="#PRD-AB">PRD-AB</a> 深入调查只出报告。</strong> 它不直接改线上的东西，修法写进报告由用户决定；也不自动提 GitHub issue，用户要求时才提（8f2adb13，2026-12-12）。 用户看过根因以后说「修吧」或「按你的判断来」，就可以改本地代码；用户要求时才提交，不碰线上（用户 2026-12-26 定，<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AA">ARD-AA</a>）。 报告保存成文件，章节按 <code>report</code> 文档类型的八节（spec-driven-development 的 <a class="id-ref" href="../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.html#ARD-CU">ARD-CU</a>）；存在哪里见 design 的 <a href="../design/research-design.html">DSGN-Q</a>。</p>
 <p><strong id="PRD-AC"><a id="prd-ac"></a><a class="id-ref" href="#PRD-AC">PRD-AC</a> 查不到就停下来问。</strong> 这一条只用于深入调查。粗略估算，花了大约 15 到 20 分钟或十美元左右，仍然没有任何信息，就停下来问，并附上已经查过的内容。 有进展但没结论时，到这个量也汇报一次；用户说一直跑时不受此限（8f2adb13，2026-12-12）。 agent 看不到花费，所以用开始时间和查询的轮数来估，大约十轮算到量；十轮这个数是 agent 提的，用户没有确认。无人在场时不提问，把查过的内容和阻塞项交回（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
 <p><strong id="PRD-AD"><a id="prd-ad"></a><a class="id-ref" href="#PRD-AD">PRD-AD</a> 第三方 skill。</strong> 公开网络的探索型搜索用 last30days，它是查最近 30 天公开讨论的插件；查稳定的事实用官方文档和普通的网页搜索。academic-research-skills 只用于个人课题，工作里不用（8f2adb13，2026-12-12）。</p>
-<p><strong id="PRD-AE"><a id="prd-ae"></a><a class="id-ref" href="#PRD-AE">PRD-AE</a> 默认当作工作课题。</strong> 用户明说，或项目的 <code>CLAUDE.local.md</code> 里标明，才算个人课题。 不为这件事追问（8f2adb13，2026-12-12）。</p>
+<p><strong id="PRD-AE"><a id="prd-ae"></a><a class="id-ref" href="#PRD-AE">PRD-AE</a> 默认当作工作课题。</strong> 用户明说，或项目的 <code>AGENTS.local.md</code> 里标明，才算个人课题。 不为这件事追问（8f2adb13，2026-12-12）。</p>
 <p><strong id="PRD-AF"><a id="prd-af"></a><a class="id-ref" href="#PRD-AF">PRD-AF</a> 公开查询不带内部信息。</strong> 发到公开网络或第三方服务的查询里，不写内部的 ID、主机名、客户数据和代码。 这条由 spec-review 提出，agent 判断后写入，用户没有逐条确认（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
 <p><strong id="PRD-AG"><a id="prd-ag"></a><a class="id-ref" href="#PRD-AG">PRD-AG</a> 入口要能被选中。</strong> <code>research</code> 的描述开头写清什么时候先加载它，接着写关键触发词，包括访谈类和找根因类的；用户设置里这个 skill 要显示描述。 否则一句“research 一下 X”会被别的带描述的 skill 接走（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-V">ARD-V</a>、<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-AC">ARD-AC</a>；用户 2026-12-12 确认，会话 8f2adb13）。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
@@ -179,6 +179,11 @@
 <td>0.4.0</td>
 <td>2026-12-27</td>
 <td>命令和文件夹改用现在的名字 <code>ww</code>、<code>~/.ww</code>（walter-worker 的 ARD-Q）</td>
+</tr>
+<tr>
+<td>0.5.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>、issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>

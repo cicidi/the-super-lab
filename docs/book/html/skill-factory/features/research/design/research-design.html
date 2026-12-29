@@ -51,7 +51,7 @@
 <p>本 skill 没有脚本，全靠 agent 读文字执行。合并实现之前只有一个 SKILL.md，之后是一个 SKILL.md 加六份方法文件（<a class="id-ref" href="#DSGN-P">DSGN-P</a>）。 发现未知分支的规则来自 find-my-unknown（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-H">ARD-H</a>、<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-I">ARD-I</a>）。 写设计文档分支沿用 superpowers:brainstorming 的清单，去掉了&quot;视觉辅助&quot;和&quot;提交&quot;两步（清单原文见 opencode 会话 ses_14bdec5d，2026-06-10）。 小测验分支照搬 find-my-unknown 的 Quiz 一节，只加了&quot;没有代码改动时考刚讨论的话题&quot;（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-M">ARD-M</a>）。</p>
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 选分支。</strong> Step 0 先看是否有人在场（<a class="id-ref" href="../prd/research-prd.html#PRD-A">PRD-A</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-M">PRD-M</a>）。 如果是子 agent、拿到了 wayfinder 的调研 brief，或者会话不能交互，就全程不问任何问题。 2026-12-12 起它不再直接进 Branch C：无人在场是运行条件，先判断目的，再按各方法无人在场的规则做（<a class="id-ref" href="#DSGN-O">DSGN-O</a>、<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。 用户说&quot;考考我&quot;或&quot;quiz me&quot;时，直接进 Branch D（<a class="id-ref" href="../prd/research-prd.html#PRD-N">PRD-N</a>）。 其他情况按 <a class="id-ref" href="#DSGN-O">DSGN-O</a> 判断目的，不再固定只问“你想做什么”这一句（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-R">ARD-R</a>）。 合并后各方法共用 <a class="id-ref" href="#DSGN-N">DSGN-N</a> 的三条规则，访谈类的规则合成一套（<a class="id-ref" href="../prd/research-prd.html#PRD-B">PRD-B</a>、<a class="id-ref" href="#DSGN-R">DSGN-R</a>、<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-Q">ARD-Q</a>）。</p>
-<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 默默扫描（A1）。</strong> 提问前，先读相关代码和项目规则文件（CLAUDE.md、CONVENTIONS.md）。 弄清已有什么、有哪些约束、哪些决定还没做；这一步不问用户（<a class="id-ref" href="../prd/research-prd.html#PRD-E">PRD-E</a>）。</p>
+<p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> 默默扫描（A1）。</strong> 提问前，先读相关代码和项目规则文件（<code>AGENTS.md</code>、<a href="../../../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a>；旧名字见 skill-factory 的 <a href="../../../design/skill-factory-design.html">DSGN-BV</a>）。 弄清已有什么、有哪些约束、哪些决定还没做；这一步不问用户（<a class="id-ref" href="../prd/research-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 访谈（A2）。</strong> 一次只问一个问题，等用户回答后再问下一个（<a class="id-ref" href="../prd/research-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/research-prd.html#PRD-D">PRD-D</a>）。 提问顺序：先问会改变架构的（数据模型、API 形状、权限），再问范围，再问沿用哪种约定，最后问优化选择（<a class="id-ref" href="../prd/research-prd.html#PRD-E">PRD-E</a>）。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> 深度控制。</strong> 判断标准是&quot;这里错了，改起来多贵&quot;：改起来贵就深问 2 到 3 轮，便宜就问一轮（<a class="id-ref" href="../prd/research-prd.html#PRD-F">PRD-F</a>）。 每个话题最多 2 到 3 轮，然后总结并换话题。用户答&quot;不知道&quot;时，agent 解释选项、选一个默认值，或去查资料。 停止条件：用户连续两次以上说&quot;你看着办&quot;（<a class="id-ref" href="../decision-history/research-decision-history.html#ARD-I">ARD-I</a>，见 <a class="id-ref" href="#QUES-E">QUES-E</a>）。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 辅助工具。</strong> 三个工具服务于访谈，不替代访谈（<a class="id-ref" href="../prd/research-prd.html#PRD-G">PRD-G</a>）。 盲区扫描：用户似乎不了解代码库的约束时，agent 先自己查，再把发现变成一个问题。 原型：用户说&quot;看到才知道&quot;时，生成 2 到 3 个 HTML 原型让用户挑。 参考：用户说&quot;做成像 X 那样&quot;时，agent 读 X 并提取要点。</p>
@@ -216,7 +216,7 @@ flowchart TD
   start([&quot;开始：Interview（访谈）&quot;])
   unatt{&quot;Unattended（无人值守）：没有人在场吗？&quot;}
   hb([&quot;结束：不访谈，也不自己回答这些问题；&lt;br/&gt;交回 needs a human present，并按优先级&lt;br/&gt;列出你的问题，每个附上&lt;br/&gt;你推荐的答案&quot;])
-  a1a[&quot;Phase A1: Scan and Prepare（静默准备）&lt;br/&gt;1. 读相关的代码和项目的规则文件&lt;br/&gt;（CLAUDE.md、CONVENTIONS.md）&quot;]
+  a1a[&quot;Phase A1: Scan and Prepare（静默准备）&lt;br/&gt;1. 读相关的代码和项目的规则文件&lt;br/&gt;（AGENTS.md 或旧的 CLAUDE.md、&lt;br/&gt;CONVENTIONS.md）&quot;]
   a1b[&quot;2. 摸清现状：已经有什么，&lt;br/&gt;有哪些约束在起作用&quot;]
   a1c[&quot;3. 找出缺口：哪些决定还没有做&quot;]
   unf{&quot;4. 对这块地方不熟悉吗？&quot;}
@@ -875,7 +875,7 @@ flowchart TD
   runL30[[&quot;用 last30days skill&quot;]]
   plain[&quot;用普通的 web search，&lt;br/&gt;并说明你这样做了&quot;]
   official[&quot;读官方文档，或用普通的 web search；&lt;br/&gt;不要用 last30days，即使这次查找&lt;br/&gt;整体上是 exploratory&quot;]
-  pers{&quot;academic-research-skills 插件：&lt;br/&gt;话题是个人的吗？（用户这样说了，或&lt;br/&gt;CLAUDE.local.md 明明白白这样写了；&lt;br/&gt;不要问用户）&quot;}
+  pers{&quot;academic-research-skills 插件：&lt;br/&gt;话题是个人的吗？（用户这样说了，或&lt;br/&gt;AGENTS.local.md 明明白白这样写了；&lt;br/&gt;不要问用户）&quot;}
   inst{&quot;装了这个插件吗？&quot;}
   useAc[[&quot;用这个插件&quot;]]
   never[&quot;不要用；工作话题绝不用&quot;]
@@ -1214,6 +1214,11 @@ flowchart TD
 <td>0.6.1</td>
 <td>2026-12-28</td>
 <td>Flow：提 issue 改用 github-issue-reporter</td>
+</tr>
+<tr>
+<td>0.7.0</td>
+<td>2026-12-28</td>
+<td>项目的文件改用新名字 <code>AGENTS.local.md</code> 和 <code>AGENTS.md</code>（skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design.html#DSGN-BV">DSGN-BV</a>、issue #138）</td>
 </tr>
 </tbody></table></div>
       </div>
