@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: must
-corpus_sha: becaad8b38d3ae9c
+corpus_sha: de3bc26bae2f8549
 items:
 - id: MUST-BE
   verdict: pass
@@ -11,8 +11,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md:39 states the PIPE-A-D ask and skipped line; check_commit_gates.py
-    review enforces it; spec-write SKILL step 14 reflects it
+  evidence: pipeline-design.md PIPE-A-D; spec-write SKILL.md step 14 asks first, writes
+    skipped-by-user; check_commit_gates.py review gate
   confidence: 0.9
 - id: MUST-AJ
   verdict: pass
@@ -22,9 +22,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md:72 states the three owner labels and proactive blind
-    spots; spec-write SKILL step 10 and SPEC-STANDARD sub-problem ownership reflect
-    it
+  evidence: pipeline-design.md PIPE-C step 7 labels sub-problems AI查/人决定; spec-write
+    step 10 writes ownership table; SPEC-STANDARD.md Sub-problem ownership
   confidence: 0.85
 - id: MUST-BS
   verdict: pass
@@ -34,8 +33,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md:78 PIPE-E-A; run_spec_checks --ready names blocking
-    questions (ready()); wayfinder SKILL checks blocking before Downstream
+  evidence: pipeline-design.md PIPE-E-A; wayfinder SKILL.md blocks Downstream; run_spec_checks.py
+    --ready names blocking QUES rows
   confidence: 0.85
 - id: MUST-BG
   verdict: pass
@@ -45,9 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md:79 PIPE-E-B five items; run_spec_checks ready() checks
-    Resources Needed for the five items; spec-write SKILL step 6 reflects
-  confidence: 0.85
+  evidence: pipeline-design.md PIPE-E-B five items; run_spec_checks.py ready() checks
+    Resources Needed for each of five items
+  confidence: 0.9
 - id: MUST-AK
   verdict: pass
   votes:
@@ -56,8 +55,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md:142 and SPEC-STANDARD Sub-problem ownership table;
-    spec-write SKILL step 10; test_tst_p_ownership.py checks the table
+  evidence: SPEC-STANDARD.md Sub-problem ownership; spec-write step 10 requires 子问题归属
+    table; checks/sections.py check_ownership
   confidence: 0.85
 - id: MUST-AL
   verdict: pass
@@ -67,8 +66,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md:148 three owner values; sections.py check_ownership
-    rejects other values; spec-write step 10 says add blind-spot rows
+  evidence: SPEC-STANDARD.md Sub-problem ownership three owners; checks/sections.py
+    check_ownership rejects other owner values
   confidence: 0.85
 - id: MUST-BX
   verdict: pass
@@ -78,8 +77,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: pipeline-design.md:149 traceable basis or UNKNOWN; SPEC-STANDARD Chapter
-    3 Evidence; spec-write step 10 says do not guess
+  evidence: SPEC-STANDARD.md Sub-problem ownership (UNKNOWN when unfound); spec-write
+    step 10 repeats it; test_tst_p_ownership.py
   confidence: 0.8
 - id: MUST-AN
   verdict: pass
@@ -89,9 +88,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent design DSGN-C states skill plus CLAUDE-layer entries in the same
-    plan; impl-plan IMPL-R tracks the CLAUDE-layer sync
-  confidence: 0.8
+  evidence: parent design DSGN-C requires skill and CLAUDE-layer edits in one plan;
+    parent impl-plan IMPL-R syncs CLAUDE layer with skills
+  confidence: 0.7
 - id: MUST-BI
   verdict: pass
   votes:
@@ -100,8 +99,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: reader design DSGN-N-H states html-skip may not wrap L1; SPEC-HTML-STANDARD
-    Fidelity repeats it ('may wrap L4, never L1')
+  evidence: 'reader design DSGN-N-B forbids html-skip around L1; SPEC-HTML-STANDARD
+    Fidelity: html-skip may wrap L4, never L1'
   confidence: 0.85
 - id: MUST-AO
   verdict: pass
@@ -111,8 +110,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: reader design DSGN-N-B content-not-lost table; SPEC-HTML-STANDARD Fidelity
-    L1 'complete' and 'one paragraph never stands in for a section'
+  evidence: reader design DSGN-N-B content not lost; SPEC-HTML-STANDARD Fidelity table
+    L1 complete, one paragraph never stands in for section
   confidence: 0.85
 - id: MUST-AP
   verdict: pass
@@ -122,9 +121,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'reader design DSGN-N-B requires ids visible; SPEC-HTML-STANDARD Fidelity:
-    ''Every id is visible as written in the markdown'''
-  confidence: 0.85
+  evidence: 'reader design DSGN-N-B ids visible; SPEC-HTML-STANDARD: every id visible
+    as written in the markdown'
+  confidence: 0.9
 - id: MUST-AQ
   verdict: pass
   votes:
@@ -133,9 +132,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'reader design DSGN-N-B ''not allowed'' list; SPEC-HTML-STANDARD: ''Not
-    allowed: a page of summaries only, headings without their sections'''
-  confidence: 0.8
+  evidence: 'reader design DSGN-N-B forbids summary-only pages; SPEC-HTML-STANDARD:
+    not allowed a page of summaries only'
+  confidence: 0.85
 - id: MUST-AR
   verdict: pass
   votes:
@@ -144,9 +143,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: reader design DSGN-N-B forbids replacing a whole page with a pointer;
-    SPEC-HTML-STANDARD 'Not allowed' list covers summary-only pages
-  confidence: 0.7
+  evidence: reader design DSGN-N-B forbids replacing a page with 见原文; SPEC-HTML-STANDARD
+    forbids headings without sections
+  confidence: 0.75
 - id: MUST-AS
   verdict: pass
   votes:
@@ -155,9 +154,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'reader design DSGN-N-B forbids markdown preview as the page; SPEC-HTML-STANDARD:
-    ''raw markdown shown as the page'' not allowed'
-  confidence: 0.8
+  evidence: reader design DSGN-N-B forbids markdown preview pages; SPEC-HTML-STANDARD
+    forbids raw markdown shown as the page
+  confidence: 0.85
 - id: MUST-AT
   verdict: pass
   votes:
@@ -166,9 +165,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: reader design DSGN-N-C states top banner naming parent and pointing edits
-    to .md; design is the enforcing reflection
-  confidence: 0.7
+  evidence: reader design DSGN-N-C requires top note and parent name; not repeated
+    in SPEC-HTML-STANDARD, so enforcement is by design only
+  confidence: 0.5
 - id: MUST-AU
   verdict: pass
   votes:
@@ -177,9 +176,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'reader design DSGN-N-C states the bottom Canonical: line listing every
-    part path'
-  confidence: 0.7
+  evidence: 'reader design DSGN-N-C requires Canonical: path at part bottom; not repeated
+    in SPEC-HTML-STANDARD, stated in design only'
+  confidence: 0.5
 - id: MUST-AV
   verdict: pass
   votes:
@@ -189,7 +188,7 @@ items:
   - pass
   - pass
   evidence: 'reader design DSGN-N-D offline reading MUST; SPEC-HTML-STANDARD: text
-    and SVG open offline, fonts and Mermaid may load from network'
+    and SVG open offline, fonts and Mermaid may load'
   confidence: 0.85
 - id: MUST-AW
   verdict: pass
@@ -199,8 +198,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'reader design DSGN-N-D forbids secrets and raw/ evaluation text; SPEC-HTML-STANDARD
-    Site: ''put no secret and no raw evaluation text'''
+  evidence: 'reader design DSGN-N-D no secrets or raw eval text; SPEC-HTML-STANDARD:
+    put no secret and no raw evaluation text in markdown'
   confidence: 0.85
 - id: MUST-AX
   verdict: pass
@@ -210,9 +209,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'reader design DSGN-N-D forbids runtime .md reading except debugging;
-    SPEC-HTML-STANDARD: a script makes every page, pages are generated'
-  confidence: 0.7
+  evidence: reader design DSGN-N-D no runtime .md reads; SPEC-HTML-STANDARD says a
+    script makes every page; stated in design only
+  confidence: 0.55
 - id: MUST-AY
   verdict: pass
   votes:
@@ -221,9 +220,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: reader design DSGN-N-D states differing font sizes and no a/b/c or 1/2/3
-    paragraph numbering; test_tst_u checks heading scale in reader
-  confidence: 0.7
+  evidence: reader design DSGN-N-D distinct sizes, no a/b/c numbering; ARD-CS and
+    ARD-BI record it; not repeated in SPEC-HTML-STANDARD
+  confidence: 0.5
 - id: MUST-BC
   verdict: pass
   votes:
@@ -232,8 +231,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'reader design DSGN-N-F rebuild before commit; SPEC-HTML-STANDARD Site:
-    ''Before any commit that changes markdown, rebuild'' (ARD-CF)'
+  evidence: 'reader design DSGN-N-F rebuild before commit; SPEC-HTML-STANDARD: before
+    any commit that changes markdown, rebuild; spec-write step 15'
   confidence: 0.85
 - id: MUST-BO
   verdict: pass
@@ -243,9 +242,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'SPEC-HTML-STANDARD Pages section: spec-to-demo and Artifact pages raise
-    version by 1 each generation (ARD-CN); reader design DSGN-N-F'
-  confidence: 0.85
+  evidence: reader design DSGN-N-F version +1 on spec-to-demo pages; SPEC-HTML-STANDARD
+    Pages section repeats the +1 rule
+  confidence: 0.8
 - id: MUST-AZ
   verdict: pass
   votes:
@@ -254,9 +253,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'reader design DSGN-N-G: any mechanical converter must still meet DSGN-N-B;
-    it is an optional addition, the MUST is the fidelity bar'
-  confidence: 0.65
+  evidence: reader design DSGN-N-G permits a mechanical converter that must still
+    meet DSGN-N-B; the MUST is the DSGN-N-B fidelity rule
+  confidence: 0.6
 - id: MUST-BP
   verdict: pass
   votes:
@@ -265,8 +264,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design-tracker.md:52 feature:<f> and project: labels; sdd_tracker.py
-    and tracker-tests enforce feature label filtering'
+  evidence: pipeline-design-tracker.md PIPE-H-B feature label on every issue; IMPL-BR
+    sdd_tracker.py creates tickets with feature labels
   confidence: 0.8
 - id: MUST-BQ
   verdict: pass
@@ -276,8 +275,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'pipeline-design-tracker.md:124 local: path rule; check_commit_gates.py
-    check_tracker verifies existing local file in repo or ~/.ww/tracker'
+  evidence: pipeline-design-tracker.md PIPE-H-G local path rule; check_commit_gates.py
+    check_tracker accepts only existing local files in repo or local tracker
   confidence: 0.9
 - id: MUST-B
   verdict: pass
@@ -287,8 +286,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Entry file MUST; sections.py ENTRY_ONLY requires part links
-    back to entry; parent_complete checks entry exists
+  evidence: SPEC-STANDARD.md Entry file MUST; checks/sections.py requires part link
+    to entry; parent_complete checks entry exists
   confidence: 0.85
 - id: MUST-F
   verdict: pass
@@ -298,9 +297,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Translation copies MUST; checks/no_commit.py flags tracked
-    translation copies; translation_banner.py checks banner
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Translation copies MUST; checks/translation_banner.py
+    and no_commit.py enforce banner and no commit
+  confidence: 0.9
 - id: MUST-CC
   verdict: pass
   votes:
@@ -309,8 +308,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD impl-plan tasks MUST; checks/impl_tasks.py enforces Depends/Blocks
-    lines and two-way edges
+  evidence: SPEC-STANDARD.md Dependencies and order MUST; checks/impl_tasks.py checks
+    Depends on, Blocks and reciprocal edges
   confidence: 0.9
 - id: MUST-CL
   verdict: pass
@@ -320,8 +319,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD 'Finished items stay' MUST; document-standard DSGN-E and
-    spec-write/spec-review reflect it; ARD-EH
+  evidence: SPEC-STANDARD.md Finished items stay MUST; spec-write and spec-review
+    SKILL.md state it; TST-BN test_tst_bn_finished_items.py
   confidence: 0.85
 - id: MUST-Q
   verdict: pass
@@ -331,9 +330,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD IDs 'An id never changes' MUST; checks/ids.py flags duplicate
-    definitions; spec.py id never reuses ids
-  confidence: 0.8
+  evidence: SPEC-STANDARD.md An id never changes MUST; checks/ids.py check_feature_ids
+    flags repeated definitions; spec.py id never reuses
+  confidence: 0.75
 - id: MUST-R
   verdict: pass
   votes:
@@ -342,9 +341,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Old-to-new table MUST (ARD-AP); reader and design keep old
-    anchors and 对照表 entries (e.g. ARD-BZ)
-  confidence: 0.75
+  evidence: SPEC-STANDARD.md Old-to-new table MUST; spec-write step 12 keeps old anchor
+    above renamed heading
+  confidence: 0.7
 - id: MUST-CK
   verdict: pass
   votes:
@@ -353,8 +352,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Scope of an id MUST; checks/ids.py check_feature_ids enforces
-    per-feature uniqueness; refs check for REF ids
+  evidence: SPEC-STANDARD.md Scope of an id MUST; checks/ids.py per-feature uniqueness;
+    checks/refs.py REF unique across docs/features
   confidence: 0.85
 - id: MUST-CF
   verdict: pass
@@ -364,8 +363,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Either language MUST with keyword pairs table; open_questions.py
-    enforces English Blocking header
+  evidence: SPEC-STANDARD.md Either language MUST; marks, open_questions, and sdd_tracker
+    tests accept English and Chinese keywords
   confidence: 0.85
 - id: MUST-U
   verdict: pass
@@ -375,9 +374,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Current rule only MUST; checks/struck_links.py check_strikethrough
-    flags strikethrough outside decision-history
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Current rule only MUST; checks/struck_links.py check_strikethrough
+    limits strikethrough to decision-history and judgment-log
+  confidence: 0.9
 - id: MUST-CI
   verdict: pass
   votes:
@@ -386,9 +385,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Concise MUST (ARD-EB); spec-write step 13 concise pass;
-    spec-review DSGN-F applies it to old text too
-  confidence: 0.75
+  evidence: SPEC-STANDARD.md Say it once MUST; spec-review DSGN-F repeat rule; checks
+    on repeated facts in spec-review and refs
+  confidence: 0.7
 - id: MUST-CJ
   verdict: pass
   votes:
@@ -397,8 +396,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Citing instead of repeating MUST; checks/refs.py enforces
-    REF id citations and no spec-to-skill links
+  evidence: SPEC-STANDARD.md Write once cite elsewhere MUST; checks/refs.py REF citations;
+    spec.py cite prints link; spec-write step 4
   confidence: 0.85
 - id: MUST-N
   verdict: pass
@@ -408,9 +407,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Readability MUST (PRD-M); TST-V in test-plan runs the undergraduate
-    reader test; spec-write step 13 applies it
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Readability MUST; spec-write step 13 readability pass;
+    test_tst_v_readability.py run_readability harness
+  confidence: 0.8
 - id: MUST-V
   verdict: pass
   votes:
@@ -419,8 +418,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Decision history MUST; checks/decision_log.py flags rows
-    without an Evidence Appendix entry
+  evidence: SPEC-STANDARD.md An entry for each decision MUST; checks/decision_log.py
+    flags rows without Evidence Appendix entry
   confidence: 0.9
 - id: MUST-CH
   verdict: pass
@@ -430,8 +429,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Challenge MUST (ARD-EC); spec.py mark challenged writes
-    the line; spec-review DSGN-E reflects
+  evidence: SPEC-STANDARD.md Challenge MUST; spec-review DSGN-E and spec.py mark challenged;
+    decision-history Challenged line rule
   confidence: 0.8
 - id: MUST-D
   verdict: pass
@@ -441,9 +440,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Over the cap MUST; checks/size.py enforces caps; spec-write
-    step 6 says split along boundaries, not by line count
-  confidence: 0.85
+  evidence: 'SPEC-STANDARD.md Over the cap MUST: compress, trim, split by boundary;
+    spec-write step 6 splits and asks for exception'
+  confidence: 0.7
 - id: MUST-Z
   verdict: pass
   votes:
@@ -452,8 +451,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD L1 is never deleted MUST; document-standard DSGN-I and spec-review
-    reflect the L1 priority
+  evidence: SPEC-STANDARD.md L1 never deleted MUST; spec-review and spec-write state
+    it; CONTENT-PRIORITY and check_l1_delta.py enforce no L1 loss
   confidence: 0.8
 - id: MUST-BD
   verdict: pass
@@ -463,9 +462,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD INDEX/book rebuild MUST (ARD-CF); spec-write step 15 runs
-    build_sdd_site.py --check and rebuilds before commit
-  confidence: 0.85
+  evidence: SPEC-STANDARD.md Rebuild before the commit MUST; spec-write step 15 runs
+    build_sdd_site.py --check; PIPE-A-C commit gate
+  confidence: 0.8
 - id: MUST-AA
   verdict: pass
   votes:
@@ -474,9 +473,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Merging MUST; spec-organize Mode C says every original decision
-    stays, superseded ones included
-  confidence: 0.85
+  evidence: 'SPEC-STANDARD.md Merging MUST; spec-organize SKILL.md Mode C: every original
+    stays in Evidence Appendix'
+  confidence: 0.8
 - id: MUST-Y
   verdict: pass
   votes:
@@ -485,8 +484,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Report, never pick a side MUST; spec-organize Mode D says
-    report and ask, never pick a side silently
+  evidence: 'SPEC-STANDARD.md Report never pick a side MUST; spec-organize SKILL.md
+    Mode D: never pick a side silently'
   confidence: 0.85
 - id: MUST-BA
   verdict: pass
@@ -496,8 +495,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Nothing only in a figure MUST; spec-review severity 3 for
-    figure breaks naming the SVG file (spec-review design)
+  evidence: SPEC-STANDARD.md Nothing only in a figure MUST; checks/figures.py and
+    figure_tree.py; spec-review reports severity 3 naming SVG
   confidence: 0.8
 - id: MUST-AG
   verdict: pass
@@ -507,6 +506,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: SPEC-STANDARD Evidence MUST (Chapter 3, ARD-BW); spec-write step 10 says
-    UNKNOWN when not found, no guessing
-  confidence: 0.8
+  evidence: SPEC-STANDARD.md Evidence MUST cites raw path, URL, ARD or commit, else
+    UNKNOWN; pipeline-design PIPE-L; semantic, enforced by spec-review
+  confidence: 0.7
