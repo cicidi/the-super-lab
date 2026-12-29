@@ -41,7 +41,8 @@ PROTECTED block never comes onto the list.
    Repair that, for example log in with `gh`, or name the tracker, then scan again:
    `--tracker <owner>/<repo>`, or `--tracker <folder>` for local files (`~/.ww/tracker`).
    Name the local folder only when the user says that the tickets are there, never
-   because GitHub cannot be reached.
+   because GitHub cannot be reached. When the scan names an `offline:` line, GitHub is
+   not asked at all: tell the user, who alone may change that line.
 2. **Read every text file on the list** whose `内容已读` cell is empty: the rows
    nobody has confirmed too, because the user needs to know what is in them before
    deciding. For a folder row, read the text files in it. Look for conclusions and

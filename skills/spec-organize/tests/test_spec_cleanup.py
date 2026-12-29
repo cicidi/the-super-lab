@@ -195,7 +195,7 @@ print(json.dumps({{"kind": kind, "repo": option[1] if kind == "github" else "", 
         (bin_ / name).write_text(text % sys.executable, encoding="utf-8")
         (bin_ / name).chmod(0o755)
     (home / "down").touch() if down else (home / "down").unlink(missing_ok=True)
-    return {"HOME": str(home), "PATH": f"{bin_}:/usr/bin:/bin"}
+    return {"HOME": str(home), "PATH": f"{bin_}:/usr/bin:/bin", "CLAUDE_PROJECT_DIR": ""}
 
 
 def ticket(repo, name, text, feature="demo"):
@@ -709,6 +709,79 @@ def test_a_line_in_the_new_private_file_that_agrees(repo, line):
     assert "，读了 0 个" in scan_alone(repo, env)[0].read_text(encoding="utf-8")
 
 
+def asked(repo):
+    """What gh was asked since the last time."""
+    log = repo.parent / "home/asked"
+    said = log.read_text() if log.exists() else ""
+    log.unlink(missing_ok=True)
+    return said
+
+
+@pytest.mark.parametrize("ww, line", [(True, ""), (False, "tracker: github:mine/tracker\n")])
+def test_offline_before_the_scan(repo, ww, line):
+    env = machine(repo, OPTION, ww=ww)
+    put(repo, "AGENTS.local.md", line + "offline: true\n")
+    target, said = scan_alone(repo, env)
+    confirm(target, "raw/a.md")
+    out = apply_alone(target, env)
+    assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8") and "`offline:`" in said
+    assert "没有查 tracker" in out and here(repo, "raw/a.md") and not asked(repo) and "Traceback" not in said + out  # TST-AQ
+
+
+@pytest.mark.parametrize("file", ["repo/AGENTS.local.md", "side/CLAUDE.local.md", "home/.claude/CLAUDE.md"])
+@pytest.mark.parametrize("cleaned", ["repo", "side"])
+def test_offline_after_the_scan(repo, file, cleaned):
+    """`side` is a linked checkout; what stands in the main one counts for it too."""
+    env, root = machine(repo, OPTION), repo.parent / cleaned
+    put(root, f"{F}/raw/own.md", "only here\n")
+    target, _ = scan_alone(repo, env)
+    target = next((root / "docs/state/spec-cleanup").glob("*-candidates.md"))
+    edit(target, lambda row: row.update({"内容已读": "没有未进 spec 的结论"}))
+    confirm(target, "raw/own.md")
+    assert "mine/tracker" in asked(repo)
+    put(repo.parent, file, "offline: true\n")
+    out = apply_alone(target, env)
+    if file.startswith("side") and cleaned == "repo":  # another checkout than the one that is cleaned
+        assert not here(root, "raw/own.md"), out
+    else:
+        assert "查不到 tracker" in out and "`offline:`" in out and here(root, "raw/own.md") and not asked(repo)  # TST-AQ
+
+
+def test_offline_with_a_tracker_named_by_hand(repo):
+    env = machine(repo)
+    put(repo, "AGENTS.local.md", "offline: true\n")
+    target = scan(repo, "--tracker", "mine/tracker", env=env)
+    assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8") and not asked(repo)  # TST-AQ
+    (repo.parent / "home/.ww/tracker").mkdir()
+    target = scan(repo, "--tracker", f"{repo.parent}/home/.ww/tracker", env=env)
+    assert "，读了 0 个" in target.read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("main", ["", "offline: false\n"])
+def test_offline_only_in_the_linked_checkout_that_is_scanned(repo, main):
+    env, side = machine(repo, OPTION), repo.parent / "side"
+    put(side, "AGENTS.local.md", "offline: true\n")
+    put(repo, "AGENTS.local.md", main)
+    run = subprocess.run([sys.executable, str(SCAN), str(side)], capture_output=True, text=True, check=True, env={**os.environ, **env})
+    lists = [*repo.glob("docs/state/spec-cleanup/*.md"), *side.glob("docs/state/spec-cleanup/*.md")]
+    assert len(lists) == 2 and all("- tracker：没有查 tracker" in p.read_text(encoding="utf-8") for p in lists)
+    assert "`offline:`" in run.stderr and not asked(repo)  # TST-AQ
+
+
+@pytest.mark.parametrize("where", ["repo", "side"])
+def test_offline_does_not_stop_a_local_tracker(repo, where):
+    env = machine(repo)
+    ticket(repo, "issues/TICKET-01-x", f"# x\n\nStatus: open\n\nsee {F}/raw/f.md\n")
+    put(repo.parent / where, "AGENTS.local.md", "offline: true\n")
+    run = subprocess.run([sys.executable, str(SCAN), str(repo.parent / where)], capture_output=True, text=True, check=True, env={**os.environ, **env})
+    target = next(repo.glob("docs/state/spec-cleanup/*.md"))
+    assert "，读了 1 个" in target.read_text(encoding="utf-8"), run.stderr
+    edit(target, lambda row: row.update({"内容已读": "没有未进 spec 的结论"}))
+    confirm(target, "raw/a.md")
+    out = apply_alone(target, env)
+    assert not here(repo, "raw/a.md") and here(repo, "raw/f.md") and not asked(repo), out
+
+
 @pytest.mark.parametrize("ww", [True, False])
 def test_a_private_file_that_is_not_utf8(repo, ww):
     put(repo, "AGENTS.local.md", "说明\ntracker: github:mine/tracker\n".encode("gb18030"))
@@ -907,7 +980,7 @@ def test_the_tracker_is_the_one_of_the_list(repo):
     gh = repo.parent / "bin/gh"
     gh.write_text(f'#!/bin/sh\necho "$@" >> {log}\necho "[[]]"\n')
     gh.chmod(0o755)
-    env = {"PATH": f"{gh.parent}:{os.environ['PATH']}"}
+    env = {"PATH": f"{gh.parent}:{os.environ['PATH']}", "HOME": str(repo.parent), "CLAUDE_PROJECT_DIR": ""}
     target = scan(repo, "--tracker", "mine/tracker", env=env)
     confirm(target, "raw/a.md")
     assert "不是" in apply(repo, target, 1) and here(repo, "raw/a.md")  # --issues names something else

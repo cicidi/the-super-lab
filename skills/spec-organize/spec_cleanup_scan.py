@@ -197,18 +197,49 @@ class Checkout:
 # --- references ---------------------------------------------------------------------------
 
 
-def tracker_name(repo: Path) -> str | None:
-    """The tracker spec-ticket works with in this checkout (DSGN-D): owner/repo, or the folder of the local tickets.
-    None when it cannot be reached or is not certain; why is said on stderr."""
-    tools, here, said = Path(__file__).resolve().parents[2] / "tools", Path.cwd(), io.StringIO()
+def spec_ticket():
+    """The part of spec-ticket's script that knows the tracker and the offline setting. It works on the folder it is called in.
+    None when this skill's folder was copied without the rest of the-super-lab."""
+    tools = Path(__file__).resolve().parents[2] / "tools"
     sys.path.insert(0, str(tools))
     try:
-        import sdd_tracker_store as store
+        import sdd_tracker_store
     except ImportError:
-        print(f"{tools} 里没有 spec-ticket 的脚本，找不到 tracker；用 --tracker <owner>/<repo> 指定", file=sys.stderr)
+        print(f"{tools} 里没有 spec-ticket 的脚本，不知道 tracker 是哪个，也不知道能不能联网；"
+              "请运行装好的 the-super-lab 里的这个脚本；本地的 tracker 也可以用 --tracker <文件夹> 指定", file=sys.stderr)
         return None
-    os.chdir(repo)  # the script of spec-ticket works on the folder it is run in
+    return sdd_tracker_store
+
+
+def github_allowed(checkouts: tuple[Path, ...]) -> bool:
+    """Whether GitHub may be asked for work in these checkouts (CONVENTIONS.md, Offline). When not, why is said on stderr."""
+    store, here = spec_ticket(), Path.cwd()
     try:
+        for root in checkouts if store else ():
+            os.chdir(root)
+            if file := store.offline():
+                print(f"{file} 里的 `offline:` 行不让这台机器联网，所以没有问 GitHub", file=sys.stderr)
+                return False
+    finally:
+        os.chdir(here)
+    return bool(store)
+
+
+def tracker_name(repo: Path, asked_in: Path | None = None) -> str | None:
+    """The tracker spec-ticket works with in this checkout (DSGN-D): owner/repo, or the folder of the local tickets.
+    None when it cannot be reached or is not certain; why is said on stderr. `asked_in`: the checkout that is cleaned,
+    when it is another one of the same repository; an `offline:` line there counts too."""
+    store, here, said, project = spec_ticket(), Path.cwd(), io.StringIO(), os.environ.get("CLAUDE_PROJECT_DIR")
+    if not store:
+        return None
+    try:
+        os.chdir(asked_in or repo)
+        offline = store.offline()
+        os.chdir(repo)
+        if offline and not store.offline():
+            os.environ["CLAUDE_PROJECT_DIR"] = str(asked_in)  # offline() reads the files of this folder after those of the current one
+            if not store.offline():
+                sys.exit(f"The line `offline:` in {offline} keeps this machine offline, and {repo} says that it is not.")
         with redirect_stdout(said):
             found = store.open_tracker(OWN)
             # walter-worker does not read AGENTS.local.md yet and skips a line with text after the value. A line that it would have
@@ -240,6 +271,10 @@ def tracker_name(repo: Path) -> str | None:
         return None
     finally:
         os.chdir(here)
+        if project is None:
+            os.environ.pop("CLAUDE_PROJECT_DIR", None)
+        else:
+            os.environ["CLAUDE_PROJECT_DIR"] = project
         print(said.getvalue(), end="", file=sys.stderr)
 
 
@@ -262,9 +297,10 @@ def local_issues(folder: Path) -> list[tuple[str, str]]:
     return texts
 
 
-def load_issues(tracker: str | None, issues_file: Path | None, may_lack: bool = False) -> tuple[list[tuple[str, str]], str] | None:
+def load_issues(tracker: str | None, issues_file: Path | None, checkouts: tuple[Path, ...],
+                may_lack: bool = False) -> tuple[list[tuple[str, str]], str] | None:
     """([(name, text of one open issue with its comments)], a line for the list); None when unreachable, and why is said on stderr.
-    `may_lack`: walter-worker names this folder, so when it is not there, no ticket was made yet."""
+    `checkouts`: an `offline:` line in one of them keeps GitHub from being asked. `may_lack`: walter-worker names this folder, so when it is not there, no ticket was made yet."""
     if issues_file:
         data = [i for i in json.loads(issues_file.read_text(encoding="utf-8")) if i.get("state", "open").lower() == "open"]
         where = str(issues_file)
@@ -281,6 +317,8 @@ def load_issues(tracker: str | None, issues_file: Path | None, may_lack: bool = 
                 print(f"读不了本地的 tracker：{why}", file=sys.stderr)
                 return None
             return found, f"{tracker}，读了 {len(found)} 个没有关闭的 issue"
+        if not github_allowed(checkouts):
+            return None
         try:
             pages = [json.loads(subprocess.run(
                 ["gh", "api", "--paginate", "--slurp", f"repos/{tracker}/{what}"],
@@ -771,7 +809,8 @@ def render(root: Path, tracker: str | None, rows, similar, folder_files, now: da
 def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None) -> list[Path]:
     repo = Path(git(repo, "rev-parse", "--show-toplevel").strip())
     checkouts = [Checkout(p, i == 0) for i, p in enumerate(worktrees(repo))]
-    issues = load_issues(None if issues_file else tracker or tracker_name(checkouts[0].root), issues_file, may_lack=not tracker)
+    main = checkouts[0].root
+    issues = load_issues(None if issues_file else tracker or tracker_name(main, repo), issues_file, (repo, main), may_lack=not tracker)
     refs = Refs(checkouts, issues[0] if issues else [])
     now, written = datetime.now(), []
     for co in checkouts:

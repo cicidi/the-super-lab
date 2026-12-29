@@ -224,8 +224,8 @@ def look(root: Path, tracker: str, issues_file: Path | None, lacked: bool) -> tu
     """The checkout and every reference, as they are now. `lacked`: the scan found no folder of local tickets yet."""
     trees = scan.worktrees(root)
     # It may be missing now only when it was missing then and walter-worker still names it.
-    may_lack = lacked and scan.tracker_name(trees[0]) == tracker
-    issues = scan.load_issues(None if issues_file else tracker, issues_file, may_lack)
+    may_lack = lacked and scan.tracker_name(trees[0], root) == tracker
+    issues = scan.load_issues(None if issues_file else tracker, issues_file, (root, trees[0]), may_lack)
     if issues is None:
         raise Refused("现在查不到 tracker，没法重新检查引用")
     checkouts = [scan.Checkout(p, i == 0) for i, p in enumerate(trees)]
