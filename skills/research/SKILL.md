@@ -141,7 +141,7 @@ where you looked, and carry on with the purposes that do not depend on it.
 
 ### Step 2: Read one method file
 
-**First check whether the user keeps this machine offline** (a line `offline:` in `CLAUDE.local.md` or `~/.claude/CLAUDE.md`), also when the
+**First check whether the user keeps this machine offline** (a line `offline:` in `AGENTS.local.md` or `~/.claude/CLAUDE.md`), also when the
 request says to search the web: `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Offline. Make no
 web call before you have the answer, not even in the same step. When the setting is
 on, send nothing outside in any method, use the other sources, and say so in the reply.

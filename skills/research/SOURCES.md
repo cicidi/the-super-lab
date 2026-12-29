@@ -84,8 +84,10 @@ Use it only for a personal topic, and only when it is installed. Never use it
 for a work topic.
 
 A topic is personal when the user says so in the request, or when the
-project's `CLAUDE.local.md` states in so many words that the project is a
-personal one. A file title such as "Personal Working Context" does not count.
+project's `AGENTS.local.md` (or its old name, see
+`${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files) states in so many words
+that the project is a personal one. A file title such as "Personal Working
+Context" does not count.
 Otherwise treat it as a work topic. Do not ask the user which it is.
 
 ## Unattended

@@ -33,7 +33,8 @@ There are two depths. Pick one before the first question.
 ### Phase A1: Scan & Prepare (silent)
 
 Before asking anything:
-1. Read relevant code, project governance (CLAUDE.md, CONVENTIONS.md)
+1. Read relevant code, project governance (`CONVENTIONS.md`; `AGENTS.md` or its
+   old name, see `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files)
 2. Map the territory — what exists, what constraints are in play
 3. Identify gaps — what decisions are unmade?
 4. Use Blind Spot Scan if territory is unfamiliar

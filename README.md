@@ -60,7 +60,7 @@ Written by other people and kept apart from our own for their copyright. Each fo
 
 ## Offline
 
-On a machine whose data may not leave, write the line `offline: true` into the project's `CLAUDE.local.md`, or into `~/.claude/CLAUDE.md` for every project. `research`, `devil-advocate`, `spec-review` and `skill-builder` then do not search the web, `github-issue-reporter` writes the issue to a local file instead of filing an issue, and each says what it skipped. In Claude Code a hook also refuses the web search and web page tools in the whole session. What the setting does not cover is in [CONVENTIONS.md](CONVENTIONS.md#offline).
+On a machine whose data may not leave, write the line `offline: true` into the project's `AGENTS.local.md` (or its old name, `CLAUDE.local.md`), or into `~/.claude/CLAUDE.md` for every project. `research`, `devil-advocate`, `spec-review` and `skill-builder` then do not search the web, `github-issue-reporter` writes the issue to a local file instead of filing an issue, and each says what it skipped. In Claude Code a hook also refuses the web search and web page tools in the whole session. What the setting does not cover is in [CONVENTIONS.md](CONVENTIONS.md#offline).
 
 ## Workflow
 

@@ -185,18 +185,43 @@ the home of that rule for skills (skill-factory ARD-R).
 - Before writing a citation, ask whether the two files will stay together. If
   they will not, write the text out.
 
+## Project Files
+
+Two files of a project tell an agent about it, each with a new and an old name
+(skill-factory DSGN-BV):
+
+| File | New name | Old name |
+|---|---|---|
+| Private context of a checkout, not in git: the active feature, the lines `Tracker issue:`, `tracker:` and `offline:` | `AGENTS.local.md` | `CLAUDE.local.md` |
+| Shared rules, in git | `AGENTS.md` | `CLAUDE.md` |
+
+Skills name the new files and cite this section; the old ones are meant too, by these rules:
+
+- **Read** the new file, and the old one when there is no new one.
+- **Write** into the file that exists; into the new one when both or neither do. Never create an old one.
+- An old file that holds only the line `@AGENTS.local.md` or `@AGENTS.md` points to the new one
+  and does not count.
+- **Shared rules, when both files have text of their own:** read both; `AGENTS.md` counts where they
+  disagree. Write into `CLAUDE.md`, because Claude Code by default reads no `AGENTS.md` beside it,
+  unless it has the line `@AGENTS.md`.
+- **`offline:`** is looked for in both private files, as Offline says.
+
+The user's file for all projects, `~/.claude/CLAUDE.md`, keeps its name.
+
 ## Offline
 
 On some machines data may not leave. The user then writes the line `offline: true`
-into the project's `CLAUDE.local.md`, or into `~/.claude/CLAUDE.md` for every project
-(skill-factory ARD-T). Before a skill searches the web, reads a web page or sends text
+into the project's `AGENTS.local.md`, or into `~/.claude/CLAUDE.md` for every project
+(skill-factory ARD-T). A line left in an old `CLAUDE.local.md` counts too, also beside a new
+file that has none. Before a skill searches the web, reads a web page or sends text
 to an outside service, it looks for that line. Those files are usually in your context
 already: when you see the line there, it counts, whatever the request says. Otherwise run
 this in a call of its own and wait for the answer. A web search or a `gh` command sent
 together with it has left the machine before you know:
 
 ```bash
-grep -hi '^offline:' "$(git rev-parse --show-toplevel 2>/dev/null || pwd)/CLAUDE.local.md" ~/.claude/CLAUDE.md 2>/dev/null | head -1
+root=$(git rev-parse --show-toplevel 2>/dev/null || pwd)
+grep -hi '^offline:' "$root/AGENTS.local.md" "$root/CLAUDE.local.md" ~/.claude/CLAUDE.md 2>/dev/null | head -1
 ```
 
 Nothing printed, or `offline: false`: go on as usual. Any other value is on, a misspelt
