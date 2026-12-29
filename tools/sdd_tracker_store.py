@@ -13,6 +13,7 @@ import subprocess
 import sys
 import time
 from calendar import timegm
+from collections.abc import Callable
 from functools import cache
 from pathlib import Path
 
@@ -29,6 +30,10 @@ NO_FEATURE = ("No feature is active in AGENTS.local.md (old name: CLAUDE.local.m
 FIELDS = """number title url state stateReason body labels(first:50){nodes{name}} parent{number}
 blockedBy(first:50){nodes{number state stateReason}} blocking(first:50){nodes{number title state}}
 comments(last:50){nodes{createdAt body}}"""
+PARENT, BLOCKER = "parent", "blocker"
+LINKS = {  # what gh sends for --parent, --blocked-by and --add-blocked-by, which it has since 2.94.0
+    PARENT: "mutation($issue:ID!,$other:ID!){addSubIssue(input:{issueId:$other,subIssueId:$issue}){issue{number}}}",
+    BLOCKER: "mutation($issue:ID!,$other:ID!){addBlockedBy(input:{issueId:$issue,blockingIssueId:$other}){issue{number}}}"}
 
 
 def run(*args: str, text: str | None = None, cwd: Path | None = None) -> subprocess.CompletedProcess:
@@ -169,6 +174,14 @@ def open_tracker(feature: str) -> GitHub | Local:
 # ── GitHub ──────────────────────────────────────────────────────────────────
 
 
+class Unlinked(SystemExit):
+    """The issue `number` is there, without its parent or one of its blockers."""
+
+    def __init__(self, number: str, why: str):
+        super().__init__(why)
+        self.number = number
+
+
 class GitHub:
     def __init__(self, repo: str, host: str, feature: str):
         seen = json.loads(self.gh("repo", "view", *([repo] if repo else []), "--json", "nameWithOwner,visibility"))
@@ -177,15 +190,18 @@ class GitHub:
         if not self.private:
             print(f"Warning: the tracker {self.repo} is {seen['visibility'].lower()}: others can read what is written there.")
 
-    def gh(self, *args: str, text: str | None = None) -> str:
+    def gh(self, *args: str, text: str | None = None, older: Callable[[], str] | None = None) -> str:
+        """What gh prints. `older` does the same for a gh that lacks the flags of 2.94.0; such a gh stops before it sends anything."""
         done = run("gh", *args, text=text)
         if done.returncode:
-            old = " This needs gh 2.94 or newer." if "unknown flag" in done.stderr else ""
+            if older and re.match(r"unknown flag: --(parent|blocked-by|add-blocked-by)\b", done.stderr):
+                return older()
+            old = " This needs gh 2.48.0 or newer." if "unknown flag" in done.stderr else ""
             sys.exit(f"GitHub refused `gh {' '.join(args[:3])}`; the steps after it were not done. It said: {done.stderr.strip()}{old}")
         return done.stdout
 
-    def _issue(self, *args: str, text: str | None = None) -> str:
-        return self.gh("issue", *args, "--repo", self.repo, text=text)
+    def _issue(self, *args: str, text: str | None = None, older: Callable[[], str] | None = None) -> str:
+        return self.gh("issue", *args, "--repo", self.repo, text=text, older=older)
 
     def _ask(self, query: str, *values: str, pages: bool = False) -> list[dict]:
         """What the query gives for the repository, one entry for each page."""
@@ -256,9 +272,18 @@ class GitHub:
         if not self.host:
             print("This machine has no name, so the issue gets no `host:` label.")
         labels = self._labels(f"feature:{self.feature}", *([self.host] if self.host else []), *own)
-        url = self._issue("create", "--title", title, "--body-file", "-", *(x for name in labels for x in ("--label", name)),
-                          *(["--parent", parent] if parent else []), *(["--blocked-by", ",".join(blockers)] if blockers else []), text=body)
+        new = ("create", "--title", title, "--body-file", "-", *(x for name in labels for x in ("--label", name)))
+        links = [(PARENT, parent)] * bool(parent) + [(BLOCKER, b) for b in blockers]
+        url = self._issue(*new, *(["--parent", parent] if parent else []), *(["--blocked-by", ",".join(blockers)] if blockers else []), text=body,
+                          older=lambda: self._create_then_link(new, body, links))
         return url.strip().rsplit("/", 1)[-1]
+
+    def _create_then_link(self, new: tuple[str, ...], body: str, links: list[tuple[str, str]]) -> str:
+        for _, other in links:
+            self._node(other)  # a wrong number stops it here, before the issue is there
+        url = self._issue(*new, text=body)
+        self._link(url.strip().rsplit("/", 1)[-1], links)
+        return url
 
     def to_map(self, number: str, title: str, body: str) -> None:
         """Turn the parent ticket into the map. It keeps its title, and its links move below the map."""
@@ -291,7 +316,32 @@ class GitHub:
             self._issue("edit", issue["id"], "--remove-label", "claimed")
 
     def add_blocker(self, number: str, blocker: str) -> None:
-        self._issue("edit", number, "--add-blocked-by", blocker)
+        self._issue("edit", number, "--add-blocked-by", blocker, older=lambda: self._link(number, [(BLOCKER, blocker)]))
+
+    def _node(self, number: str) -> str:
+        return self._ask("query($owner:String!,$name:String!,$number:Int!){repository(owner:$owner,name:$name){issue(number:$number){id}}}",
+                         f"number={number}")[0]["issue"]["id"]
+
+    def _link(self, number: str, links: list[tuple[str, str]]) -> str:
+        """Give an issue that is there its parent and blockers, for a gh before 2.94.0. Each is tried before it stops."""
+        failed, why = [], ""
+        for link, other in links:
+            try:
+                self.gh("api", "graphql", "-f", f"issue={self._node(number)}", "-f", f"other={self._node(other)}", "-f", f"query={LINKS[link]}")
+            except SystemExit as stop:
+                failed.append((link, other))
+                why = stop.code
+        if failed:
+            raise Unlinked(number, f"The issue https://github.com/{self.repo}/issues/{number} is there, but GitHub did not add "
+                           f"{', '.join(f'its {link} #{other}' for link, other in failed)}. Do not open it a second time; running this command again does not add "
+                           "what is missing. Run this first, then go on:\n"
+                           + "\n".join(f"  {self.by_hand(link, number, other)}" for link, other in failed) + f"\n{why}")
+        return ""
+
+    def by_hand(self, link: str, number: str, other: str) -> str:
+        """The command that adds a parent or a blocker with any gh."""
+        ids = (f'-f {name}="$(gh issue view {n} --repo {self.repo} --json id -q .id)"' for name, n in (("issue", number), ("other", other)))
+        return f"gh api graphql {' '.join(ids)} -f query='{LINKS[link]}'"
 
 
 # ── files ───────────────────────────────────────────────────────────────────

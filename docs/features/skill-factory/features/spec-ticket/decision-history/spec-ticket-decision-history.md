@@ -69,6 +69,10 @@ ARD-A 到 ARD-S 记于 2026-11-24（会话 80291c19），Q 编号是那次问答
 
 出处：用户 2026-12-27 的话（见 ARD-EM）；用户 2026-12-28 放行其余的工作，不用再逐项批准。
 
+**后来的修改。** 「不做旧的自建 GitHub 的退路」只指旧的服务器。旧的 `gh`（早于 2.94.0）现在有退路，见 [ARD-K](#ard-k)（issue #141，2026-12-28）。
+
+**Dependency review:** ARD-K 2026-12-28 keep: 固定的步骤仍由命令做，退路也在命令里。
+
 **Depends on:** ARD-K, ARD-L, ARD-Q, ARD-R, ARD-T, ARD-U, ARD-V, ARD-W, ARD-X, spec-driven-development/ARD-CT, spec-driven-development/ARD-DC, spec-driven-development/ARD-EM
 
 ### ARD-X
@@ -205,6 +209,7 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 出处：审查报告第 3 条；本机 `gh --version`。这条来自审查，不是用户提出的。
 
 **后来的修改。** 「按标题精确匹配查找」一句，在命令 `tools/sdd_tracker.py` 里改成只比较标题开头的 `[<feature>] IMPL-X —`；给旧的自建 GitHub 写 "Blocked by" 行，命令没有做（[ARD-Y](#ard-y)，2026-12-28）。
+否决「经 `gh api` 连依赖」一句，对 2.94.0 以前的 `gh` 不再算数：命令先建 issue，再经 `gh api` 连上级和依赖（DSGN-I，issue #141，2026-12-28）。新的 `gh` 仍用一条命令建完；没有这两种关系的旧 GitHub 服务器仍没有退路。
 
 ### ARD-L
 
@@ -253,3 +258,4 @@ impl-plan 已经把工作切成带依赖的步骤（`skills/spec-organize/SPEC-S
 | 0.2.0 | 2026-12-26 | 新增 ARD-X：本地的交接写进 `map.md` |
 | 0.3.0 | 2026-12-28 | 新增 ARD-Y：固定的步骤由命令做；ARD-K、ARD-Q 加「后来的修改」。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.3.1 | 2026-12-28 | ARD-Y 的代价一句改成现状：`SKILL.md` 已经改用脚本（SDD 的 IMPL-BU） |
+| 0.3.2 | 2026-12-28 | ARD-K、ARD-Y 加「后来的修改」：旧的 `gh` 有退路，旧的 GitHub 服务器没有（issue #141） |

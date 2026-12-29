@@ -6,7 +6,9 @@ import subprocess
 import sys
 
 import pytest
-from test_sdd_tracker_fakes import ROOT, run, world  # noqa: F401
+from test_sdd_tracker_fakes import ROOT, run, world  # noqa: F401  (it also puts tools/ on the path)
+
+from sdd_tracker_store import BLOCKER, LINKS, GitHub
 
 FIXTURES = ROOT / "skills/spec-ticket/tests/fixtures"
 PLAN = "docs/features/{0}/impl-plan/{0}-impl-plan.md"
@@ -242,6 +244,128 @@ def test_a_new_task_that_blocks_an_old_ticket_adds_that_edge_and_two_old_ones_ar
     plan.write_text(plan.read_text().replace("**依赖：** 无。**挡住：** IMPL-B。\n\n**Verify:** the second", "**依赖：** IMPL-A。**挡住：** IMPL-B。\n\n**Verify:** the second"))
     code, said = run("open", "add-edge", "--yes")
     assert code == 0 and "gh issue edit 4 --add-blocked-by 2" in said and not world.issues()["4"]["waits"]
+
+
+# ── an edge between two tickets that are there ──────────────────────────────
+
+
+def edge(world, **gh) -> list[list[str]]:
+    """Add the edge "2 waits for 1" with a gh in this state; the calls of gh it took."""
+    world.issue("first"), world.issue("second")
+    tracker = GitHub("me/tracker", "host:box", "demo")
+    world.set(world.gh_file, calls=[], **gh)
+    tracker.add_blocker("2", "1")
+    return world.gh_calls()
+
+
+def test_a_gh_that_knows_the_flag_adds_the_edge_with_it(world):
+    assert edge(world) == [["issue", "edit", "2", "--add-blocked-by", "1", "--repo", "me/tracker"]]
+    assert world.issues()["2"]["waits"] == ["1"]
+
+
+def test_a_gh_without_the_flag_adds_the_edge_through_its_api(world):
+    calls = edge(world, old=True)
+    assert world.issues()["2"]["waits"] == ["1"] and not world.issues()["1"]["waits"]
+    assert all(c[:2] == ["api", "graphql"] for c in calls[1:])
+
+
+@pytest.mark.parametrize("gh, calls", [({"refuses": "edit"}, 1), ({"old": True, "refuses": "graphql"}, 2)])
+def test_another_error_is_said_as_it_is_and_nothing_else_is_tried(world, gh, calls):
+    with pytest.raises(SystemExit, match="could not connect"):
+        edge(world, **gh)
+    assert len(world.gh_calls()) == calls and not world.issues()["2"]["waits"]
+
+
+# ── a gh before 2.94.0 ──────────────────────────────────────────────────────
+
+
+def repair(world, said: str) -> int:
+    """Run the lines that the message gives, as a person would; how many there are."""
+    world.set(world.gh_file, refuses="")
+    lines = re.findall(r"(?m)^ +(gh api graphql .*)$", said)
+    for line in lines:
+        subprocess.run(line, shell=True, check=True)
+    return len(lines)
+
+
+def small(world, run, *blockers: str) -> tuple[int, str]:
+    return run("add", "small", "--type", "ticket", "--body-file", str(world.file("b.md", "Verify: it works.\n")), "--blocked-by", ",".join(blockers))
+
+
+def test_a_newer_gh_gets_the_same_call_as_before(world, run):
+    a, b, main = world.issue("a"), world.issue("b"), world.issue("[demo] feature")
+    assert small(world, run, a, b)[0] == 0
+    assert [c for c in world.writes() if c[0] == "issue"] == [["issue", "create", "--title", "[demo] small", "--body-file", "-", "--label", "feature:demo", "--label", "host:box",
+                               "--label", "project:code", "--parent", main, "--blocked-by", f"{a},{b}", "--repo", "me/tracker"]]
+    assert not any("mutation" in word for call in world.gh_calls() for word in call)
+
+
+def test_wayfinder_names_the_same_mutation_and_the_versions():
+    skill = (ROOT / "import-skills/wayfinder/SKILL.md").read_text(encoding="utf-8")
+    assert re.search(r"(?<=\{)\w+(?=\(input)", LINKS[BLOCKER])[0] in skill and "2.48.0" in skill and "2.94.0" in skill
+
+
+def test_an_old_gh_opens_the_same_tickets(world, run):
+    put(world, "basic")
+    assert run("open", "basic", "--yes")[0] == 0
+    new = {n: (i["title"], i["body"], i["labels"], i["parent"], i["waits"]) for n, i in world.issues().items()}
+    shutil.rmtree(world.repo / "docs/features/basic/raw")
+    world.set(world.gh_file, issues={}, old=True)
+    assert run("open", "basic", "--yes")[0] == 0
+    assert new == {n: (i["title"], i["body"], i["labels"], i["parent"], i["waits"]) for n, i in world.issues().items()}
+
+
+def test_with_an_old_gh_a_wrong_number_opens_nothing(world, run):
+    world.issue("[demo] feature")
+    world.set(world.gh_file, old=True)
+    code, said = small(world, run, "99")
+    assert code == 1 and "number of 99" in said and len(world.issues()) == 1
+
+
+@pytest.mark.parametrize("old, tries", [(False, 1), (True, 2)])  # an old gh stops at the flag the first time
+def test_a_refused_create_is_not_tried_again(world, run, old, tries):
+    world.issue("[demo] feature")
+    world.set(world.gh_file, old=old, refuses="create")
+    code, said = small(world, run, "1")
+    assert code == 1 and "could not connect" in said and len(world.issues()) == 1
+    assert sum(c[:2] == ["issue", "create"] for c in world.gh_calls()) == tries
+
+
+@pytest.mark.parametrize("refuses, parent, waits, lines", [("addBlockedBy", "2", [], 1), ("addSubIssue", "", ["1"], 1), ("mutation", "", [], 2)])
+def test_an_issue_without_its_links_is_named_with_the_lines_that_repair_it(world, run, refuses, parent, waits, lines):
+    world.issue("first"), world.issue("[demo] feature")
+    world.set(world.gh_file, old=True, refuses=refuses)
+    code, said = small(world, run, "1")
+    assert code == 1 and "https://github.com/me/tracker/issues/3" in said and "could not connect" in said
+    assert ("its parent #2" in said) == (not parent) and ("its blocker #1" in said) == (not waits)
+    assert (world.issues()["3"]["parent"], world.issues()["3"]["waits"]) == (parent, waits)
+    assert repair(world, said) == lines
+    assert (world.issues()["3"]["parent"], world.issues()["3"]["waits"]) == ("2", ["1"]) and len(world.issues()) == 3
+
+
+def test_a_rerun_opens_a_ticket_without_its_parent_no_second_time_and_names_it(world, run):
+    put(world, "basic")
+    world.set(world.gh_file, old=True, refuses="addSubIssue")
+    assert run("open", "basic", "--yes")[0] == 1 and len(world.issues()) == 2
+    world.set(world.gh_file, refuses="", lag=2)  # the search does not find the new ticket yet, also after the wait
+    assert run("open", "basic", "--yes")[0] == 0 and len(world.issues()) == 5
+    code, said = run("open", "basic", "--yes")
+    assert code == 0 and "the ticket of IMPL-A has no parent" in said and said.count("has no parent") == 1
+    subprocess.run(re.search(r"gh api graphql .*", said)[0], shell=True, check=True)
+    assert world.issues()["2"]["parent"] == "1" and "has no parent" not in run("open", "basic", "--yes")[1]
+
+
+def test_open_that_an_old_gh_stops_half_way_goes_on_and_names_the_missing_edge(world, run):
+    put(world, "basic")
+    world.set(world.gh_file, old=True, refuses="addBlockedBy")
+    code, said = run("open", "basic", "--yes")
+    assert code == 1 and "its blocker #2" in said and len(world.issues()) == 3  # the parent, IMPL-A, and IMPL-B without its edge
+    world.set(world.gh_file, refuses="")
+    code, said = run("open", "basic", "--yes")
+    assert code == 0 and "IMPL-B waits for IMPL-A" in said and not world.issues()["3"]["waits"]
+    assert [i["title"][8:14] for i in world.issues().values()] == ["featur", "IMPL-A", "IMPL-B", "IMPL-C", "IMPL-D"]
+    subprocess.run(re.search(r"gh api graphql .*", said)[0], shell=True, check=True)
+    assert world.issues()["3"]["waits"] == ["2"] and "that is not written" not in run("open", "basic", "--yes")[1]
 
 
 def test_a_small_ticket_about_a_task_is_not_the_ticket_of_the_task(world, run):

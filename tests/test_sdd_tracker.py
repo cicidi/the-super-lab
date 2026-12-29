@@ -162,7 +162,7 @@ def test_out_of_scope_closes_as_not_planned_and_names_what_waited(world, run):
     assert world.said(n) == ["out-of-scope: past the destination"] and world.issues()[n]["reason"] == "NOT_PLANNED"
     assert world.issues()[m]["body"].rstrip().endswith(f"/{n}) — past the destination")
     code, said = run("claim", waits)
-    assert code == 1 and f"gh issue edit {waits} --remove-blocked-by {n} --repo me/tracker" in said  # the code is in another repository
+    assert code == 1 and f"gh issue edit {waits} --remove-blocked-by {n} --repo me/tracker, with gh 2.94.0 or newer" in said  # the code is in another repository
 
 
 def test_a_brief_that_ended_half_way_is_finished_by_a_second_run_and_nothing_is_said_twice(world, run):

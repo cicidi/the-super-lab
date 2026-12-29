@@ -144,7 +144,7 @@ In an SDD repo, progress and handoff belong to the **feature**. A feature has ma
 
 **When to create a map.** Only when the work has open decisions: questions that need an interview, research or a prototype before anyone knows what to build. Clear, small work gets no map: spec-ticket `add` opens one ticket for it, and progress and handoff hang on that ticket. A feature has one main issue for its whole life. The map stays open until the feature ends, because its tickets and handoffs hang on it.
 
-**The script.** Load the **spec-ticket** skill first. It gives the path of the script and says what to do when the script refuses or is missing. `<map>` is the number or URL of the map issue, or `map` for local files.
+**The script.** Load the **spec-ticket** skill first. It gives the path of the script and says what to do when the script refuses or is missing. With a tracker on GitHub it needs `gh` 2.48.0 or newer. `<map>` is the number or URL of the map issue, or `map` for local files.
 
 | Step | Command |
 |---|---|
@@ -162,7 +162,7 @@ In an SDD repo, progress and handoff belong to the **feature**. A feature has ma
 Three things have no command. Before you change the body of a map, read it again, and change only those lines; when the body and the comments disagree, the comments win. The tracker is usually not the repository of the code, so give `gh` the tracker's repository; the addresses that the script prints show it.
 
 - The `phase` in the header, the fog, and the rough PRD are edited in the body of the map.
-- Two briefs that both exist are connected with `gh issue edit <n> --add-blocked-by <blocker> --repo <tracker repo>` (local files: the `Blocked by:` line).
+- Two briefs that both exist are connected with `gh issue edit <n> --add-blocked-by <blocker> --repo <tracker repo>` (local files: the `Blocked by:` line). A `gh` before 2.94.0 answers `unknown flag`; then send GitHub's GraphQL mutation `addBlockedBy` with the node ids of the two issues: `issueId` is `<n>`, `blockingIssueId` is `<blocker>`.
 - Before the name of the feature is confirmed, `<f>` is a working name, given with `--feature`. When the user confirms the name, rename the label: `gh label edit "feature:<working name>" --name "feature:<f>" --repo <tracker repo>` (local files: rename the folder).
 
 **What `phase` means.** Update it when the work moves on.
