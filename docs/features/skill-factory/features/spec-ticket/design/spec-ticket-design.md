@@ -55,6 +55,7 @@ feature 是一棵树：它下面每一级子 feature（`features/<sub>/`）的�
 停下时，每一行 QUES 都写明它在哪个文件里。
 
 **DSGN-C 读 tracker 配置。** 用哪个 tracker 由 `ww tracker resolve` 输出的 JSON 和 CLAUDE 文件里的 `tracker:` 一行决定，这一行可以写在项目和全局两处（PRD-B、ARD-C、ARD-T）；先问谁、什么时候改读这一行、两处都没有时用什么，见 SDD 的 [PIPE-H-A](../../../../spec-driven-development/features/pipeline/design/pipeline-design-tracker.md#pipe-h-a--tracker-放在哪里)（walter-worker install-and-uninstall 的 DSGN-E）。`tracker:` 的值是 `github`、`github:<owner>/<repo>`、`jira` 或 `local`。
+离线开关打开（skill-factory 的 [DSGN-BU](../../../design/skill-factory-design.md)）而 tracker 在 GitHub 上时，每个命令都停下，自己不运行 `gh`，并说出这一行写在哪个文件里（限制见 DSGN-U）。这时告诉用户，不再重跑，也不替用户改这一行；要发的文字，例如交接，写进本机的文件。
 值不是这四种之一时，停下报错，不猜；JSON 里的 `kind` 不是 github、jira、local 时同样停下报错（推断，agent 2026-12-25：把 Fallback 的 "Any other value → stop" 用到 JSON 这条路上；ww 现在只输出这三种，walter-worker `src/coworker/tracker.py:39`）。
 这一行与 wayfinder 共用；DSGN-M 改指向时，wayfinder 的 tracker 说明也改成读这一行（ARD-J）。
 用户 2026-12-07 确认；SDD 用 `github:cicidi/agent-job-tracker`（ARD-T）。
@@ -201,6 +202,7 @@ feature 默认是 `AGENTS.local.md`（旧名字见 skill-factory 的 [DSGN-BV](.
 
 没有 `ww` 时，私有的 tracker 直接写评论，否则写进本机的 `map.md`。文字里像密钥的内容，有 `ww` 时由它去掉；没有时，命令看到几种常见的密钥写法就拒绝发送，别的写法它认不出。
 tracker 是公开仓库时，交接的正文不发上去，也不为它建母工单。第 4、5 步照做，但地图的 `last_action:` 只写日期和「handoff kept off this public tracker」，不写「本次做了」的内容。
+「没提交、没推送或没合并的改动」一项先看 remote：一个都没有，就写「no remote」，不数没推送的提交，也不查 PR。有 remote 时，两种情况不查 PR，写 UNKNOWN 和原因：离线开关打开；tracker 在本地，而且没有一个 remote 的主机名里有 github。
 `resume` 打印最近的交接、各文档和任务的状态、阻塞的问题、有人认领的工单、可能还在做的其他分支，以及这个阶段接下来用哪个 skill。没有记录时照 DSGN-O，什么都不建。
 本地的交接在 `map.md`，登记的分支可能在 `_feature.md`（ARD-X），两边都没有可比的时间；所以在本地，一个分支只要写过交接，就不再说它可能还在做。
 
@@ -213,6 +215,8 @@ tracker 是公开仓库时，交接的正文不发上去，也不为它建母工
 
 - `done` 只能证明有提交，不能证明测试通过，也不查还有没有没提交的文件。
 - 连不上 GitHub 时，交接在发送之前就停下，文字只留在原文件里。
+- 离线开关打开时，只有 `tracker:` 一行写着 GitHub，命令才在问 `ww` 之前停下。有两种情况，`ww tracker resolve` 可能先运行 `gh repo view`。一是仓库写在 walter-worker 自己的设置里；它连不上就答 local，命令就写本地文件。二是 `AGENTS.local.md` 写着 `tracker: local`，而全局文件只写 `tracker: github`，因为 `ww` 还不读 `AGENTS.local.md`。这要在 walter-worker 里改。
+- 离线开关只写在另一个检出的私有文件里时，命令看不到；新建的 worktree 没有私有文件。写在 `~/.claude/CLAUDE.md` 里，对每个检出都算，除非那个检出自己写了别的值。
 - 每张 issue 只读最后 50 条评论，更早的认领和登记看不到。一张总 issue 下最多 100 个子 issue，这是 [GitHub 的上限](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/adding-sub-issues)；超过时 GitHub 拒绝，命令打印它的原话。
 - 总 issue 既没有地图标签、标题也不是 `[<f>] feature` 时，`next` 和 `claim` 会把它当成普通工单。
 
@@ -280,6 +284,7 @@ flowchart TD
   ok -->|"1：拒绝或失败"| why
   why -->|"没有正在做的 feature、有两张开着的<br/>总 issue、总 issue 已关闭"| ask
   why -->|"做到一半停下了"| half
+  why -->|"离线开关打开，<br/>tracker 在 GitHub 上"| off(["停止：告诉用户，不再重跑；<br/>要发的文字写进本机的文件"])
   why -->|"别的原因"| fix
   ask --> run
   half --> run
@@ -569,6 +574,9 @@ flowchart TD
   msg{"message 不是空的吗？"}
   tell["打印它"]
   kind{"kind 是哪一个？"}
+  early{"离线开关打开，而且 tracker: 一行<br/>写的是 GitHub 吗？"}
+  offl{"离线开关打开了吗？"}
+  stopOff(["停止：不运行 gh，说出 offline: 写在哪个文件里"])
   kGh["用 repo 的 GitHub issues，repo 是空的就用<br/>当前仓库；不是私有仓库时打印警告"]
   kLoc["用 path 下的本地 tracker<br/>（通常是 ~/.ww/tracker）"]
   sddL{"是 SDD 仓库（有 docs/features/<br/>spec-driven-development/ 的仓库）吗？"}
@@ -585,14 +593,18 @@ flowchart TD
   blk{"有 QUES 行在阻塞列里写着 yes 或 是 吗<br/>（不分大小写）？"}
   stopQ(["停止：列出这些行和各自所在的文件；<br/>什么都不创建"])
   to4(["转到：第 4 和第 5 步"])
-  start --> s3
+  start --> early
+  early -->|"是"| stopOff
+  early -->|"否"| s3
   s3 --> okJson
   okJson -->|"否，有任何一条不满足"| toFb
   okJson -->|"是"| msg
   msg -->|"是"| tell
   msg -->|"否"| kind
   tell --> kind
-  kind -->|"github"| kGh
+  kind -->|"github"| offl
+  offl -->|"是"| stopOff
+  offl -->|"否"| kGh
   kind -->|"local"| kLoc
   kind -->|"jira"| kJ
   kind -->|"其他值"| stopKind
@@ -1339,3 +1351,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.8.0 | 2026-12-28 | 试用后修改：公开的 tracker 上 `add` 先问；重跑 `handoff --file` 会再发一次；本地交过班的分支不算在做；打印的 `gh` 写明仓库；jira 加 next。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.9.0 | 2026-12-28 | 项目的文件改用新名字 `AGENTS.local.md` 和 `AGENTS.md`（skill-factory 的 DSGN-BV、issue #138） |
 | 0.10.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |
+| 0.11.0 | 2026-12-28 | DSGN-C、DSGN-T、DSGN-U 和 Flow：离线开关打开时命令自己不运行 `gh`，以及它的限制；交接表什么时候不查 PR，没有 remote 时写什么（issue #143） |

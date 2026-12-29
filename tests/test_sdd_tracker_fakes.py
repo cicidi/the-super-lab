@@ -142,9 +142,12 @@ class World:
     def said(self, n: str) -> list[str]:
         return [body for _, body in self.issues()[n]["comments"]]
 
+    def gh_calls(self) -> list[list[str]]:
+        return json.loads(self.gh_file.read_text())["calls"]
+
     def writes(self) -> list[list[str]]:
         """The calls of gh that change something."""
-        return [c for c in json.loads(self.gh_file.read_text())["calls"] if c[1] in ("create", "edit", "close", "comment")]
+        return [c for c in self.gh_calls() if c[1] in ("create", "edit", "close", "comment")]
 
     def ww(self, key: str):
         return json.loads(self.ww_file.read_text())[key]
@@ -171,6 +174,7 @@ def world(tmp_path, monkeypatch) -> World:
                         "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com", "GIT_COMMITTER_NAME": "t",
                         "GIT_COMMITTER_EMAIL": "t@example.com", "CLAUDE_CODE_SESSION_ID": "s-1"}.items():
         monkeypatch.setenv(name, str(value))
+    monkeypatch.delenv("CLAUDE_PROJECT_DIR", raising=False)  # its private files count for `offline:`
     here = World(tmp_path)
     here.repo.mkdir()
     here.git("init", "-qb", "work")
