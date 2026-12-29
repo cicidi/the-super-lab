@@ -45,6 +45,7 @@ WHOLE, PART, DUP, MOVE, MAYBE = "整份可删", "部分清理", "重复", "先�
 COLUMNS = ("类别", "路径", "大小", "最后改动", "为什么", "引用", "引用校验", "提到它的那句话", "建议", "保留", "校验和", "内容已读", "确认")
 NO_TRACKER = "没有查 tracker"
 NO_FOLDER = "还没有这个文件夹"
+ALSO = "；另加 "  # before the folder of local tickets that was read next to GitHub
 OWN = "spec-cleanup"
 OWN_LABEL = f"feature:{OWN}"  # this feature's own issues name the candidates; that is no reason to keep them
 
@@ -211,6 +212,11 @@ def spec_ticket():
     return sdd_tracker_store
 
 
+def kept_here() -> Path:
+    """Where walter-worker keeps tickets on this machine, also those of a GitHub tracker while gh is not logged in."""
+    return spec_ticket().ww_folder.folder() / "tracker"
+
+
 def github_allowed(checkouts: tuple[Path, ...]) -> bool:
     """Whether GitHub may be asked for work in these checkouts (CONVENTIONS.md, Offline). When not, why is said on stderr."""
     store, here = spec_ticket(), Path.cwd()
@@ -338,8 +344,17 @@ def load_issues(tracker: str | None, issues_file: Path | None, checkouts: tuple[
     data = [i for i in data if OWN_LABEL not in [label["name"] for label in i.get("labels") or []]]
     texts = [(f"issue #{i['number']}", "\n".join([i.get("title") or "", i.get("body") or ""]
               + [c.get("body") or "" for c in i.get("comments") or []])) for i in data]
-    count = sum(len(i.get("comments") or []) for i in data)
-    return texts, f"{where}，读了 {len(data)} 个没有关闭的 issue、{count} 条评论"
+    count, more = sum(len(i.get("comments") or []) for i in data), ""
+    if not issues_file:
+        folder = kept_here()
+        try:
+            if folder.is_symlink() or folder.exists():
+                kept = local_issues(folder)
+                texts, more = texts + kept, f"{ALSO}{folder} 里的 {len(kept)} 个"
+        except OSError as why:
+            print(f"读不了留在本地的工单：{why}", file=sys.stderr)
+            return None
+    return texts, f"{where}，读了 {len(data)} 个没有关闭的 issue、{count} 条评论{more}"
 
 
 def citing_texts(checkouts: list[Checkout]) -> dict[str, list[tuple[str, str]]]:
@@ -809,9 +824,20 @@ def render(root: Path, tracker: str | None, rows, similar, folder_files, now: da
 def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None) -> list[Path]:
     repo = Path(git(repo, "rev-parse", "--show-toplevel").strip())
     checkouts = [Checkout(p, i == 0) for i, p in enumerate(worktrees(repo))]
-    main = checkouts[0].root
-    issues = load_issues(None if issues_file else tracker or tracker_name(main, repo), issues_file, (repo, main), may_lack=not tracker)
-    refs = Refs(checkouts, issues[0] if issues else [])
+    main, by_hand = checkouts[0].root, tracker or issues_file
+    name = tracker or (None if issues_file else tracker_name(main, repo))
+    issues = load_issues(name, issues_file, (repo, main), may_lack=not tracker)
+    # The issues are those of the main checkout's tracker. A linked checkout may name another one, whose issues nobody read.
+    others = []
+    for co in checkouts[1:] if issues and not by_hand else ():
+        own = tracker_name(co.root)
+        if own not in (name, str(kept_here())):
+            others.append(co.root)
+            print(f"{co.root} 的 tracker 是 {own or '不能确定的'}，主工作目录的是 {name}，只读了后一个；"
+                  "请用 --tracker 写明要查哪一个", file=sys.stderr)
+    if repo in others:
+        issues = None
+    refs =Refs(checkouts, issues[0] if issues else [])
     now, written = datetime.now(), []
     for co in checkouts:
         rows, similar, folder_files = classify(co, refs, now)
@@ -823,7 +849,7 @@ def scan(repo: Path, tracker: str | None = None, issues_file: Path | None = None
         target, n = folder / f"{now:%Y-%m-%d}-candidates.md", 2
         while target.exists():
             target, n = folder / f"{now:%Y-%m-%d}-{n}-candidates.md", n + 1
-        target.write_text(render(co.root, issues and issues[1], rows, similar, folder_files, now), encoding="utf-8")
+        target.write_text(render(co.root, issues[1] if issues and co.root not in others else None, rows, similar, folder_files, now), encoding="utf-8")
         written.append(target)
         print(f"{target}  候选 {len(rows)} 项")
         if subprocess.run(["git", "-C", str(co.root), "check-ignore", "-q", str(target)]).returncode:

@@ -220,14 +220,17 @@ def carry_out(root: Path, row: dict, folders: dict, co: scan.Checkout, batch: Pa
     return {one: f"移到了 {done[one]}" if one in done else "git rm 了，还没有提交" for one in files}
 
 
-def look(root: Path, tracker: str, issues_file: Path | None, lacked: bool) -> tuple[scan.Checkout, scan.Refs]:
-    """The checkout and every reference, as they are now. `lacked`: the scan found no folder of local tickets yet."""
+def look(root: Path, tracker: str, issues_file: Path | None, lacked: bool, also: bool) -> tuple[scan.Checkout, scan.Refs]:
+    """The checkout and every reference, as they are now. `lacked`: the scan found no folder of local tickets yet.
+    `also`: it read such a folder next to GitHub."""
     trees = scan.worktrees(root)
     # It may be missing now only when it was missing then and walter-worker still names it.
     may_lack = lacked and scan.tracker_name(trees[0], root) == tracker
     issues = scan.load_issues(None if issues_file else tracker, issues_file, (root, trees[0]), may_lack)
     if issues is None:
         raise Refused("现在查不到 tracker，没法重新检查引用")
+    if also and scan.ALSO not in issues[1]:
+        raise Refused("扫描时读过的本地工单文件夹现在不在了，查不到 tracker 的全部工单；请重新扫描")
     checkouts = [scan.Checkout(p, i == 0) for i, p in enumerate(trees)]
     return next(c for c in checkouts if c.root.resolve() == root.resolve()), scan.Refs(checkouts, issues[0])
 
@@ -257,7 +260,7 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
     if not chosen:
         print("清单里没有确认过的项，什么都不做。")
         return
-    co, refs = look(root, tracker, issues_file, lacked)
+    co, refs = look(root, tracker, issues_file, lacked, scan.ALSO in read)
     good, skipped = [], []
     for row in chosen:
         problem = row_problem(root, row, folders, co, refs)
@@ -279,7 +282,7 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
     if not ask(f"\n确定的话，输入将要处理的项数（{len(good)}）：", len(good)):
         print("输入的数不对，什么都没有动。")
         return
-    co, refs = look(root, tracker, issues_file, lacked)  # the question may have waited for a long time
+    co, refs = look(root, tracker, issues_file, lacked, scan.ALSO in read)  # the question may have waited for a long time
     batch = new_batch(root)
     for row in good:
         co = scan.Checkout(root, co.main)  # an earlier row may have taken the copy this one wants to keep

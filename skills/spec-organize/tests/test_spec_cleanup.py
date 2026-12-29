@@ -160,9 +160,10 @@ def apply(repo, target, *answers, flags=(), env=None):
     return run.stdout + run.stderr
 
 
-def machine(repo, settings="", ww=True, message="", issues="[[]]", down=False, source=None):
+def machine(repo, settings="", ww=True, message="", issues="[[]]", down=False, source=None, lines=False):
     """The environment of another user: a home of its own, a gh with one page of issues that logs what it is asked, and a ww
-    that answers like the real one: `tracker_repo` in its settings, else local files. `source`: where it says it found that."""
+    that answers like the real one: `tracker_repo` in its settings, else local files. `source`: where it says it found that.
+    `lines`: it follows the line of CLAUDE.local.md first."""
     home, bin_ = repo.parent / "home", repo.parent / "bin"
     (home / ".ww").mkdir(parents=True, exist_ok=True)
     (home / ".ww/coworker.yaml").write_text(settings, encoding="utf-8")
@@ -187,6 +188,10 @@ if sys.argv[1:3] != ["tracker", "resolve"]: sys.exit(2)
 home = Path(os.environ["HOME"]) / ".ww"
 option = re.search(r"tracker_repo: (\\S+)", (home / "coworker.yaml").read_text())
 message, source = {message!r}, {source!r}
+own = Path(sys.argv[sys.argv.index("--project") + 1]) / "CLAUDE.local.md"
+if {lines} and own.exists():
+    option, source = re.search(r"tracker: (?:github:)?(\\S+)", own.read_text()), "project"
+    if option[1] == "local": option = None
 kind = "github" if option and not message else "local"
 print(json.dumps({{"kind": kind, "repo": option[1] if kind == "github" else "", "path": str(home / "tracker"), "host_label": "",
                   "source": source if source is not None else "option" if option else "default", "message": message}}))
@@ -707,6 +712,62 @@ def test_a_line_in_the_new_private_file_that_agrees(repo, line):
     env = machine(repo, OPTION if ":" in line else OPTION.replace("mine/tracker", "me/repo"))
     put(repo, "AGENTS.local.md", f"tracker: {line}\n")
     assert "，读了 0 个" in scan_alone(repo, env)[0].read_text(encoding="utf-8")
+
+
+@pytest.mark.parametrize("by_hand", [False, True])
+def test_tickets_that_stayed_here_while_github_could_not_be_reached(repo, by_hand):
+    """walter-worker keeps tickets in its local folder while gh is not logged in. They count next to those on GitHub."""
+    env = machine(repo, OPTION, issues=CITES_F)
+    ticket(repo, "issues/TICKET-01-x", f"# x\n\nStatus: open\n\nsee {F}/raw/conclusion.md\n")
+    target = scan(repo, "--tracker", "mine/tracker", env=env) if by_hand else scan_alone(repo, env)[0]
+    assert f"- tracker：mine/tracker，读了 1 个没有关闭的 issue、0 条评论；另加 {repo.parent}/home/.ww/tracker 里的 1 个" in target.read_text(encoding="utf-8")
+    assert "raw/a.md" in rows(target) and not {"raw/f.md", "raw/conclusion.md"} & set(rows(target))
+    confirm(target, "raw/a.md", "raw/pic.png")
+    ticket(repo, "issues/TICKET-02-y", "# y\n\nStatus: open\n\nsee raw/pic.png\n")  # after the scan
+    edit(target, lambda row: row.update({"内容已读": "没有未进 spec 的结论"}))
+    out = apply_alone(target, env)
+    assert not here(repo, "raw/a.md") and here(repo, "raw/pic.png") and "已被引用" in out, out  # TST-AR
+
+
+def test_tickets_that_stayed_here_and_cannot_be_read(repo):
+    env, folder = machine(repo, OPTION), repo.parent / "home/.ww/tracker"
+    ticket(repo, "issues/TICKET-01-x", "# x\n\nStatus: open\n\nno file\n")
+    target, _ = scan_alone(repo, env)
+    confirm(target, "raw/a.md")
+    folder.rename(folder.with_name("away"))
+    assert "查不到 tracker" in apply_alone(target, env) and here(repo, "raw/a.md")  # TST-AR
+    folder.symlink_to("nowhere")
+    assert "- tracker：没有查 tracker" in scan_alone(repo, env)[0].read_text(encoding="utf-8")
+    assert "查不到 tracker" in apply_alone(target, env) and here(repo, "raw/a.md")
+
+
+def two_trackers(repo, main, side, scanned):
+    """The lists of the main and the linked checkout, each with a `tracker:` line of its own."""
+    env = machine(repo, issues=json.dumps([[{"number": 3, "title": "t", "body": f"see {F}/raw/own.md"}]]), lines=True)
+    put(repo.parent / "side", f"{F}/raw/own.md", "only here\n")
+    for root, line in ((repo, main), (repo.parent / "side", side)):
+        put(root, "CLAUDE.local.md", line and f"tracker: {line}\n") if line else (root / "CLAUDE.local.md").unlink(missing_ok=True)
+    run = subprocess.run([sys.executable, str(SCAN), str(repo.parent / scanned)], capture_output=True, text=True, check=True, env={**os.environ, **env})
+    lists = [next((root / "docs/state/spec-cleanup").glob("*-candidates.md")) for root in (repo, repo.parent / "side")]
+    return env, lists, run.stderr
+
+
+@pytest.mark.parametrize("main, side", [("", "github:mine/tracker"), ("github:some/other", "github:mine/tracker"), ("local", "github:mine/tracker")])
+@pytest.mark.parametrize("scanned", ["repo", "side"])
+def test_a_linked_checkout_with_another_tracker(repo, main, side, scanned):
+    env, (of_main, of_side), said = two_trackers(repo, main, side, scanned)
+    assert "- tracker：没有查 tracker" in of_side.read_text(encoding="utf-8") and "mine/tracker" in said
+    # What was asked for the main checkout holds for its own list, unless the other tracker is the one of the checkout that was scanned.
+    assert ("- tracker：没有查 tracker" in of_main.read_text(encoding="utf-8")) == (scanned == "side")
+    assert "没有查 tracker" in apply_alone(of_side, env) and here(repo.parent / "side", "raw/own.md")  # TST-AS
+
+
+@pytest.mark.parametrize("scanned", ["repo", "side"])
+@pytest.mark.parametrize("main, side", [("github:mine/tracker", "github:mine/tracker"), ("github:mine/tracker", ""), ("github:mine/tracker", "local"), ("local", "")])
+def test_a_linked_checkout_whose_tracker_is_read_too(repo, main, side, scanned):
+    """Its own tracker is the same one, or the local folder, which is read next to GitHub. A new checkout has no CLAUDE.local.md yet."""
+    _, lists, said = two_trackers(repo, main, side, scanned)
+    assert all("没有查 tracker" not in p.read_text(encoding="utf-8").split("## 候选")[0] for p in lists), said
 
 
 def asked(repo):
