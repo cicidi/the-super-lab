@@ -160,9 +160,9 @@ def apply(repo, target, *answers, flags=(), env=None):
     return run.stdout + run.stderr
 
 
-def machine(repo, settings="", ww=True, message="", issues="[[]]", down=False):
+def machine(repo, settings="", ww=True, message="", issues="[[]]", down=False, source=None):
     """The environment of another user: a home of its own, a gh with one page of issues that logs what it is asked, and a ww
-    that answers like the real one: `tracker_repo` in its settings, else local files."""
+    that answers like the real one: `tracker_repo` in its settings, else local files. `source`: where it says it found that."""
     home, bin_ = repo.parent / "home", repo.parent / "bin"
     (home / ".ww").mkdir(parents=True, exist_ok=True)
     (home / ".ww/coworker.yaml").write_text(settings, encoding="utf-8")
@@ -186,10 +186,10 @@ from pathlib import Path
 if sys.argv[1:3] != ["tracker", "resolve"]: sys.exit(2)
 home = Path(os.environ["HOME"]) / ".ww"
 option = re.search(r"tracker_repo: (\\S+)", (home / "coworker.yaml").read_text())
-message = {message!r}
+message, source = {message!r}, {source!r}
 kind = "github" if option and not message else "local"
 print(json.dumps({{"kind": kind, "repo": option[1] if kind == "github" else "", "path": str(home / "tracker"), "host_label": "",
-                  "source": "option" if option else "default", "message": message}}))
+                  "source": source if source is not None else "option" if option else "default", "message": message}}))
 '''
     for name, text in programs.items():
         (bin_ / name).write_text(text % sys.executable, encoding="utf-8")
@@ -634,6 +634,27 @@ def test_a_line_that_walter_worker_does_not_follow(repo, file, settings):
     assert "- tracker：没有查 tracker" in target.read_text(encoding="utf-8") and "`tracker:` line" in said
     confirm(target, "raw/a.md")
     assert "没有查 tracker" in apply_alone(target, env) and here(repo, "raw/a.md")
+
+
+AGENTS, CLAUDE, GLOBAL = "repo/AGENTS.local.md", "repo/CLAUDE.local.md", "home/.claude/CLAUDE.md"
+
+
+@pytest.mark.parametrize("settings", ["", OPTION])
+@pytest.mark.parametrize("source, file, certain", [
+    ("project-settings", CLAUDE, True), ("project-settings", GLOBAL, True), ("project-settings", AGENTS, False),
+    ("project", GLOBAL, True), ("project", CLAUDE, False), ("project", AGENTS, False),
+    ("settings", GLOBAL, True), ("settings", CLAUDE, False), ("settings", AGENTS, False),
+    ("global-claude-md", GLOBAL, False), ("global-claude-md", CLAUDE, False), ("option", GLOBAL, False), ("default", GLOBAL, False),
+    ("a new one", GLOBAL, False), ("", GLOBAL, False)])
+def test_a_line_that_the_answer_overrides_is_no_doubt(repo, settings, source, file, certain):
+    """A line counts against the answer only when walter-worker would have taken it first: then it did not read the line."""
+    env = machine(repo, settings, source=source)
+    put(repo.parent, file, "tracker: github:some/other (private)\n")
+    target, _ = scan_alone(repo, env)
+    assert ("- tracker：没有查 tracker" not in target.read_text(encoding="utf-8")) == certain
+    confirm(target, "raw/a.md")
+    out = apply_alone(target, env)
+    assert here(repo, "raw/a.md") != certain, out
 
 
 @pytest.mark.parametrize("settings", ["", OPTION])

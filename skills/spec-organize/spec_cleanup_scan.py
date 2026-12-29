@@ -211,9 +211,14 @@ def tracker_name(repo: Path) -> str | None:
     try:
         with redirect_stdout(said):
             found = store.open_tracker(OWN)
-            # walter-worker does not read AGENTS.local.md yet, skips a line with text after the value, and puts its own settings
-            # above some lines. When the first line names another tracker than its answer, it is not certain which one counts.
+            # walter-worker does not read AGENTS.local.md yet and skips a line with text after the value. A line that it would have
+            # taken before the place its answer comes from, and that names another tracker, was not read: then nothing is certain.
+            try:
+                source = json.loads(store.run("ww", "tracker", "resolve", "--project", str(repo)).stdout).get("source")
+            except (ValueError, AttributeError):
+                source = None
             files = (*store.private_files(repo), Path.home() / ".claude/CLAUDE.md")
+            files = files[:{"project-settings": 1, "project": 2, "settings": 2}.get(source, 3)]
             if any(re.search(r"(?m)^tracker:[ \t]*\S", store._COMMENT.sub("", store.without_fences(read_text(f) or ""))) for f in files):
                 line = store._from_line(repo)
                 if line["kind"] != ("github" if found.repo else "local") or found.repo and store.GitHub(line["repo"], "", "").repo != found.repo:
