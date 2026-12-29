@@ -46,6 +46,8 @@ bug 的正文有九节：What happened、What should happen、Steps to reproduce
 
 **DSGN-F 确认后提交。** 给用户看标题、仓库、是否公开、标签和全文，并提醒 issue 一建就可能有会话开始做；用户同意才提交，改过的草稿要重新看（PRD-F）。
 提交前再读一次开着的 issue 标题，因为别的会话也在提。不存在的标签不带，并告诉用户。标题和正文先写进文件，再交给 `gh`，否则 shell 会把反引号里的内容当命令运行。
+`--blocked-by` 要 gh 2.94.0 以上。更旧的 `gh` 回答 `unknown flag`，不建 issue；这时不带它建一次，再用 GitHub 的 mutation（接口里写数据的请求）`addBlockedBy` 连上。
+没连上时 issue 已经建好了，新的 `gh` 却只报错，不给地址。所以按标题找到它，告诉用户缺哪条连接，不再建一次。
 提交后给出地址就停，不领取，不动手（PRD-D）。如果是 AI 犯的错，再用 `bug` 记下这次纠正。
 
 **DSGN-G 修改已有的 issue。** 新增的内容同样先讨论，再检查能不能公开，再确认（PRD-E）。
@@ -64,7 +66,7 @@ issue 已被领取、已关闭或是别人写的，就建议加一条评论，�
 
 ## Flow
 
-本节的图按 `skills/github-issue-reporter/SKILL.md`（2026-12-28 初版）画成，画出每一步和每一个分支。要改流程，先改本节的图，再改 `SKILL.md`。
+本节的图按 `skills/github-issue-reporter/SKILL.md`（2026-12-28）画成，画出每一步和每一个分支。要改流程，先改本节的图，再改 `SKILL.md`。
 
 图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 `SKILL.md` 里的一致。
 
@@ -133,6 +135,10 @@ flowchart TD
   newDup{"刚出现了同一件事吗？"}
   lab[["gh label list：不存在的标签不带，<br/>并告诉用户"]]
   create[["标题和正文写进文件，<br/>再运行 gh issue create"]]
+  oldGh{"gh 对 --blocked-by 回答<br/>unknown flag，没有建 issue 吗？"}
+  bare[["不带它建一次，<br/>再用 addBlockedBy 连上"]]
+  lost{"有没连上的吗？"}
+  tellLost["按标题找到 issue，<br/>告诉用户缺哪条连接；不再建一次"]
   addr["给出 issue 的地址；<br/>不领取，不写代码，不开 PR"]
   ai{"这是 AI 犯的错吗？"}
   heal[["bug：记下这次纠正"]]
@@ -217,7 +223,13 @@ flowchart TD
   newDup -->|"是"| showOpen
   newDup -->|"否"| lab
   lab --> create
-  create --> addr
+  create --> oldGh
+  oldGh -->|"是"| bare
+  oldGh -->|"否"| lost
+  bare --> lost
+  lost -->|"是"| tellLost
+  lost -->|"否"| addr
+  tellLost --> addr
   addr --> ai
   ai -->|"是"| heal
   ai -->|"否"| more
@@ -280,7 +292,8 @@ flowchart TD
 
 ## Testing Decisions
 
-`tests/test_github_issue_reporter_commands.py` 用假的 `gh` 运行 SKILL.md 里提交 issue 的命令，确认标题和正文里的反引号不会被 shell 执行。
+`tests/test_github_issue_reporter_commands.py` 用假的 `gh` 运行 SKILL.md 里的 `gh` 命令，确认标题和正文里的反引号不会被 shell 执行。
+假的 `gh` 只认识 gh 2.93.0 的参数。参数表抄自它的 `--help`，固定写在测试里，和运行测试的机器无关；命令用了别的参数，测试就失败。
 讨论得好不好、查重准不准没有自动测试，只能在真实使用中由人判断。
 
 ## Out of Scope
@@ -316,3 +329,4 @@ flowchart TD
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-28 | first version |
+| 0.2.0 | 2026-12-28 | DSGN-F、Flow 和 Testing Decisions：gh 早于 2.94.0 时怎样连上先后关系，没连上时怎么办（issue #142） |

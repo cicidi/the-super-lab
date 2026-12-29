@@ -43,7 +43,7 @@
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> 用 wayfinder 讨论。</strong> 先读代码和文档，能查到的不问用户，但只读不改。然后照 <code>wayfinder</code> 的 Chart the map 第 1、2 步做：先定目标，再把没定的事铺开，一次问一个，每个问题附上建议的答案（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-A">PRD-A</a>）。 复现步骤清楚的小 bug 不用讨论，缺什么问什么。 都定下来了就不建 map（<code>wayfinder</code> 用来跟踪未定问题的总 issue），也不走 <code>spec-ticket</code>，直接起草。有问题当场定不了，就问用户要不要建 map；建了，等 map 里的问题都定了再提 issue。 用户交给 agent 决定的事，在 issue 里写明是 agent 定的。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> issue 的内容。</strong> 领取的会话看不到讨论过程，所以 issue 要自成一体（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-B">PRD-B</a>）。 功能的正文有八节：Problem、Goal、Requirements（PRD 初稿，含 Out of scope）、Implementation（实现初稿）、Acceptance criteria、Decisions、Open questions、Related。 bug 的正文有九节：What happened、What should happen、Steps to reproduce、Affected part、Cause、Suggested fix、Acceptance criteria、Open questions、Related。没有证实的原因写 suspected。 标题以 <code>fix:</code> 或 <code>feat:</code> 开头。一件事要拆成几个 PR 才能做完时，每个能单独合并的部分提一个 issue，后面的用 <code>--blocked-by</code> 标明先后。 会改变做法的问题没定之前不提 issue，因为监控仓库的会话可能一看到新 issue 就动手。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> 检查能不能公开。</strong> 公开仓库里的 issue 谁都能看。密钥、客户数据、个人数据、本机路径、私有仓库和其他项目的内容都不写进去。实现时非用不可的私有内容，建议改提到私有的 tracker（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-F">PRD-F</a>）。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 确认后提交。</strong> 给用户看标题、仓库、是否公开、标签和全文，并提醒 issue 一建就可能有会话开始做；用户同意才提交，改过的草稿要重新看（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-F">PRD-F</a>）。 提交前再读一次开着的 issue 标题，因为别的会话也在提。不存在的标签不带，并告诉用户。标题和正文先写进文件，再交给 <code>gh</code>，否则 shell 会把反引号里的内容当命令运行。 提交后给出地址就停，不领取，不动手（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-D">PRD-D</a>）。如果是 AI 犯的错，再用 <code>bug</code> 记下这次纠正。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 确认后提交。</strong> 给用户看标题、仓库、是否公开、标签和全文，并提醒 issue 一建就可能有会话开始做；用户同意才提交，改过的草稿要重新看（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-F">PRD-F</a>）。 提交前再读一次开着的 issue 标题，因为别的会话也在提。不存在的标签不带，并告诉用户。标题和正文先写进文件，再交给 <code>gh</code>，否则 shell 会把反引号里的内容当命令运行。 <code>--blocked-by</code> 要 gh 2.94.0 以上。更旧的 <code>gh</code> 回答 <code>unknown flag</code>，不建 issue；这时不带它建一次，再用 GitHub 的 mutation（接口里写数据的请求）<code>addBlockedBy</code> 连上。 没连上时 issue 已经建好了，新的 <code>gh</code> 却只报错，不给地址。所以按标题找到它，告诉用户缺哪条连接，不再建一次。 提交后给出地址就停，不领取，不动手（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-D">PRD-D</a>）。如果是 AI 犯的错，再用 <code>bug</code> 记下这次纠正。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 修改已有的 issue。</strong> 新增的内容同样先讨论，再检查能不能公开，再确认（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-E">PRD-E</a>）。 issue 已被领取、已关闭或是别人写的，就建议加一条评论，不改正文：做这件事的人已经读过旧正文。其他情况只改相关的部分，其余一字不动。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 离线。</strong> 离线开关打开时不运行 <code>gh</code>，不查重，不建 map，也不提交。仓库、标题、标签和正文写进 <code>docs/state/issue-drafts/</code> 下的一个文件，先确认 git 忽略它，再告诉用户完整路径，以及没有查重、没有提交（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-H">PRD-H</a>）。</p>
 <h4 id="子问题归属">子问题归属</h4>
@@ -74,7 +74,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="flow">Flow</h3>
-<p>本节的图按 <a href="../../../../../../../skills/github-issue-reporter/SKILL.md"><code>skills/github-issue-reporter/SKILL.md</code></a>（2026-12-28 初版）画成，画出每一步和每一个分支。要改流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
+<p>本节的图按 <a href="../../../../../../../skills/github-issue-reporter/SKILL.md"><code>skills/github-issue-reporter/SKILL.md</code></a>（2026-12-28）画成，画出每一步和每一个分支。要改流程，先改本节的图，再改 <code>SKILL.md</code>。</p>
 <p>图例：圆角框是开始或结束，方框是一步，菱形是一个判断，斜边框是问用户的一句话，双边框是另一个 skill、脚本或命令行工具。步骤编号和 <code>SKILL.md</code> 里的一致。</p>
 <h4 id="新建一个-issue">新建一个 issue</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
@@ -139,6 +139,10 @@ flowchart TD
   newDup{&quot;刚出现了同一件事吗？&quot;}
   lab[[&quot;gh label list：不存在的标签不带，&lt;br/&gt;并告诉用户&quot;]]
   create[[&quot;标题和正文写进文件，&lt;br/&gt;再运行 gh issue create&quot;]]
+  oldGh{&quot;gh 对 --blocked-by 回答&lt;br/&gt;unknown flag，没有建 issue 吗？&quot;}
+  bare[[&quot;不带它建一次，&lt;br/&gt;再用 addBlockedBy 连上&quot;]]
+  lost{&quot;有没连上的吗？&quot;}
+  tellLost[&quot;按标题找到 issue，&lt;br/&gt;告诉用户缺哪条连接；不再建一次&quot;]
   addr[&quot;给出 issue 的地址；&lt;br/&gt;不领取，不写代码，不开 PR&quot;]
   ai{&quot;这是 AI 犯的错吗？&quot;}
   heal[[&quot;bug：记下这次纠正&quot;]]
@@ -223,7 +227,13 @@ flowchart TD
   newDup --&gt;|&quot;是&quot;| showOpen
   newDup --&gt;|&quot;否&quot;| lab
   lab --&gt; create
-  create --&gt; addr
+  create --&gt; oldGh
+  oldGh --&gt;|&quot;是&quot;| bare
+  oldGh --&gt;|&quot;否&quot;| lost
+  bare --&gt; lost
+  lost --&gt;|&quot;是&quot;| tellLost
+  lost --&gt;|&quot;否&quot;| addr
+  tellLost --&gt; addr
   addr --&gt; ai
   ai --&gt;|&quot;是&quot;| heal
   ai --&gt;|&quot;否&quot;| more
@@ -275,7 +285,7 @@ flowchart TD
   ign --&gt;|&quot;是&quot;| done
   excl --&gt; done</pre>
 <h3 id="testing-decisions">Testing Decisions</h3>
-<p><a href="../../../../../../../tests/test_github_issue_reporter_commands.py"><code>tests/test_github_issue_reporter_commands.py</code></a> 用假的 <code>gh</code> 运行 SKILL.md 里提交 issue 的命令，确认标题和正文里的反引号不会被 shell 执行。 讨论得好不好、查重准不准没有自动测试，只能在真实使用中由人判断。</p>
+<p><a href="../../../../../../../tests/test_github_issue_reporter_commands.py"><code>tests/test_github_issue_reporter_commands.py</code></a> 用假的 <code>gh</code> 运行 SKILL.md 里的 <code>gh</code> 命令，确认标题和正文里的反引号不会被 shell 执行。 假的 <code>gh</code> 只认识 gh 2.93.0 的参数。参数表抄自它的 <code>--help</code>，固定写在测试里，和运行测试的机器无关；命令用了别的参数，测试就失败。 讨论得好不好、查重准不准没有自动测试，只能在真实使用中由人判断。</p>
 <h3 id="out-of-scope">Out of Scope</h3>
 <p>领取 issue 并实现它，不归本 skill（<a class="id-ref" href="../prd/github-issue-reporter-prd.html#PRD-D">PRD-D</a>）。相邻的 skill 怎么分工，见 PRD 的 Out of Scope。</p>
 <h3 id="alternatives-considered">Alternatives Considered</h3>
@@ -326,6 +336,11 @@ flowchart TD
 <td>0.1.0</td>
 <td>2026-12-28</td>
 <td>first version</td>
+</tr>
+<tr>
+<td>0.2.0</td>
+<td>2026-12-28</td>
+<td><a class="id-ref" href="#DSGN-F">DSGN-F</a>、Flow 和 Testing Decisions：gh 早于 2.94.0 时怎样连上先后关系，没连上时怎么办（issue #142）</td>
 </tr>
 </tbody></table></div>
       </div>
