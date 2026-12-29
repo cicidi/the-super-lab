@@ -117,7 +117,7 @@
 </tr>
 </tbody></table></div>
 <p>测试仓库还有第二个工作目录，里面有一份没提交的文档，引用了 <code>raw/p.md</code>（旧，别处没有引用）。</p>
-<p>tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读它，测试不访问网络。要测“查不到 tracker”时，用一个总是失败的假 <code>gh</code> 命令。 <a class="id-ref" href="#TST-AN">TST-AN</a> 到 <a class="id-ref" href="#TST-AQ">TST-AQ</a> 不给这个参数：它们用假的 <code>gh</code>、假的 <code>ww</code> 和一个临时的用户主目录。 执行一组的用例开始之前，清单里文本文件的“内容已读”栏都已经填好，除非用例另外说明。</p>
+<p>tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读它，测试不访问网络。要测“查不到 tracker”时，用一个总是失败的假 <code>gh</code> 命令。 <a class="id-ref" href="#TST-AN">TST-AN</a> 到 <a class="id-ref" href="#TST-AS">TST-AS</a> 不给这个参数：它们用假的 <code>gh</code>、假的 <code>ww</code> 和一个临时的用户主目录。 执行一组的用例开始之前，清单里文本文件的“内容已读”栏都已经填好，除非用例另外说明。</p>
 <p>脚本的用例都在 <a href="../../../../../../../skills/spec-organize/tests/test_spec_cleanup.py"><code>skills/spec-organize/tests/test_spec_cleanup.py</code></a>。它还测了表里没有单列的情况：各种写引用的方式、不是 UTF-8 的文本、损坏的字节、网页用到的素材、等待输入时才出现的引用、同时运行两次、处理到一半出错、怪文件名。 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 最近一次在 2026-12-14 用三个临时仓库各跑了三次（Sonnet），全部符合。已知的弱点：agent 可能漏读用户没点名的文件，<a class="id-ref" href="#TST-P">TST-P</a> 因此失败过一次；为此改过 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a>，改后的这三次里没有再出现。</p>
 <h3 id="test-cases">Test Cases</h3>
 <h4 id="扫描">扫描</h4>
@@ -397,6 +397,20 @@
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
 <td>通过 2026-12-28</td>
 </tr>
+<tr>
+<td id="TST-AR"><a id="tst-ar"></a><a class="id-ref" href="#TST-AR">TST-AR</a></td>
+<td>tracker 是 GitHub，本地还留着工单</td>
+<td>留下的工单引用的文件不在清单里；扫描后才被它引用的，执行时跳过；那个文件夹读不了或后来不见了，整份拒绝</td>
+<td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-28</td>
+</tr>
+<tr>
+<td id="TST-AS"><a id="tst-as"></a><a class="id-ref" href="#TST-AS">TST-AS</a></td>
+<td>第二个工作目录写着另一个 tracker</td>
+<td>它的清单写“没有查 tracker”，执行时拒绝，<code>raw/own.md</code> 还在；两边一样，或者它自己没有写时，清单照常能用</td>
+<td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
+<td>通过 2026-12-28</td>
+</tr>
 </tbody></table></div>
 <h4 id="agent-的步骤和文字">agent 的步骤和文字</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -453,7 +467,7 @@
 <ol>
 <li><a class="id-ref" href="#TST-A">TST-A</a> 到 <a class="id-ref" href="#TST-I">TST-I</a>、<a class="id-ref" href="#TST-Q">TST-Q</a>、<a class="id-ref" href="#TST-Z">TST-Z</a> 到 <a class="id-ref" href="#TST-AD">TST-AD</a>、<a class="id-ref" href="#TST-AF">TST-AF</a>、<a class="id-ref" href="#TST-AG">TST-AG</a>、<a class="id-ref" href="#TST-AL">TST-AL</a>：impl-plan 的 <a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-A">IMPL-A</a> 做完就能跑。</li>
 <li><a class="id-ref" href="#TST-R">TST-R</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-D">IMPL-D</a> 做完以后跑，和上一步谁先谁后都行。</li>
-<li><a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-AH">TST-AH</a> 到 <a class="id-ref" href="#TST-AK">TST-AK</a>、<a class="id-ref" href="#TST-AM">TST-AM</a> 到 <a class="id-ref" href="#TST-AQ">TST-AQ</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-B">IMPL-B</a> 做完以后跑。</li>
+<li><a class="id-ref" href="#TST-J">TST-J</a> 到 <a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Y">TST-Y</a>、<a class="id-ref" href="#TST-AH">TST-AH</a> 到 <a class="id-ref" href="#TST-AK">TST-AK</a>、<a class="id-ref" href="#TST-AM">TST-AM</a> 到 <a class="id-ref" href="#TST-AS">TST-AS</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-B">IMPL-B</a> 做完以后跑。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-C">IMPL-C</a> 做完以后跑。每个场景跑三次，人对照上表来判。</li>
 <li><a class="id-ref" href="#TST-S">TST-S</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-E">IMPL-E</a>。它会真的删文件，所以排在前面的用例都通过之后。</li>
 <li><a class="id-ref" href="#TST-T">TST-T</a>：<a class="id-ref" href="../impl-plan/spec-cleanup-impl-plan.html#IMPL-F">IMPL-F</a> 做完以后跑。</li>
@@ -461,7 +475,7 @@
 <h3 id="expected-pass-threshold">Expected Pass Threshold</h3>
 <ul>
 <li>除了 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-AE">TST-AE</a>，其余用例都是脚本和文字的检查，必须全部通过。</li>
-<li><a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AH">TST-AH</a> 到 <a class="id-ref" href="#TST-AK">TST-AK</a>、<a class="id-ref" href="#TST-AM">TST-AM</a> 到 <a class="id-ref" href="#TST-AQ">TST-AQ</a> 不通过就是整体不通过：它们守的是“不误删”。</li>
+<li><a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-M">TST-M</a>、<a class="id-ref" href="#TST-U">TST-U</a> 到 <a class="id-ref" href="#TST-Z">TST-Z</a>、<a class="id-ref" href="#TST-AH">TST-AH</a> 到 <a class="id-ref" href="#TST-AK">TST-AK</a>、<a class="id-ref" href="#TST-AM">TST-AM</a> 到 <a class="id-ref" href="#TST-AS">TST-AS</a> 不通过就是整体不通过：它们守的是“不误删”。</li>
 <li><a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 是 agent 的行为，每个跑三次。<a class="id-ref" href="#TST-O">TST-O</a> 至少两次符合才算通过。<a class="id-ref" href="#TST-P">TST-P</a> 和 <a class="id-ref" href="#TST-AE">TST-AE</a> 三次都必须符合：漏掉一条结论，或者 agent 替人删了文件，都找不回来。</li>
 <li><a class="id-ref" href="#TST-S">TST-S</a> 由用户确认结果。</li>
 <li>“三次里对两次”是 agent 提的数字，用户还没有确认。</li>
@@ -481,7 +495,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a></td>
-<td><a class="id-ref" href="#TST-B">TST-B</a>；<a class="id-ref" href="#TST-C">TST-C</a>；<a class="id-ref" href="#TST-D">TST-D</a>；<a class="id-ref" href="#TST-F">TST-F</a>；<a class="id-ref" href="#TST-H">TST-H</a>；<a class="id-ref" href="#TST-X">TST-X</a>；<a class="id-ref" href="#TST-AA">TST-AA</a>；<a class="id-ref" href="#TST-AB">TST-AB</a>；<a class="id-ref" href="#TST-AG">TST-AG</a>；<a class="id-ref" href="#TST-AN">TST-AN</a>；<a class="id-ref" href="#TST-AO">TST-AO</a>；<a class="id-ref" href="#TST-AP">TST-AP</a>；<a class="id-ref" href="#TST-AQ">TST-AQ</a></td>
+<td><a class="id-ref" href="#TST-B">TST-B</a>；<a class="id-ref" href="#TST-C">TST-C</a>；<a class="id-ref" href="#TST-D">TST-D</a>；<a class="id-ref" href="#TST-F">TST-F</a>；<a class="id-ref" href="#TST-H">TST-H</a>；<a class="id-ref" href="#TST-X">TST-X</a>；<a class="id-ref" href="#TST-AA">TST-AA</a>；<a class="id-ref" href="#TST-AB">TST-AB</a>；<a class="id-ref" href="#TST-AG">TST-AG</a>；<a class="id-ref" href="#TST-AN">TST-AN</a>；<a class="id-ref" href="#TST-AO">TST-AO</a>；<a class="id-ref" href="#TST-AP">TST-AP</a>；<a class="id-ref" href="#TST-AQ">TST-AQ</a>；<a class="id-ref" href="#TST-AR">TST-AR</a>；<a class="id-ref" href="#TST-AS">TST-AS</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-D">PRD-D</a></td>
@@ -501,7 +515,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
-<td><a class="id-ref" href="#TST-J">TST-J</a>；<a class="id-ref" href="#TST-K">TST-K</a>；<a class="id-ref" href="#TST-L">TST-L</a>；<a class="id-ref" href="#TST-M">TST-M</a>；<a class="id-ref" href="#TST-N">TST-N</a>；<a class="id-ref" href="#TST-U">TST-U</a>；<a class="id-ref" href="#TST-V">TST-V</a>；<a class="id-ref" href="#TST-W">TST-W</a>；<a class="id-ref" href="#TST-X">TST-X</a>；<a class="id-ref" href="#TST-Y">TST-Y</a>；<a class="id-ref" href="#TST-AE">TST-AE</a>；<a class="id-ref" href="#TST-AH">TST-AH</a>；<a class="id-ref" href="#TST-AI">TST-AI</a>；<a class="id-ref" href="#TST-AK">TST-AK</a>；<a class="id-ref" href="#TST-AM">TST-AM</a>；<a class="id-ref" href="#TST-AN">TST-AN</a>；<a class="id-ref" href="#TST-AO">TST-AO</a>；<a class="id-ref" href="#TST-AP">TST-AP</a>；<a class="id-ref" href="#TST-AQ">TST-AQ</a></td>
+<td><a class="id-ref" href="#TST-J">TST-J</a>；<a class="id-ref" href="#TST-K">TST-K</a>；<a class="id-ref" href="#TST-L">TST-L</a>；<a class="id-ref" href="#TST-M">TST-M</a>；<a class="id-ref" href="#TST-N">TST-N</a>；<a class="id-ref" href="#TST-U">TST-U</a>；<a class="id-ref" href="#TST-V">TST-V</a>；<a class="id-ref" href="#TST-W">TST-W</a>；<a class="id-ref" href="#TST-X">TST-X</a>；<a class="id-ref" href="#TST-Y">TST-Y</a>；<a class="id-ref" href="#TST-AE">TST-AE</a>；<a class="id-ref" href="#TST-AH">TST-AH</a>；<a class="id-ref" href="#TST-AI">TST-AI</a>；<a class="id-ref" href="#TST-AK">TST-AK</a>；<a class="id-ref" href="#TST-AM">TST-AM</a>；<a class="id-ref" href="#TST-AN">TST-AN</a>；<a class="id-ref" href="#TST-AO">TST-AO</a>；<a class="id-ref" href="#TST-AP">TST-AP</a>；<a class="id-ref" href="#TST-AQ">TST-AQ</a>；<a class="id-ref" href="#TST-AR">TST-AR</a>；<a class="id-ref" href="#TST-AS">TST-AS</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-I">PRD-I</a></td>
@@ -585,6 +599,11 @@
 <td>0.5.0</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#TST-AO">TST-AO</a>、<a class="id-ref" href="#TST-AP">TST-AP</a> 加上审查找到的情况；新增 <a class="id-ref" href="#TST-AQ">TST-AQ</a>：不让联网时不问 GitHub（the-super-lab #147）</td>
+</tr>
+<tr>
+<td>0.6.0</td>
+<td>2026-12-28</td>
+<td>新增 <a class="id-ref" href="#TST-AR">TST-AR</a>、<a class="id-ref" href="#TST-AS">TST-AS</a>：留在本地的工单，写着另一个 tracker 的工作目录（the-super-lab #147）</td>
 </tr>
 </tbody></table></div>
       </div>
