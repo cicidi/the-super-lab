@@ -317,12 +317,19 @@
 <td><code>test_checks.py</code> 的 <code>test_tracker_count_*</code> 和 <code>test_a_row_without_a_status_leaves_the_possible_counts</code></td>
 <td>通过 2027-01-02</td>
 </tr>
+<tr>
+<td id="TST-BA"><a id="tst-ba"></a><a class="id-ref" href="#TST-BA">TST-BA</a></td>
+<td><a class="id-ref" href="../prd/spec-checks-prd-tooling.html#PRD-C">PRD-C</a></td>
+<td>Change Log 在文末或后接其他章节时，日志表格都保留历史链接豁免，后续正文章节的表格报告废弃决定链接</td>
+<td><code>test_struck_links.py</code> 的 <code>test_only_change_log_table_rows_are_historical</code></td>
+<td>通过 2027-01-02</td>
+</tr>
 </tbody></table></div>
 <p>上面引用的未决问题在 <a href="../design/spec-checks-design.html#open-questions">design 的 Open Questions</a> 里。</p>
 <p>没有任何用例覆盖的：<code>score_run.py</code> 和 <code>render_eval_report.py</code> 的输出和退出码，超出 SDD 那几个已经用到它们的用例的部分；<code>run_gold_eval.py</code> 和 <code>judge_claude.py</code> 在命令行出错或超时时的行为；<a href="../../../../../../../tools/verify_gates.py"><code>tools/verify_gates.py</code></a> 整条命令；以及 <code>spec-site.yml</code> 这个 workflow 失败时的样子。</p>
 <h3 id="test-execution-order">Test Execution Order</h3>
 <ol>
-<li>运行机械闸门 <code>./tools/run_sdd_mechanical.sh</code>。它覆盖 <a class="id-ref" href="#TST-E">TST-E</a> 到 <a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a>，<a class="id-ref" href="#TST-W">TST-W</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>，和 <a class="id-ref" href="#TST-AU">TST-AU</a> 到 <a class="id-ref" href="#TST-AZ">TST-AZ</a>。它在第一个失败处停下，所以修掉以后要再跑。</li>
+<li>运行机械闸门 <code>./tools/run_sdd_mechanical.sh</code>。它覆盖 <a class="id-ref" href="#TST-E">TST-E</a> 到 <a class="id-ref" href="#TST-J">TST-J</a>、<a class="id-ref" href="#TST-L">TST-L</a>、<a class="id-ref" href="#TST-N">TST-N</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-S">TST-S</a>、<a class="id-ref" href="#TST-T">TST-T</a>，<a class="id-ref" href="#TST-W">TST-W</a> 到 <a class="id-ref" href="#TST-AA">TST-AA</a>、<a class="id-ref" href="#TST-AM">TST-AM</a>、<a class="id-ref" href="#TST-AN">TST-AN</a>，和 <a class="id-ref" href="#TST-AU">TST-AU</a> 到 <a class="id-ref" href="#TST-BA">TST-BA</a>。它在第一个失败处停下，所以修掉以后要再跑。</li>
 <li>闸门停在前面的命令时，测试还没跑到；可以单独运行 <code>python3 -m pytest -q skills/spec-organize/tests tests</code>。</li>
 <li>改了 spec 检查器以后，手工做 <a class="id-ref" href="#TST-D">TST-D</a>；改了判分、生成或可读性的脚本以后，手工做 <a class="id-ref" href="#TST-Q">TST-Q</a>。</li>
 <li>改了 workflow 或钩子以后，读文件做 <a class="id-ref" href="#TST-K">TST-K</a> 和 <a class="id-ref" href="#TST-R">TST-R</a>；改了闸门脚本以后，手工做 <a class="id-ref" href="#TST-V">TST-V</a>。</li>
@@ -433,6 +440,11 @@
 <td>0.16.0</td>
 <td>2027-01-02</td>
 <td>新增 <a class="id-ref" href="#TST-AY">TST-AY</a>、<a class="id-ref" href="#TST-AZ">TST-AZ</a>：问题一节的状态和按状态的数量，跑过，通过（#158）</td>
+</tr>
+<tr>
+<td>0.17.0</td>
+<td>2027-01-02</td>
+<td>新增 <a class="id-ref" href="#TST-BA">TST-BA</a>，覆盖 Change Log 历史表格的章节边界（#193）</td>
 </tr>
 </tbody></table></div>
       </div>

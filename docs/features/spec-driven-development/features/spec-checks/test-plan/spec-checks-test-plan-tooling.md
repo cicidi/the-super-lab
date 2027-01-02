@@ -65,6 +65,7 @@ last_verified: 2026-12-25
 | TST-AX | PRD-B、SDD 的 PRD-AJ | `compare_review_report.py --finish`：正确的报告得到 `Spec-Review:` 一行；漏写和编造的结果、没有依据的行、对不上的个数和结论、说错的「不存在」都被点名；验收报告和 `raw/review/` 以外的文件被拒绝 | `tests/test_compare_review_report.py` | pass 2026-12-28 |
 | TST-AY | PRD-C | 问题一节的状态：先看 Status 一行，再看答案一行；以已决的词开头才算已决，其余算未决 | `test_checks.py` 的 `test_tracker_status_of_a_field_value`、`test_a_closed_entry_is_closed_through_both_callers` | 通过 2027-01-02 |
 | TST-AZ | PRD-C | `counts` 只从固定写法里读按状态的数量；没有状态的行可能是任一种，只报对不上的数 | `test_checks.py` 的 `test_tracker_count_*` 和 `test_a_row_without_a_status_leaves_the_possible_counts` | 通过 2027-01-02 |
+| TST-BA | PRD-C | Change Log 在文末或后接其他章节时，日志表格都保留历史链接豁免，后续正文章节的表格报告废弃决定链接 | `test_struck_links.py` 的 `test_only_change_log_table_rows_are_historical` | 通过 2027-01-02 |
 
 上面引用的未决问题在 [design 的 Open Questions](../design/spec-checks-design.md#open-questions) 里。
 
@@ -72,7 +73,7 @@ last_verified: 2026-12-25
 
 ## Test Execution Order
 
-1. 运行机械闸门 `./tools/run_sdd_mechanical.sh`。它覆盖 TST-E 到 TST-J、TST-L、TST-N、TST-P、TST-S、TST-T，TST-W 到 TST-AA、TST-AM、TST-AN，和 TST-AU 到 TST-AZ。它在第一个失败处停下，所以修掉以后要再跑。
+1. 运行机械闸门 `./tools/run_sdd_mechanical.sh`。它覆盖 TST-E 到 TST-J、TST-L、TST-N、TST-P、TST-S、TST-T，TST-W 到 TST-AA、TST-AM、TST-AN，和 TST-AU 到 TST-BA。它在第一个失败处停下，所以修掉以后要再跑。
 2. 闸门停在前面的命令时，测试还没跑到；可以单独运行 `python3 -m pytest -q skills/spec-organize/tests tests`。
 3. 改了 spec 检查器以后，手工做 TST-D；改了判分、生成或可读性的脚本以后，手工做 TST-Q。
 4. 改了 workflow 或钩子以后，读文件做 TST-K 和 TST-R；改了闸门脚本以后，手工做 TST-V。
@@ -112,3 +113,4 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.14.0 | 2026-12-28 | 新增 TST-AU 到 TST-AX：`--ready`、新的检查、`build_sdd_site.py --check` 和 `compare_review_report.py --finish`，都跑过，通过；开头不再列用例的编号（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.0 | 2026-12-28 | TST-Y 加上模板和不能运行脚本的说明，重跑，通过（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.0 | 2027-01-02 | 新增 TST-AY、TST-AZ：问题一节的状态和按状态的数量，跑过，通过（#158） |
+| 0.17.0 | 2027-01-02 | 新增 TST-BA，覆盖 Change Log 历史表格的章节边界（#193） |

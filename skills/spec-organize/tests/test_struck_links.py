@@ -1,5 +1,7 @@
 """struck_ard_link: body links to struck ARDs are reported outside the decision-history."""
 
+import pytest
+
 from checks.struck_links import check_struck_links, struck_ids
 
 DH = """---
@@ -60,6 +62,32 @@ def test_live_ard_link_is_clean(tmp_path):
         "[ARD-B](../decision-history/f-decision-history.md#ard-b)\n", encoding="utf-8"
     )
     assert check_struck_links(root) == []
+
+
+@pytest.mark.parametrize("next_section", ["", "## Current Rules", "# Appendix"])
+def test_only_change_log_table_rows_are_historical(tmp_path, next_section):
+    root = _tree(tmp_path)
+    source = root / "prd/f-prd.md"
+    link = "[old](../decision-history/f-decision-history.md#ard-a)"
+    body = [
+        "## Change Log",
+        "| Date | Change |",
+        "|---|---|",
+        f"| yesterday | {link} |",
+        "### Previous Releases",
+        "```markdown",
+        "## Example Heading",
+        f"| example | {link} |",
+        "```",
+        f"| last week | {link} |",
+    ]
+    expected = []
+    if next_section:
+        body.extend([next_section, f"| Rule | {link} |"])
+        expected.append(("struck_ard_link", f"{source}:{len(body)}"))
+    source.write_text("\n".join(body) + "\n", encoding="utf-8")
+
+    assert [(f.check, f.path) for f in check_struck_links(root)] == expected
 
 
 def test_struck_decision_history_can_link_to_another_struck_history(tmp_path):

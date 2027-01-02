@@ -216,6 +216,7 @@
 <td>提醒</td>
 </tr>
 </tbody></table></div>
+<p>检查废弃决定链接时，<code>Change Log</code> 内的表格行作为历史记录跳过。遇到下一个同级或更高层级的标题时恢复检查。</p>
 <p>为什么后六项只提醒：</p>
 <ul>
 <li>标准没有规定每条需求都要有测试用例，很多 feature 也没有自己的 test-plan。SDD 自己要求得更严：<code>test_gates.py</code> 的 <code>test_test_trace_is_clean_on_repo</code> 不许它漏掉任何一条。</li>
@@ -579,6 +580,11 @@
 <td>0.18.0</td>
 <td>2027-01-02</td>
 <td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：问题一节的状态怎样读；表格里两样都不是的答案没有状态；counts 按状态比数量，只读固定写法（#158）</td>
+</tr>
+<tr>
+<td>0.19.0</td>
+<td>2027-01-02</td>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：限定废弃决定链接检查对历史表格行的豁免范围（#193）</td>
 </tr>
 </tbody></table></div>
       </div>

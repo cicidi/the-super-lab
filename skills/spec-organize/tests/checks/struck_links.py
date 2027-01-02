@@ -20,6 +20,7 @@ from checks.frontmatter import Finding
 
 _STRUCK_ROW = re.compile(r"^\|\s*~~(ARD-[A-Z]+)~~\s*\|")
 _LINK = re.compile(r"\]\(([^)\s#]*)#(ard-[a-z]+)\)")
+_SECTION = re.compile(r"^ {0,3}(#{1,2})(?:[ \t]+(.*?)(?:[ \t]+#+)?)?[ \t]*$")
 
 
 def _md_files(root: Path) -> list[Path]:
@@ -56,6 +57,19 @@ def _change_log_start(lines: list[str]) -> int:
     return len(lines)
 
 
+def _change_log_rows(text: str) -> set[int]:
+    """Table line numbers within a Change Log section."""
+    rows = set()
+    in_change_log = False
+    prose = _prose(text, keep_lines=True, keep_inline_code=True)
+    for n, (line, heading_text) in enumerate(zip(text.splitlines(), prose.splitlines()), 1):
+        if heading := _SECTION.fullmatch(heading_text):
+            in_change_log = heading.groups() == ("##", "Change Log")
+        elif in_change_log and line.lstrip().startswith("|"):
+            rows.add(n)
+    return rows
+
+
 def check_struck_links(root: Path) -> list[Finding]:
     files = _md_files(root)
     struck: dict[str, set[str]] = {}
@@ -71,11 +85,10 @@ def check_struck_links(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     for p in files:
         here = os.path.normpath(p.resolve())
-        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
-        cl = _change_log_start(lines)
-        historical = historical_rows.get(p, set())
-        for n, line in enumerate(lines, 1):
-            if n in historical or (n - 1 > cl and line.lstrip().startswith("|")):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        historical = historical_rows.get(p, set()) | _change_log_rows(text)
+        for n, line in enumerate(text.splitlines(), 1):
+            if n in historical:
                 continue
             for m in _LINK.finditer(line):
                 if not m.group(1):
