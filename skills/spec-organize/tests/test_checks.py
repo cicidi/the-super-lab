@@ -542,6 +542,15 @@ Status: open.
         ("All 2 questions: 1 open, then the tickets, 3 closed.", []),
         ("All 2 questions, of which 2 are closed.", []),
         ("All 2 questions: 1 open. 5 are closed.", []),  # a later sentence is never read
+        # the line end ends the form only where the block ends (#165 review)
+        ("All 2 questions: 3 open\nissues.", []),
+        ("All 2 questions: 2 open,\n1 closed", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions: 2 closed\n- the next item", ["2 closed questions but 1 closed QUES row"]),
+        ("All 2 questions: 2 closed\n## Next", ["2 closed questions but 1 closed QUES row"]),
+        ("All 2 questions: 2 closed\n| a | b |", ["2 closed questions but 1 closed QUES row"]),
+        # a question declares nothing
+        ("All 2 questions are closed?", []),
+        ("All 2 questions: 2 closed？", []),
     ],
 )
 def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
@@ -581,6 +590,25 @@ def test_tracker_count_per_status_in_a_table_is_compared_with_the_answers():
         "2 open questions but 1 open QUES row"
     ]
     assert not check_counts(Path("x.md"), text + "\nWe checked all 2 questions. There are 3 open issues.\n")
+    assert [f.message for f in check_counts(Path("x.md"), text + "\nAll 2 questions: 2 open")] == [
+        "2 open questions but 1 open QUES row"  # the end of the text ends the form
+    ]
+
+
+def test_tracker_counts_leave_code_fences_out():
+    """An example in a code fence is no row and no total (#165 review)."""
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.")
+    assert not check_counts(Path("x.md"), text + "\n```\n### QUES-C\n\nall 5 questions\n```\n")
+
+
+def test_tracker_count_per_status_reads_the_status_field_of_an_entry():
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.")
+    asked = text.replace("Status: closed.", "**Question.** Can we open the gate?\n\nStatus: closed.")
+    assert not check_counts(Path("x.md"), asked)
 
 
 def test_tracker_count_per_status_reads_no_status_past_the_last_entry():
@@ -599,6 +627,23 @@ def test_tracker_status_of_an_entry_ends_at_the_next_heading():
     assert _tracker_status("### QUES-A\n\n# Notes\n\nstill open\n", "QUES-A") is None
     # a heading inside a code fence is an example, not the end of the entry
     assert _tracker_status("### QUES-A\n\n```\n# example\n```\n\nStatus: closed.\n", "QUES-A") == "closed"
+
+
+@pytest.mark.parametrize(
+    "entry, status",
+    [
+        ("**Question.** Can we open the gate?\n\nStatus: closed.", "closed"),  # only the field decides
+        ("**Question.** Is it settled?\n\n**Status.** open", "open"),
+        ("**Question.** Open or not?\n\n**Status:** resolved", "closed"),
+        ("**问题。** 要不要打开？\n\n状态：已决", "closed"),
+        ("**Question.** Can we open the gate?\n\nStatus: see below.", None),
+        ("still open", "open"),  # no field: the entry as a whole, as before
+    ],
+)
+def test_tracker_status_of_an_entry_with_a_status_field(entry, status):
+    from checks.resolved_refs import _tracker_status
+
+    assert _tracker_status(f"### QUES-A\n\n{entry}\n", "QUES-A") == status
 
 
 def test_tracker_count_per_status_is_not_checked_when_a_row_has_no_plain_status():

@@ -10,7 +10,8 @@ or a sentence:
 
 After the phrase, a colon or an opening bracket, then counts `<n> [question(s)] [is/are] <status>
 [question(s)]` divided by commas, semicolons, `and` or 和, and nothing else up to the end of the
-sentence, the closing bracket or the line end (a list may wrap). Counts of one status are added.
+sentence (not `?`), the closing bracket or the end of the block (a list may wrap). Counts of one
+status are added. Code fences are left out.
 Any other sentence, and every later one, gives no count. A status is what the tracker plainly says
 (`resolved_refs`); when a row says neither, the counts per status are not checked.
 """
@@ -33,7 +34,9 @@ _SEP = r"(?:\s*[,;，；、]\s*(?:and\s+|和\s*)?|\s+and\s+|\s*和\s*)"
 _FORM = re.compile(
     r"(?:^[ \t]*(?:[-*+]|\d+[.)])?[ \t]*|(?<=[.!?])[ \t]+|(?<=[。！？])[ \t]*)all\s+(?P<total>\d+)\s+questions"
     rf"(?:\s+are\s+(?P<are>{_STATUS})|\s*[:：(（]\s*(?P<list>{_COUNT.pattern}(?:{_SEP}{_COUNT.pattern})*))"
-    r"[ \t]*(?:[.!?。！？)）]|$)",
+    # The end: a sentence mark (not `?`: a question declares nothing), the closing bracket, or the end
+    # of the block: the text ends, a blank line, or a line that starts a list item, heading or table.
+    r"[ \t]*(?:[.!。！)）]|(?=\s*\Z)|(?=\n[ \t]*(?:\n|[-*+][ \t]|\d+[.)][ \t]|#|\|)))",
     re.I | re.M,
 )
 
@@ -41,8 +44,9 @@ _FORM = re.compile(
 def check_counts(path: Path, text: str | None = None) -> list[Finding]:
     raw = text if text is not None else path.read_text(encoding="utf-8")
     fm = _parse_frontmatter(raw)
+    body = without_fences(raw)
     if fm and fm.get("role") == "open-questions":
-        ids = [m[0].split()[-1] for m in _ROW.finditer(raw)]
+        ids = [m[0].split()[-1] for m in _ROW.finditer(body)]
     else:
         table = table_rows(raw)  # the form real docs use: one table row per question
         if not table:
@@ -50,7 +54,7 @@ def check_counts(path: Path, text: str | None = None) -> list[Finding]:
         ids = [cells[0].strip("~") for cells in table[1:]]
     rows = len(ids)
     findings: list[Finding] = []
-    for n in _ALL.findall(raw):
+    for n in _ALL.findall(body):
         if int(n) != rows:
             findings.append(
                 Finding("counts", str(path), f"all {n} questions but {rows} QUES rows", level="nice")
@@ -58,7 +62,7 @@ def check_counts(path: Path, text: str | None = None) -> list[Finding]:
     statuses = [_tracker_status(raw, i) for i in ids]
     if None in statuses:
         return findings
-    for form in _FORM.finditer(without_fences(raw)):
+    for form in _FORM.finditer(body):
         counts = [(int(form["total"]), form["are"])] if form["are"] else [(int(m[1]), m[2]) for m in _COUNT.finditer(form["list"])]
         said: dict[str, int] = {}
         for n, word in counts:

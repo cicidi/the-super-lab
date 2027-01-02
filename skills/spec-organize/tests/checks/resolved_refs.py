@@ -40,6 +40,7 @@ _CONDITION = re.compile(rf"(?:{_IF}[^。；;，,|\n]*|在\s*{_OWNER})$", re.I)
 _THEN = re.compile(r"[ \t]*(?:之?前|之?后|以[前后]|才|时|的时候|的话|就|吗|[?？])")
 _ENDS = re.compile(r"\s*(?:[）)。；;，,、|]|$)", re.M)  # `已定（QUES-A 除外）` says nothing about QUES-A
 _NAMED = re.compile(r"([A-Za-z\0][A-Za-z0-9_\0 -]*?)\s*(?:的\s*|/)$")
+_FIELD = re.compile(r"^[ \t]*(?:\*\*)?(?:status|状态)[ \t]*(?:\*\*)?[ \t]*[:：.。].*", re.I | re.M)
 _TYPES = {"prd", "design", "impl-plan", "test-plan", "decision-history", "how-to", "synthesis"}
 
 
@@ -54,7 +55,9 @@ def _tracker_status(raw: str, ident: str) -> str | None:
     entry = re.search(rf"(?ms)^###\s+{ident}\b.*?(?=^#{{1,3}}\s|\Z)", without_fences(raw))
     if not entry:
         return None
-    return "open" if _OPEN.search(entry[0]) else "closed" if _CLOSED.search(entry[0]) else None
+    field = _FIELD.search(entry[0])  # `Status: closed.`: when the entry has one, only it decides
+    said = field[0] if field else entry[0]
+    return "open" if _OPEN.search(said) else "closed" if _CLOSED.search(said) else None
 
 
 def _entry_of(feature: Path) -> Path | None:
