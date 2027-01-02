@@ -356,6 +356,7 @@ def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
     with tempfile.TemporaryDirectory() as folder:
         # No optional locks, and an index that is to be split stays whole here.
         env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0", "EMPTY": ""}
+        env.pop("GIT_CONFIG", None)  # only `git config` follows it; the filters asked for below are those of `git diff`
         call = ["git", "-C", str(cwd), "-c", "core.splitIndex=false",
                 "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false"]  # programs of the repository, which may write into it
         if index.exists():
@@ -366,17 +367,23 @@ def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
             there = {"GIT_DIR": folder, "GIT_COMMON_DIR": str(common), "GIT_WORK_TREE": str(cwd)}
             subprocess.run([*call, "update-index", "--no-split-index"], capture_output=True, check=True, env={**env, **there})
 
-        def run(*words: str, check: bool = True, given: bytes | None = None) -> bytes:
-            return subprocess.run([*call, *words], input=given, capture_output=True, check=check, env=env).stdout
+        def run(*words: str, given: bytes | None = None) -> bytes:
+            return subprocess.run([*call, *words], input=given, capture_output=True, check=True, env=env).stdout
 
         if args[0] != "diff":
             return run(*args).decode("utf-8", "replace")
         # `git diff` starts the filter of a file with a new time, and a filter may write, as the one of Git LFS does under .git.
         # Without its filter a file looks changed, so what goes through one is left out of the answer and named in FILTERED.
-        found = run("config", "-z", "--get-regexp", r"^filter\..*\.(clean|process)$", check=False).decode("utf-8", "replace")
+        try:
+            found = run("config", "-z", "--get-regexp", r"^filter\..*\.(clean|process)$").decode("utf-8", "replace")
+        except subprocess.CalledProcessError as error:
+            if error.returncode != 1:  # 1: there is none
+                raise Refused(f"查不到 git 的过滤器设置：{error.stderr.decode('utf-8', 'replace').strip()}") from None
+            found = ""
         drivers = {key[7:].rpartition(".")[0] for key, _, value in (entry.partition("\n") for entry in found.split("\0")) if value}
         said = run("check-attr", "-z", "--stdin", "filter", given=run("ls-files", "-z") if drivers else b"").decode("utf-8", "replace").split("\0")
-        left_out = FILTERED[cwd] = {path: name for path, name in zip(said[::3], said[2::3]) if name in drivers}
+        left_out = FILTERED[cwd] = {path: name for path, name in zip(said[::3], said[2::3])
+                                    if name in drivers - {"unspecified", "set", "unset"}}  # said of a file without a named filter
         call += [f"--config-env=filter.{name}.{key}=EMPTY" for name in drivers for key in ("clean", "process", "required")]
         return "\0".join(path for path in run(*args).decode("utf-8", "replace").split("\0") if path not in left_out)
 

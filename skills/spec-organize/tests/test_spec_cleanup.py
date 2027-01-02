@@ -1015,6 +1015,7 @@ def test_a_dry_run_leaves_the_index_of_git_alone(repo, index, with_list):
 def test_every_git_call_of_a_dry_run_gets_a_copy_of_the_index(repo, settings):
     env, calls = machine(repo, settings), repo.parent / "calls"
     git(repo, "worktree", "add", "-q", "-b", "blank", str(repo.parent / "a b"))
+    git(repo, "config", "filter.up.clean", "cat")  # a filter that is switched off adds options to git diff
     target, _ = scan_alone(repo, env)
     confirm(target, "raw/a.md")
     wrapper = repo.parent / "bin/git"  # notes the index and the arguments of each call, then is git
@@ -1027,8 +1028,8 @@ exec "{shutil.which("git")}" "$@"
     assert "将要处理 1 项" in run.stdout, run.stderr
     real, copied = [], set()
     for index, *words in (call.split("\0") for call in calls.read_text(encoding="utf-8").split("\0\n")[:-1]):
-        while words[0] in ("-C", "-c"):
-            words = words[2:]
+        while words[0].startswith("-"):
+            words = words[2 if words[0] in ("-C", "-c") else 1:]
         if index == "real" or Path(index).is_relative_to(repo):
             real.append(words)
         else:
@@ -1120,6 +1121,42 @@ def test_a_dry_run_starts_no_git_filter_and_says_what_it_did_not_compare(repo, s
     assert "将要处理 1 项" in sure and "research/i.md" in sure and "h.md" not in sure and "research/web" not in sure, out
     assert re.search(r"research/h\.md .*过滤器 up", unsure) and re.search(r"research/web .*过滤器 up", unsure), out
     assert "跳过" not in out and "有没提交的改动" not in out, out
+
+
+def test_a_dry_run_finds_the_filters_that_git_diff_would_start(repo):
+    """`git config` reads only the file in GIT_CONFIG, and git diff does not know that variable."""
+    ran, home = filtered(repo), repo.parent
+    git(repo, "config", "-f", str(home / "all.cfg"), "filter.up.clean", str(home / "filter"))
+    git(repo, "config", "--remove-section", "filter.up")
+    env = {"GIT_CONFIG_GLOBAL": str(home / "all.cfg")}
+    target = scan(repo, env=env)
+    confirm(target, "research/h.md")
+    os.utime(repo / F / "research/h.md", (1, 1))
+    ran.unlink(missing_ok=True)
+    out = apply(repo, target, flags=["--dry-run"], env={**env, "GIT_CONFIG": str(put(home, "empty.cfg", ""))})
+    assert "没有比较 1 项" in out and not ran.exists(), out
+
+
+def test_a_dry_run_stops_when_the_filters_cannot_be_looked_up(repo):
+    target = scan(repo)
+    confirm(target, "raw/a.md")
+    put(repo.parent, "bin/git", f"""#!/bin/sh
+case "$*" in *--get-regexp*) echo broken >&2; exit 3;; esac
+exec "{shutil.which("git")}" "$@"
+""").chmod(0o755)
+    out = apply(repo, target, flags=["--dry-run"], env={"PATH": f"{repo.parent}/bin:{os.environ['PATH']}"})
+    assert "拒绝这份清单" in out and "broken" in out and "将要处理" not in out, out
+
+
+@pytest.mark.parametrize("name", ["unspecified", "set", "unset"])
+def test_a_filter_named_like_an_answer_of_git_takes_no_file(repo, name):
+    filtered(repo, name="nobody")
+    put(repo, ".git/info/attributes", "h.md filter\nlook.css -filter\n")  # said as set and unset; i.md is unspecified
+    git(repo, "config", f"filter.{name}.clean", "cat")
+    target = scan(repo)
+    confirm(target, "research/h.md", "research/i.md", "research/web")
+    out = apply(repo, target, flags=["--dry-run"])
+    assert "将要处理 3 项" in out and "过滤器" not in out, out
 
 
 def test_a_dry_run_compares_a_file_whose_filter_has_no_program(repo):
