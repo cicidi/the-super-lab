@@ -253,8 +253,10 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
         raise Refused("清单写着没有查 tracker")
     if issues_file and str(issues_file) != tracker:
         raise Refused(f"清单查的是 {tracker}，不是 {issues_file}")
-    if subprocess.run(["git", "-C", str(root), "check-ignore", "-q", f"{scan.STATE}/trash/x"]).returncode:
-        raise Refused(f"git 没有忽略 {scan.STATE}/，回收目录里的文件会被误提交；先在 .gitignore 里加上 docs/state/")
+    try:
+        scan.git(root, "check-ignore", "-q", f"{scan.STATE}/trash/x")
+    except subprocess.CalledProcessError:
+        raise Refused(f"git 没有忽略 {scan.STATE}/，回收目录里的文件会被误提交；先在 .gitignore 里加上 docs/state/") from None
     chosen = [r for r in rows if r["确认"].lower() in YES]
     for row in rows:
         if row["确认"] and row not in chosen:
@@ -334,18 +336,22 @@ def empty_trash(root: Path, dry: bool) -> None:
 
 
 def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
-    """scan.git for a dry run. `git diff` notes new file times in the index, so it gets a copy, each checkout of its own index."""
-    if args[0] != "diff":
-        return git(cwd, *args)
-    index = cwd / git(cwd, "rev-parse", "--git-path", "index").removesuffix("\n")
+    """scan.git for a dry run: git reads a copy of the checkout's index, because reading the real one can change it.
+    `git diff` notes new file times in it, and a split index gets a new time on its shared part each time it is read."""
+    index, own, common = (cwd / git(cwd, "rev-parse", *what).removesuffix("\n") for what in
+                          (("--git-path", "index"), ("--absolute-git-dir",), ("--path-format=absolute", "--git-common-dir")))
     with tempfile.TemporaryDirectory() as folder:
-        copy = Path(folder) / "index"
+        # No optional locks, and no look into submodules: no candidate lies in one. An index that is to be split stays whole here.
+        env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0"}
+        call = ["git", "-C", str(cwd), "-c", "core.splitIndex=false", "-c", "diff.ignoreSubmodules=dirty"]
         if index.exists():
-            shutil.copy2(index, copy)  # with its time, by which git knows what it has to compare again
-        # The second variable is for the submodules, the option keeps git from writing a part of a split index next to the real one.
-        env = {**os.environ, "GIT_INDEX_FILE": str(copy), "GIT_OPTIONAL_LOCKS": "0"}
-        out = subprocess.run(["git", "-C", str(cwd), "-c", "core.splitIndex=false", *args], capture_output=True, check=True, env=env)
-    return out.stdout.decode("utf-8", "replace")
+            shutil.copy2(index, f"{folder}/index")  # with its time, by which git knows what it has to compare again
+        if parts := list(own.glob("sharedindex.*")):  # join them, in a git folder made for it; all else is asked in the real one
+            for file in (own / "HEAD", *parts):
+                shutil.copy2(file, folder)
+            there = {"GIT_DIR": folder, "GIT_COMMON_DIR": str(common), "GIT_WORK_TREE": str(cwd)}
+            subprocess.run([*call, "update-index", "--no-split-index"], capture_output=True, check=True, env={**env, **there})
+        return subprocess.run([*call, *args], capture_output=True, check=True, env=env).stdout.decode("utf-8", "replace")
 
 
 def main() -> int:

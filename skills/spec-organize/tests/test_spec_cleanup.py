@@ -956,8 +956,9 @@ def test_wrong_number_and_dry_run_change_nothing(repo):
 
 
 def tree(folder):
-    """Every file with its content and every folder, those of `.git` too."""
-    return {p.relative_to(folder).as_posix(): p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.rglob("*")}
+    """Every file with its content and every folder, each with its time, those of `.git` too."""
+    return {p.relative_to(folder).as_posix(): (p.lstat().st_mtime_ns, p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest())
+            for p in folder.rglob("*")}
 
 
 def outside(repo):
@@ -984,21 +985,41 @@ def test_a_dry_run_leaves_every_file_and_folder_alone(repo, with_list, state):
     assert (repo / "docs/state/spec-cleanup").is_dir()  # a real run still makes it
 
 
-@pytest.mark.parametrize("index", ["whole", "split", "none"])
-def test_a_dry_run_leaves_the_index_of_git_alone(repo, index):
-    target, side = outside(repo), repo.parent / "side"
+@pytest.mark.parametrize("with_list", [False, True])
+@pytest.mark.parametrize("index", ["whole", "to be split", "split", "none", "named from outside"])
+def test_a_dry_run_leaves_the_index_of_git_alone(repo, index, with_list):
+    target, side, sub, env = outside(repo), repo.parent / "side", repo / "sub", {}
     git(repo, "-c", "protocol.file.allow=always", "submodule", "--quiet", "add", str(repo), "sub")
     git(repo, "commit", "-qm", "sub")
-    for checkout in (repo, side):
-        if index == "split":
+    for checkout in (repo, side, sub):
+        if index == "to be split":
             git(checkout, "config", "core.splitIndex", "true")  # the next write would split it
-        for file in (checkout / "other.txt", repo / "sub/other.txt"):
-            os.utime(file, (1, 1))  # git diff wants to note the new time in the index
+        if index == "split":
+            git(checkout, "update-index", "--split-index")
+        os.utime(checkout / "other.txt", (1, 1))  # git diff wants to note the new time in the index
     if index == "none":
         (repo / ".git/index").unlink()
+    if index == "named from outside":
+        env["GIT_INDEX_FILE"] = str(shutil.copy2(repo / ".git/index", repo.parent / "index"))
+    assert len(list((repo / ".git").rglob("sharedindex.*"))) == (3 if index == "split" else 0)
     before = tree(repo.parent)
-    out = apply(repo, target, flags=["--repo", str(repo), "--dry-run"])
-    assert "将要处理 1 项" in out and tree(repo.parent) == before, out  # the linked checkout and the submodule too
+    out = apply(repo, target if with_list else None, flags=["--repo", str(repo), "--dry-run"], env=env)
+    assert ("将要处理 1 项" in out) == with_list and "Traceback" not in out, out
+    after = tree(repo.parent)
+    assert {k for k in before.keys() | after.keys() if before.get(k) != after.get(k)} == set()  # the linked checkout and the submodule too
+
+
+def test_a_dry_run_follows_the_settings_for_this_git_folder(repo):
+    target, home = outside(repo), repo.parent
+    put(repo, ".gitignore", "raw/\n")
+    put(home, "ignore", "docs/state/\n")
+    put(home, "here.cfg", f"[core]\n\texcludesFile = {home}/ignore\n")
+    put(home, "all.cfg", f'[includeIf "gitdir:{repo}/"]\n\tpath = {home}/here.cfg\n')
+    for split in (False, True):
+        if split:
+            git(repo, "update-index", "--split-index")
+        out = apply(repo, target, flags=["--repo", str(repo), "--dry-run"], env={"GIT_CONFIG_GLOBAL": str(home / "all.cfg")})
+        assert "将要处理 1 项" in out, out
 
 
 def test_a_dry_run_still_sees_an_uncommitted_change(repo):
@@ -1324,7 +1345,7 @@ def test_the_trash_is_emptied_after_30_days_and_a_second_yes(repo):
 def test_no_option_skips_the_question():
     text = APPLY.read_text(encoding="utf-8")
     assert set(re.findall(r'add_argument\("(--[a-z-]+)"', text)) == {"--repo", "--dry-run", "--issues"}
-    assert re.findall(r".*(?:environ|getenv).*", text) == ['        env = {**os.environ, "GIT_INDEX_FILE": str(copy), "GIT_OPTIONAL_LOCKS": "0"}']  # for git; none is asked
+    assert re.findall(r".*(?:environ|getenv).*", text) == ['        env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0"}']  # for git; none is asked
 
 
 def test_the_trash_must_be_ignored_by_git(repo):
