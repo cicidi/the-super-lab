@@ -2,6 +2,7 @@
 
 Every case works in a small repository made for it; nothing outside tmp_path is touched."""
 
+import errno
 import hashlib
 import json
 import os
@@ -250,6 +251,33 @@ def test_what_is_a_candidate(repo):
     for name in ("raw/b.md", "raw/review/c.md", "raw/d.md", "raw/e.md", "raw/notes/one.md", "raw/notes/two.md", "raw/site",
                  "raw/site/page.html", "raw/site/style.css", "raw/old-site/start.html", "raw/short.md", "raw/p.md"):
         assert name not in kinds, name  # TST-B, C, D, E, AA, AD, AG
+
+
+def test_commit_times_keep_newlines_in_tracked_paths(repo, monkeypatch):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    from spec_cleanup_scan import Checkout
+
+    plain = f"{F}/research/plain.md"
+    multiline = f"{F}/research/a\nb.md"
+    changed = f"{F}/research/changed.md"
+    untracked = f"{F}/research/untracked.md"
+    for rel in (plain, multiline, changed):
+        put(repo, rel, "first version\n")
+    git(repo, "add", "--", plain, multiline, changed)
+    git(repo, "commit", "-qm", "Add notes", days=OLD)
+    put(repo, multiline, "second version\n", NEW)
+    git(repo, "commit", "-qm", "Revise multiline note", "--", multiline, days=OLD - 1)
+    for rel in (plain, multiline):
+        os.utime(repo / rel, (1_700_000_000, 1_700_000_000))
+    put(repo, changed, "uncommitted revision\n", NEW)
+    put(repo, untracked, "new note\n", NEW)
+
+    checkout = Checkout(repo, main=True)
+    for rel in (plain, multiline):
+        expected = float(git(repo, "log", "-1", "--format=%ct", "--", rel).strip())
+        assert checkout.time(rel) == expected
+    for rel in (changed, untracked):
+        assert checkout.time(rel) == (repo / rel).stat().st_mtime
 
 
 def test_a_closed_issue_does_not_count(repo):
@@ -1355,6 +1383,35 @@ def test_a_dry_run_is_refused_while_a_real_run_is_going(repo, first):
     flags = ("--repo", str(repo))
     late(repo, target, lambda: second.append(apply(repo, target, flags=[*flags, "--dry-run"])), *flags)
     assert "正在运行" in second[0] and "只是演练" not in second[0] and not here(repo, "raw/a.md")
+
+
+@pytest.mark.parametrize("lock_errno", [errno.EAGAIN, errno.EACCES, errno.ENOLCK, errno.EIO])
+def test_apply_reports_why_the_checkout_lock_failed(repo, monkeypatch, capsys, lock_errno):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    monkeypatch.setattr(sys, "dont_write_bytecode", sys.dont_write_bytecode)
+    import spec_cleanup_apply as cleanup
+
+    error = OSError(lock_errno, os.strerror(lock_errno))
+
+    def reject_lock(fd, operation):
+        assert operation == cleanup.fcntl.LOCK_EX | cleanup.fcntl.LOCK_NB
+        raise error
+
+    def unexpected_cleanup(*args):
+        pytest.fail("cleanup started without holding the checkout lock")
+
+    monkeypatch.setattr(cleanup.fcntl, "flock", reject_lock)
+    monkeypatch.setattr(cleanup, "apply_list", unexpected_cleanup)
+    monkeypatch.setattr(cleanup, "empty_trash", unexpected_cleanup)
+    monkeypatch.setattr(sys, "argv", [str(APPLY), str(repo / "list.md"), "--repo", str(repo), "--dry-run"])
+
+    assert cleanup.main() == 2
+    stderr = capsys.readouterr().err
+    if lock_errno == errno.EAGAIN:
+        assert "另一个窗口里正在运行" in stderr
+    else:
+        assert "另一个窗口里正在运行" not in stderr
+        assert str(error) in stderr
 
 
 def test_a_real_run_is_refused_while_the_first_dry_run_is_going(repo):

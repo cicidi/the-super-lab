@@ -64,8 +64,10 @@ last_verified: 2026-12-25
 | TST-AW | PRD-M、SDD 的 PRD-AJ | `build_sdd_site.py --check` 报出过期、缺少和多余的网页，不写文件；文件时间不同、build 号不同都不报 | `tests/test_build_sdd_site_check.py` | pass 2026-12-28 |
 | TST-AX | PRD-B、SDD 的 PRD-AJ | `compare_review_report.py --finish`：正确的报告得到 `Spec-Review:` 一行；漏写和编造的结果、没有依据的行、对不上的个数和结论、说错的「不存在」都被点名；验收报告和 `raw/review/` 以外的文件被拒绝 | `tests/test_compare_review_report.py` | pass 2026-12-28 |
 | TST-AY | PRD-C | 问题一节的状态：先看 Status 一行，再看答案一行；以已决的词开头才算已决，其余算未决 | `test_checks.py` 的 `test_tracker_status_of_a_field_value`、`test_a_closed_entry_is_closed_through_both_callers` | 通过 2027-01-02 |
-| TST-AZ | PRD-C | `counts` 只从固定写法里读按状态的数量；没有状态的行可能是任一种，只报对不上的数 | `test_checks.py` 的 `test_tracker_count_*` 和 `test_a_row_without_a_status_leaves_the_possible_counts` | 通过 2027-01-02 |
+| TST-AZ | PRD-C | `counts` 只从固定写法里读按状态的数量；覆盖有未知状态的行时合计过多、不足、恰好相等与只声明一种状态的情况 | `test_checks.py` 的 `test_tracker_count_*` 和 `test_a_row_without_a_status_leaves_the_possible_counts` | 通过 2027-01-02 |
 | TST-BA | PRD-C | Change Log 在文末或后接其他章节时，日志表格都保留历史链接豁免，后续正文章节的表格报告废弃决定链接 | `test_struck_links.py` 的 `test_only_change_log_table_rows_are_historical` | 通过 2027-01-02 |
+
+TST-BA 也覆盖后接 Setext 标题，以及行内代码中一对注释标记跨越章节标题的情形。
 
 上面引用的未决问题在 [design 的 Open Questions](../design/spec-checks-design.md#open-questions) 里。
 
@@ -113,4 +115,6 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.14.0 | 2026-12-28 | 新增 TST-AU 到 TST-AX：`--ready`、新的检查、`build_sdd_site.py --check` 和 `compare_review_report.py --finish`，都跑过，通过；开头不再列用例的编号（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.0 | 2026-12-28 | TST-Y 加上模板和不能运行脚本的说明，重跑，通过（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.0 | 2027-01-02 | 新增 TST-AY、TST-AZ：问题一节的状态和按状态的数量，跑过，通过（#158） |
+| 0.16.1 | 2027-01-02 | TST-AZ 覆盖两项状态的合计不足及完整分配（#188） |
 | 0.17.0 | 2027-01-02 | 新增 TST-BA，覆盖 Change Log 历史表格的章节边界（#193） |
+| 0.17.1 | 2027-01-02 | TST-BA 补测 Setext 标题与行内代码中的注释标记（#193） |

@@ -13,6 +13,8 @@ from checks.frontmatter import Finding, without_fences
 
 _CODE = re.compile(r"(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n).)+?(?<!`)\1(?!`)", re.S)
 _COMMENT = re.compile(r"<!--.*?-->", re.S)
+# Scan in source order so an opening delimiter inside either span stays literal.
+_INLINE = re.compile(f"{_COMMENT.pattern}|{_CODE.pattern}", re.S)
 _LIST = re.compile(r"\s*(?:[-*+]|\d+[.)])\s")
 _LINK = re.compile(r"""(?<!\\)\[(?:[^\[\]]|\[[^\[\]]*\])*\]\((?:<([^>\n]*)>|((?:[^()\s]|\([^()\s]*\))+))(?:\s+(?:"[^"\n]*"|'[^'\n]*'))?\s*\)""")
 _H = re.compile(r"^ {0,3}#{1,6}[ \t]+(.+?)(?:[ \t]+#+)?[ \t]*$|^(\S.*)\n(?:=+|-+)[ \t]*$", re.M)
@@ -40,9 +42,12 @@ def _prose(raw: str, keep_lines: bool = False, *, keep_inline_code: bool = False
             code = not in_list and line.startswith(("    ", "\t")) and (code or after_blank)
         kept.append("" if code else line)
         after_blank = blank
-    gone = (lambda m: "\n" * m.group(0).count("\n")) if keep_lines else ""
-    text = _COMMENT.sub(gone, "\n".join(kept))
-    return text if keep_inline_code else _CODE.sub(gone, text)
+    def replace_inline(match: re.Match[str]) -> str:
+        if keep_inline_code and match.group(1) is not None:
+            return match.group()
+        return "\n" * match.group().count("\n") if keep_lines else ""
+
+    return _INLINE.sub(replace_inline, "\n".join(kept))
 
 
 def _exists(dest: Path) -> bool:

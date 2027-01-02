@@ -14,6 +14,7 @@ There is no option that skips a question. Without a terminal it refuses.
 from __future__ import annotations
 
 import argparse
+import errno
 import fcntl
 import os
 import re
@@ -409,8 +410,12 @@ def main() -> int:
     lock = os.open(root, os.O_RDONLY)  # the checkout's own folder: it is always there. Held until the process ends
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        print("拒绝：另一个窗口里正在运行同一个脚本。", file=sys.stderr)
+    except OSError as error:
+        os.close(lock)
+        if error.errno in {errno.EAGAIN, errno.EWOULDBLOCK}:
+            print("拒绝：另一个窗口里正在运行同一个脚本。", file=sys.stderr)
+        else:
+            print(f"拒绝：无法锁定工作目录：{error}", file=sys.stderr)
         return 2
     if args.dry_run:
         scan.git = dry_git
