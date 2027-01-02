@@ -90,11 +90,12 @@ def readings(path: Path) -> list[str]:
     if data[:2] in (b"\xff\xfe", b"\xfe\xff"):
         return link + [data.decode("utf-16", "replace")]
     if b"\0" in data[:8192]:
+        candidates = []
         for code in ("utf-16-le", "utf-16-be"):
             start = data[:8192].decode(code, "replace")
             if sum(c.isprintable() and c != "\ufffd" or c in "\r\n\t" for c in start) > 0.95 * len(start):
-                return link + [data.decode(code, "replace")]
-        return link
+                candidates.append(data.decode(code, "replace"))
+        return link + candidates
     try:
         return link + [data.decode("utf-8")]
     except UnicodeDecodeError:

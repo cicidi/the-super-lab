@@ -325,6 +325,31 @@ def test_text_that_is_not_utf8(repo, code):
     assert "内容已读" in apply(repo, target, 1) and here(repo, "raw/old.txt")
 
 
+@pytest.mark.parametrize("code,bom", [
+    ("utf-16-le", b"\xff\xfe"),
+    ("utf-16-be", b"\xfe\xff"),
+])
+def test_utf16_readings_keep_the_expected_byte_order(tmp_path, monkeypatch, code, bom):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    from spec_cleanup_scan import readings
+
+    text = "AB"
+    contents = text.encode(code)
+    path = tmp_path / "note.txt"
+    path.write_bytes(contents)
+    assert text in readings(path)
+    path.write_bytes(bom + contents)
+    assert readings(path) == [text]
+
+
+@pytest.mark.parametrize("code", ["utf-16-le", "utf-16-be"])
+def test_scan_finds_ascii_path_in_bomless_utf16(repo, code):
+    put(repo, f"{F}/raw/evidence.md", "Keep this evidence.\n")
+    put(repo, f"{F}/design/evidence.md", "raw/evidence.md".encode(code))
+
+    assert "raw/evidence.md" not in rows(scan(repo))
+
+
 def test_a_damaged_byte_hides_nothing(repo):
     put(repo, f"{F}/raw/笔记.md", "x\n")
     for bad in range(1, 5):
