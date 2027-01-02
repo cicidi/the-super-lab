@@ -20,9 +20,11 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # the repository may be the one this script lies in, and a dry run adds nothing to it
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import spec_cleanup_scan as scan  # noqa: E402
 
@@ -30,6 +32,7 @@ LIST_DAYS = 7  # DSGN-I
 TRASH_DAYS = 30  # DSGN-N
 YES = {"确认", "yes", "y", "ok", "✓", "✅"}
 BATCH = re.compile(r"(\d{4}-\d\d-\d\d)-\d{6}(?:-\d+)?")
+FILTERED: dict[Path, dict[str, str]] = {}  # of each checkout in a dry run: {committed file: the git filter it goes through}
 
 
 class Refused(Exception):
@@ -251,8 +254,10 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
         raise Refused("清单写着没有查 tracker")
     if issues_file and str(issues_file) != tracker:
         raise Refused(f"清单查的是 {tracker}，不是 {issues_file}")
-    if subprocess.run(["git", "-C", str(root), "check-ignore", "-q", f"{scan.STATE}/trash/x"]).returncode:
-        raise Refused(f"git 没有忽略 {scan.STATE}/，回收目录里的文件会被误提交；先在 .gitignore 里加上 docs/state/")
+    try:
+        scan.git(root, "check-ignore", "-q", f"{scan.STATE}/trash/x")
+    except subprocess.CalledProcessError:
+        raise Refused(f"git 没有忽略 {scan.STATE}/，回收目录里的文件会被误提交；先在 .gitignore 里加上 docs/state/") from None
     chosen = [r for r in rows if r["确认"].lower() in YES]
     for row in rows:
         if row["确认"] and row not in chosen:
@@ -265,6 +270,12 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
     for row in chosen:
         problem = row_problem(root, row, folders, co, refs)
         (skipped.append((row, problem)) if problem else good.append(row))
+    unsure = []
+    for row in good if dry else ():
+        files = folders[row["路径"]] if (root / row["路径"]).is_dir() else [row["路径"]]
+        if names := {FILTERED[co.root][r] for r in files if r in FILTERED[co.root]}:
+            unsure.append((row, "、".join(sorted(names))))
+    good = [row for row in good if row not in [r for r, _ in unsure]]
     print(f"\n将要处理 {len(good)} 项：")
     for row in good:
         print(f"  {row['类别']}  {row['路径']}" + (f"  留下第 {row['保留']} 行" if row["类别"] == scan.PART else ""))
@@ -272,6 +283,10 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
         print(f"跳过 {len(skipped)} 项：")
         for row, problem in skipped:
             print(f"  {row['路径']}  {problem}")
+    if unsure:
+        print(f"没有比较 {len(unsure)} 项：")
+        for row, names in unsure:
+            print(f"  {row['路径']}  要经过 git 过滤器 {names}，演练不启动它；是不是改过还没提交，真正运行时才比较")
     if dry:
         print("\n只是演练，什么都没有动。")
         return
@@ -331,11 +346,53 @@ def empty_trash(root: Path, dry: bool) -> None:
     print(f"彻底删除了 {count} 个文件。")
 
 
+def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
+    """scan.git for a dry run: git reads a copy of the checkout's index, because reading the real one can change it.
+    `git diff` notes new file times in it, and a split index gets a new time on its shared part each time it is read."""
+    if args[0] == "diff":  # no look into submodules, whatever their own settings say: no candidate lies in one
+        args = ("diff", "--ignore-submodules=dirty", *args[1:])
+    index, own, common = (cwd / git(cwd, "rev-parse", *what).removesuffix("\n") for what in
+                          (("--git-path", "index"), ("--absolute-git-dir",), ("--path-format=absolute", "--git-common-dir")))
+    with tempfile.TemporaryDirectory() as folder:
+        # No optional locks, and an index that is to be split stays whole here.
+        env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0", "EMPTY": ""}
+        env.pop("GIT_CONFIG", None)  # only `git config` follows it; the filters asked for below are those of `git diff`
+        call = ["git", "-C", str(cwd), "-c", "core.splitIndex=false",
+                "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false"]  # programs of the repository, which may write into it
+        if index.exists():
+            shutil.copy2(index, f"{folder}/index")  # with its time, by which git knows what it has to compare again
+        if parts := list(own.glob("sharedindex.*")):  # join them, in a git folder made for it; all else is asked in the real one
+            for file in (own / "HEAD", *parts):
+                shutil.copy2(file, folder)
+            there = {"GIT_DIR": folder, "GIT_COMMON_DIR": str(common), "GIT_WORK_TREE": str(cwd)}
+            subprocess.run([*call, "update-index", "--no-split-index"], capture_output=True, check=True, env={**env, **there})
+
+        def run(*words: str, given: bytes | None = None) -> bytes:
+            return subprocess.run([*call, *words], input=given, capture_output=True, check=True, env=env).stdout
+
+        if args[0] != "diff":
+            return run(*args).decode("utf-8", "replace")
+        # `git diff` starts the filter of a file with a new time, and a filter may write, as the one of Git LFS does under .git.
+        # Without its filter a file looks changed, so what goes through one is left out of the answer and named in FILTERED.
+        try:
+            found = run("config", "-z", "--get-regexp", r"^filter\..*\.(clean|process)$").decode("utf-8", "replace")
+        except subprocess.CalledProcessError as error:
+            if error.returncode != 1:  # 1: there is none
+                raise Refused(f"查不到 git 的过滤器设置：{error.stderr.decode('utf-8', 'replace').strip()}") from None
+            found = ""
+        drivers = {key[7:].rpartition(".")[0] for key, _, value in (entry.partition("\n") for entry in found.split("\0")) if value}
+        said = run("check-attr", "-z", "--stdin", "filter", given=run("ls-files", "-z") if drivers else b"").decode("utf-8", "replace").split("\0")
+        left_out = FILTERED[cwd] = {path: name for path, name in zip(said[::3], said[2::3])
+                                    if name in drivers - {"unspecified", "set", "unset"}}  # said of a file without a named filter
+        call += [f"--config-env=filter.{name}.{key}=EMPTY" for name in drivers for key in ("clean", "process", "required")]
+        return "\0".join(path for path in run(*args).decode("utf-8", "replace").split("\0") if path not in left_out)
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("list", nargs="?", type=Path)
     parser.add_argument("--repo", type=Path, help="default: the checkout the list is in")
-    parser.add_argument("--dry-run", action="store_true", help="check and print only")
+    parser.add_argument("--dry-run", action="store_true", help="check and print only; starts no git filter, so a file that goes through one is named and not compared")
     parser.add_argument("--issues", type=Path)
     args = parser.parse_args()
     if not args.dry_run and not sys.stdin.isatty():
@@ -343,13 +400,16 @@ def main() -> int:
         return 2
     where = args.repo or (args.list.resolve().parent if args.list else Path.cwd())
     root = Path(scan.git(where, "rev-parse", "--show-toplevel").strip())
-    (root / scan.STATE).mkdir(parents=True, exist_ok=True)
-    lock = os.open(root / scan.STATE, os.O_RDONLY)  # held until the process ends
+    lock = os.open(root, os.O_RDONLY)  # the checkout's own folder: it is always there. Held until the process ends
     try:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
     except OSError:
         print("拒绝：另一个窗口里正在运行同一个脚本。", file=sys.stderr)
         return 2
+    if args.dry_run:
+        scan.git = dry_git
+    else:
+        (root / scan.STATE).mkdir(parents=True, exist_ok=True)
     try:
         if args.list:
             apply_list(root, args.list, args.dry_run, args.issues)
