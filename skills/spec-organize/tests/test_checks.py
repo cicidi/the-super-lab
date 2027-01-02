@@ -659,6 +659,43 @@ def test_an_answered_question_is_closed_through_both_callers(tmp_path):
     assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is open here and closed in the tracker"]
 
 
+_CLOSED_ENTRIES = [
+    "### QUES-A\n\n**Question.** Can we open the gate?\n\n**Answer.**\n\ndecided: yes.",  # the value on the next line
+    "### QUES-A\n\nStatus:\n\nclosed.",
+    "### QUES-A\n\n**Question.** Can we\nopen the gate?\n\nWe closed it.",  # a wrapped question says nothing
+    "### QUES-A — Can we open the gate?\n\nWe closed it.",  # nor a heading that is the question
+    "### QUES-A — closed",  # a heading that is no question is read, as on master
+]
+
+
+@pytest.mark.parametrize("entry", _CLOSED_ENTRIES)
+def test_a_closed_entry_is_closed_through_both_callers(tmp_path, entry):
+    from checks.counts import check_counts
+    from checks.resolved_refs import _tracker_status, check_resolved_refs
+
+    assert _tracker_status(entry + "\n", "QUES-A") == "closed"
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.").replace("### QUES-A\n\nStatus: closed.", entry)
+    assert not check_counts(Path("x.md"), text)
+    (tmp_path / "tracker.md").write_text(entry + "\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text("[QUES-A](tracker.md) 未决。\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is open here and closed in the tracker"]
+
+
+@pytest.mark.parametrize(
+    "entry, status",
+    [
+        ("### QUES-A\n\n**Answer.**\n\n**Owner.** Ada", "open"),  # the next field is no closed word
+        ("### QUES-A — Can we open the gate?", None),
+        ("### QUES-A — Is it closed？\n\n还没定。", "open"),
+    ],
+)
+def test_tracker_status_of_an_entry_across_lines(entry, status):
+    from checks.resolved_refs import _tracker_status
+
+    assert _tracker_status(entry + "\n", "QUES-A") == status
+
+
 def test_tracker_count_per_status_reads_the_status_field_of_an_entry():
     from checks.counts import check_counts
 

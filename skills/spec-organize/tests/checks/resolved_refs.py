@@ -44,10 +44,11 @@ _ENDS = re.compile(r"\s*(?:[）)。；;，,、|]|$)", re.M)  # `已定（QUES-A 
 _NAMED = re.compile(r"([A-Za-z\0][A-Za-z0-9_\0 -]*?)\s*(?:的\s*|/)$")
 # An entry's Status field, else its answer field, is closed when it begins with a closed word (after
 # marks, dates and `_MODIFIERS`; SPEC-STANDARD: an answer starts with `decided`); any other value is open.
-_FIELD = r"^[ \t]*(?:\*\*)?(?:{})[ \t]*(?:\*\*)?[ \t]*[:：.。](?P<value>.*)"
+_FIELD = r"^[ \t]*(?:\*\*)?(?:{})[ \t]*(?:\*\*)?[ \t]*[:：.。](?P<value>(?s:.*))"  # the value may start on the next line
 _STATUS_FIELD = re.compile(_FIELD.format("status|状态"), re.I | re.M)
 _ANSWER_FIELD = re.compile(_FIELD.format("answer(?: so far)?|目前的答案|答案|回答"), re.I | re.M)
-_QUESTION_FIELD = re.compile(_FIELD.format("question|问题"), re.I | re.M)
+# The question's own text: its paragraph, and a heading that ends in a question mark.
+_QUESTION = re.compile(r"^[ \t]*(?:\*\*)?(?:question|问题)[ \t]*(?:\*\*)?[ \t]*[:：.。].*?(?=\n[ \t]*\n|\Z)|\A[^\n]*[?？][ \t]*$", re.I | re.M | re.S)
 _CLOSED_VALUE = re.compile(rf"(?:\W|\d{{4}}-\d\d-\d\d|(?:{_MODIFIERS})(?![a-z]))*{_CLOSED_WORD}", re.I)
 _TYPES = {"prd", "design", "impl-plan", "test-plan", "decision-history", "how-to", "synthesis"}
 
@@ -66,7 +67,7 @@ def _tracker_status(raw: str, ident: str) -> str | None:
     field = _STATUS_FIELD.search(entry[0]) or _ANSWER_FIELD.search(entry[0])
     if field:
         return "closed" if _CLOSED_VALUE.match(field["value"].replace("_", " ")) else "open"  # `_resolved_`
-    said = _QUESTION_FIELD.sub("", entry[0])  # the question's own text says nothing about its status
+    said = _QUESTION.sub("", entry[0])  # the question's own text says nothing about its status
     return "open" if _OPEN.search(said) else "closed" if _CLOSED.search(said) else None
 
 
