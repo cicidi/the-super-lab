@@ -544,6 +544,14 @@ Status: open.
         ("all 2 questions：1 个未决；1 个已决。", []),
         ("all 2 questions；2 个已决。", ["2 closed questions but 1 closed QUES row"]),
         ("all 2 questions。另有 3 个已决。", []),
+        # in that sentence a count follows the phrase, or the count before, with only linking words between
+        ("all 2 questions are listed here, unlike the tickets: 3 open.", []),
+        ("all 2 questions in the tracker, and the board shows 3 open.", []),
+        ("all 2 questions，工单里 3 个已决。", []),
+        ("all 2 questions: 1 open, then the tickets, 3 closed.", []),
+        ("all 2 questions, of which 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
+        ("all 2 questions, namely 1 open and 1 closed.", []),
+        ("all 2 questions，其中 2 个已决。", ["2 closed questions but 1 closed QUES row"]),
     ],
 )
 def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):

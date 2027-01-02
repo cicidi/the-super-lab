@@ -1,6 +1,7 @@
-"""Tracker counts match the rows (ARD-BB): the total, and each count per status declared in the
-sentence of `all N questions` or in the sentences right after it that begin with one (`1 open,
-1 closed.`, `2 个已决。`). A status is what the tracker plainly
+"""Tracker counts match the rows (ARD-BB): the total, and each count per status declared right at
+`all N questions`: a chain of counts that follows the phrase in its sentence, or begins one of the
+sentences right after it, with only white space, punctuation or linking words between two counts
+(`all 2 questions: 1 open, 1 closed.`, `2 个已决。`). A status is what the tracker plainly
 says (`resolved_refs`); when a row says neither, the counts per status are not checked."""
 
 from __future__ import annotations
@@ -24,6 +25,17 @@ _STATUS = re.compile(
 )
 # A sentence ends at `.` `?` `!` before white space, or at 。；;？！: not at the dot of `a.md` or `1.2`.
 _END = re.compile(r"(?<=[.?!])\s+|(?<=[。；;？！])")
+_SPACE = re.compile(r"\s*")
+_GAP = re.compile(r"(?:[\s,;:，、：；()（）]|\b(?:are|is|still|of which|of them|namely|with|and|or)\b|其中|现有|有|和|或)*", re.I)
+
+
+def _chain(sentence: str, pos: int, skip: re.Pattern[str]) -> list[tuple[str, str]]:
+    """The counts from `pos` on, each after the one before with only `_GAP` between."""
+    found = []
+    while m := _STATUS.match(sentence, skip.match(sentence, pos).end()):
+        found.append(m.groups())
+        pos, skip = m.end(), _GAP
+    return found
 
 
 def check_counts(path: Path, text: str | None = None) -> list[Finding]:
@@ -49,12 +61,16 @@ def check_counts(path: Path, text: str | None = None) -> list[Finding]:
     for para in re.split(r"\n\s*\n", raw):
         for total in _ALL.finditer(para):
             declared: dict[str, int] = {}
-            for i, sentence in enumerate(_END.split(para[total.start():])):
-                if i and not _STATUS.match(sentence.lstrip()):
+            first, *rest = _END.split(para[total.start():])
+            # `all 2 questions are open` counts with the total's own number; else counts follow the phrase.
+            chains = [_chain(first, total.start(1) - total.start(), _SPACE) or _chain(first, total.end() - total.start(), _GAP)]
+            for sentence in rest:
+                if not (counts := _chain(sentence, 0, _SPACE)):
                     break  # the first sentence that does not begin with a count ends the declaration
-                for n, open_word in _STATUS.findall(sentence):
-                    status = "open" if open_word else "closed"
-                    declared[status] = declared.get(status, 0) + int(n)
+                chains.append(counts)
+            for n, open_word in (c for chain in chains for c in chain):
+                status = "open" if open_word else "closed"
+                declared[status] = declared.get(status, 0) + int(n)
             for status, n in declared.items():
                 actual = statuses.count(status)
                 if n != actual:
