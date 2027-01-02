@@ -4,12 +4,14 @@ from __future__ import annotations
 
 import re
 from pathlib import Path
+from urllib.parse import unquote
 
+from checks.anchors import _ids, _prose
 from checks.frontmatter import Finding
 
 _RANGE = re.compile(r"(?m)^##\s+.*?steps\s+(\d+)\s*[–-]\s*(\d+)")
 _SEC = re.compile(r"\[§\s*(\d+)\]\(#([^)]+)\)")
-_H = re.compile(r"(?m)^##\s+(?:(\d+)[.)]?\s+)?(.+)$")
+_NUMBERED_HEADING = re.compile(r"(?m)^ {0,3}#{1,6}[ \t]+(\d+)[.)]?[ \t]+\S")
 
 
 def check_section_refs(path: Path, text: str | None = None) -> list[Finding]:
@@ -21,8 +23,13 @@ def check_section_refs(path: Path, text: str | None = None) -> list[Finding]:
     for (a1, b1), (a2, b2) in zip(ranges, ranges[1:]):
         if a2 <= b1:
             findings.append(Finding("section_refs", rel, f"step ranges overlap: {a1}-{b1} and {a2}-{b2}", level="nice"))
-    numbers = {n for n, _title in _H.findall(raw) if n}
-    for num, frag in _SEC.findall(raw):
-        if num not in numbers and frag not in raw:
+    prose = _prose(raw)
+    section_links = _SEC.findall(prose)
+    if not section_links:
+        return findings
+    numbers = set(_NUMBERED_HEADING.findall(prose))
+    anchors = _ids(raw)
+    for num, frag in section_links:
+        if num not in numbers and unquote(frag) not in anchors:
             findings.append(Finding("section_refs", rel, f"§{num} does not land on a heading", level="nice"))
     return findings
