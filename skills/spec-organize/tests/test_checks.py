@@ -92,23 +92,20 @@ def test_neg_collision_fixture():
     assert any(f.check == "collision" for f in check_collision(root))
 
 
-def test_neg_index_dead_link():
-    repo = ROOT.parents[2]
-    index = repo / "docs/INDEX.md"
-    text = index.read_text(encoding="utf-8")
-    bad = text.replace(
-        "skill-factory-prd.md",
-        "skill-factory-prd-missing.md",
-        1,
+def test_neg_index_dead_link(tmp_path):
+    docs = tmp_path / "docs"
+    target = "features/demo/prd/demo-prd.md"
+    missing = "features/other/prd/other-prd.md"
+    (docs / target).parent.mkdir(parents=True)
+    (docs / target).write_text("# Demo\n", encoding="utf-8")
+    (docs / "INDEX.md").write_text(
+        f"[Demo]({target})\n[Other]({missing})\n", encoding="utf-8"
     )
-    index.write_text(bad, encoding="utf-8")
-    try:
-        assert any(
-            f.check == "index_book" and "dead link" in f.message
-            for f in check_index_book(repo)
-        )
-    finally:
-        index.write_text(text, encoding="utf-8")
+
+    findings = check_index_book(tmp_path)
+    assert [(f.check, f.path, f.message) for f in findings] == [
+        ("index_book", "docs/INDEX.md", f"dead link: {missing}")
+    ]
 
 
 def test_pos_sdd_index_book():
