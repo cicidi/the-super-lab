@@ -112,3 +112,4 @@ TST-K、TST-M、TST-O、TST-Q、TST-R、TST-U 和 TST-V 没有自动测试，所
 | 0.14.0 | 2026-12-28 | 新增 TST-AU 到 TST-AX：`--ready`、新的检查、`build_sdd_site.py --check` 和 `compare_review_report.py --finish`，都跑过，通过；开头不再列用例的编号（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.15.0 | 2026-12-28 | TST-Y 加上模板和不能运行脚本的说明，重跑，通过（SDD 的 ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.16.0 | 2027-01-02 | 新增 TST-AY、TST-AZ：问题一节的状态和按状态的数量，跑过，通过（#158） |
+| 0.16.1 | 2027-01-02 | TST-AZ 覆盖两项状态的合计不足及完整分配（#188） |

@@ -337,3 +337,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.17.0 | 2026-12-28 | DSGN-D：划掉的决定没有写被哪条取代时，decision_log 报问题。SDD 的 TST-F 里模型划掉过仍有效的决定 |
 | 0.17.1 | 2026-12-28 | DSGN-E：研究类的规则写在 `SPEC-STANDARD.md` 里，也进 MUST 清单；`registry_provenance` 只放过 Sub-problem ownership 一节（SDD 的 IMPL-BP） |
 | 0.18.0 | 2027-01-02 | DSGN-D：问题一节的状态怎样读；表格里两样都不是的答案没有状态；counts 按状态比数量，只读固定写法（#158） |
+| 0.19.0 | 2027-01-02 | DSGN-D：同时声明 open 和 closed 时，两项合计须等于问题行数（#188） |
