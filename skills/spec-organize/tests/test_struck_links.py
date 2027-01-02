@@ -67,14 +67,20 @@ def test_struck_decision_history_can_link_to_another_struck_history(tmp_path):
     directory.mkdir()
     source = directory / "a.md"
     source.write_text(
-        "## Decision Log\n\n| ~~ARD-A~~ |\n\n"
+        "## Decision Log\n\n"
+        "| ~~ARD-A~~ | d | ~~old~~ → [replacement](b.md#ard-b) |\n"
+        "| ARD-D | d | [still cites old rule](b.md#ard-b) |\n\n"
         "[local](#ard-a) and [same file](./a.md#ard-a)\n"
         "[another file](b.md#ard-b) and [live decision](b.md#ard-c)\n\n"
         "## Change Log\n\n| removed [old link](b.md#ard-b) |\n",
         encoding="utf-8",
     )
-    (directory / "b.md").write_text("## Decision Log\n\n| ~~ARD-B~~ |\n| ARD-C |\n", encoding="utf-8")
+    (directory / "b.md").write_text(
+        "## Decision Log\n\n| ~~ARD-B~~ | d | ~~old~~ → [replacement](#ard-c) |\n| ARD-C |\n",
+        encoding="utf-8",
+    )
 
     assert [(f.check, f.path, f.message) for f in check_struck_links(tmp_path)] == [
-        ("struck_ard_link", f"{source}:6", "links to struck ARD-B in b.md"),
+        ("struck_ard_link", f"{source}:4", "links to struck ARD-B in b.md"),
+        ("struck_ard_link", f"{source}:7", "links to struck ARD-B in b.md"),
     ]

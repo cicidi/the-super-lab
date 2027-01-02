@@ -3,8 +3,8 @@
 For every decision-history under a feature tree, collect the ARD ids whose
 Decision Log row is struck (`| ~~ARD-X~~ |`), then report each markdown link
 `...#ard-x` that resolves to that decision-history from any OTHER file in the
-tree. Change Log table rows (in the final `## Change Log` section) are history
-and are ignored.
+tree. Struck Decision Log rows and Change Log table rows are historical records
+and are ignored when checking outgoing links.
 
 Struck text itself stands only in a decision-history, a judgment-log and the evidence files beside it (ARD-BM, ARD-CO).
 """
@@ -30,12 +30,22 @@ def _md_files(root: Path) -> list[Path]:
     ]
 
 
-def struck_ids(text: str) -> set[str]:
-    """ARD ids whose row in the `## Decision Log` section is struck through."""
+def _struck_rows(text: str) -> dict[int, str]:
+    """Map struck Decision Log row numbers to their ARD anchors."""
     m = re.search(r"(?ms)^## Decision Log\s*$(.*?)(?=^## |\Z)", text)
     if not m:
-        return set()
-    return {r.group(1).lower() for line in m.group(1).splitlines() if (r := _STRUCK_ROW.match(line.strip()))}
+        return {}
+    first = text.count("\n", 0, m.start(1)) + 1
+    return {
+        n: row.group(1).lower()
+        for n, line in enumerate(m.group(1).splitlines(), first)
+        if (row := _STRUCK_ROW.match(line.strip()))
+    }
+
+
+def struck_ids(text: str) -> set[str]:
+    """ARD ids whose row in the `## Decision Log` section is struck through."""
+    return set(_struck_rows(text).values())
 
 
 def _change_log_start(lines: list[str]) -> int:
@@ -49,11 +59,13 @@ def _change_log_start(lines: list[str]) -> int:
 def check_struck_links(root: Path) -> list[Finding]:
     files = _md_files(root)
     struck: dict[str, set[str]] = {}
+    historical_rows: dict[Path, set[int]] = {}
     for p in files:
         if p.parent.name == "decision-history":
-            ids = struck_ids(p.read_text(encoding="utf-8", errors="replace"))
-            if ids:
-                struck[os.path.normpath(p.resolve())] = ids
+            rows = _struck_rows(p.read_text(encoding="utf-8", errors="replace"))
+            if rows:
+                historical_rows[p] = set(rows)
+                struck[os.path.normpath(p.resolve())] = set(rows.values())
     if not struck:
         return []
     findings: list[Finding] = []
@@ -61,8 +73,9 @@ def check_struck_links(root: Path) -> list[Finding]:
         here = os.path.normpath(p.resolve())
         lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
         cl = _change_log_start(lines)
+        historical = historical_rows.get(p, set())
         for n, line in enumerate(lines, 1):
-            if n - 1 > cl and line.lstrip().startswith("|"):
+            if n in historical or (n - 1 > cl and line.lstrip().startswith("|")):
                 continue
             for m in _LINK.finditer(line):
                 if not m.group(1):
