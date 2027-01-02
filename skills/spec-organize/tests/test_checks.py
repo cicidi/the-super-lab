@@ -822,11 +822,75 @@ def test_tracker_status_of_an_entry_with_a_status_field(entry, status):
     assert _tracker_status(f"### QUES-A\n\n{entry}\n", "QUES-A") == status
 
 
-def test_tracker_count_per_status_is_not_checked_when_a_row_has_no_plain_status():
+_LIST_ENTRY = "### QUES-A\n\n- **Question.** Can we\n  open the gate?\n- **Answer.** decided: yes.\n- **Owner.** Ada."
+
+
+@pytest.mark.parametrize(
+    "entry, status",
+    [
+        (_LIST_ENTRY, "closed"),  # fields as a Markdown list (#165 review, point 15)
+        ("### QUES-A\n\n* **Answer so far.** still open\n* **Owner.** Ada.", "open"),
+        ("### QUES-A\n\n1. **Question.** Is it closed?\n2. **Answer.**\n3. **Owner.** Ada.", "open"),
+        ("### QUES-A\n\n+ **Status:** resolved", "closed"),
+        ("### QUES-A\n\n- **Question.** Can we open the gate?\n- We closed it.", "closed"),  # the question ends at the next item
+    ],
+)
+def test_tracker_status_of_fields_in_a_list(entry, status):
+    from checks.resolved_refs import _tracker_status
+
+    assert _tracker_status(entry + "\n", "QUES-A") == status
+
+
+def test_fields_in_a_list_reach_both_callers(tmp_path):
+    from checks.counts import check_counts
+    from checks.open_questions import check_open_questions
+    from checks.resolved_refs import check_resolved_refs
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.").replace("### QUES-A\n\nStatus: closed.", _LIST_ENTRY)
+    assert not check_open_questions(Path("x.md"), text)  # the tracker check accepts this form
+    assert not check_counts(Path("x.md"), text)
+    (tmp_path / "tracker.md").write_text(_LIST_ENTRY + "\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text("[QUES-A](tracker.md) 未决。\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is open here and closed in the tracker"]
+
+
+def _rows(closed: int, open_: int, unknown: int) -> str:
+    cells = ["decided: yes"] * closed + ["open, waiting"] * open_ + ["用户说尽量用 Mermaid"] * unknown
+    return "\n".join(f"| QUES-{chr(65 + i)} | a | {c} | c | no |" for i, c in enumerate(cells))
+
+
+@pytest.mark.parametrize(
+    "declared, found",
+    [
+        # as the tracker of document-standard-design.md: 8 closed, 3 open, 1 without a status (point 16)
+        ("All 12 questions: 12 open, 0 closed.", [
+            "12 open questions but 3 open QUES rows and 1 without a status",
+            "0 closed questions but 8 closed QUES rows and 1 without a status",
+        ]),
+        ("All 12 questions: 4 open, 8 closed.", []),  # possible: the unknown row may be open
+        ("All 12 questions: 3 open, 9 closed.", []),
+        ("All 12 questions: 2 open, 10 closed.", [
+            "2 open questions but 3 open QUES rows and 1 without a status",
+            "10 closed questions but 8 closed QUES rows and 1 without a status",
+        ]),
+    ],
+)
+def test_a_row_without_a_status_leaves_the_possible_counts(declared, found):
+    from checks.counts import check_counts
+
+    text = _OQ.format(rows=_rows(8, 3, 1)) + f"\n{declared}\n"
+    assert [f.message for f in check_counts(Path("x.md"), text)] == found
+
+
+def test_tracker_count_per_status_with_a_row_without_a_plain_status():
     from checks.counts import check_counts
 
     text = _OQ.format(rows="| QUES-A | a | decided: yes | c | no |\n| QUES-B | a | b | c | no |")
     assert not check_counts(Path("x.md"), text + "\nall 2 questions: 2 closed.\n")
+    assert [f.message for f in check_counts(Path("x.md"), text + "\nAll 2 questions: 0 closed.\n")] == [
+        "0 closed questions but 1 closed QUES row and 1 without a status"
+    ]
 
 
 _LOG = """---

@@ -13,8 +13,8 @@ After the phrase, a colon or an opening bracket, then counts `<n> [question(s)] 
 sentence, the closing bracket or the end of the block (a list may wrap); a `?` there, or right
 after it, makes it a question that declares nothing. Counts of one status are added. Code fences
 are left out. Any other sentence, and every later one, gives no count. A status is what the
-tracker plainly says (`resolved_refs`); when a row says neither, the counts per status are not
-checked.
+tracker plainly says (`resolved_refs`); a row that says neither may be either, so only a count
+that no reading of it makes true is reported.
 """
 
 from __future__ import annotations
@@ -62,17 +62,17 @@ def check_counts(path: Path, text: str | None = None) -> list[Finding]:
                 Finding("counts", str(path), f"all {n} questions but {rows} QUES rows", level="nice")
             )
     statuses = [_tracker_status(raw, i) for i in ids]
-    if None in statuses:
-        return findings
+    unknown = statuses.count(None)
+    without = f" and {unknown} without a status" if unknown else ""
     for form in _FORM.finditer(body):
         counts = [(int(form["total"]), form["are"])] if form["are"] else [(int(m[1]), m[2]) for m in _COUNT.finditer(form["list"])]
         said: dict[str, int] = {}
         for n, word in counts:
             status = "open" if re.fullmatch(_OPEN, word, re.I) else "closed"
             said[status] = said.get(status, 0) + n
-        for status, n in said.items():
-            actual = statuses.count(status)
-            if n != actual:
+        for status, n in said.items():  # a row without a status may be either: report only an impossible count
+            known = statuses.count(status)
+            if not known <= n <= known + unknown:
                 findings.append(Finding(
-                    "counts", str(path), f"{n} {status} questions but {actual} {status} QUES row{'s' if actual != 1 else ''}", level="nice"))
+                    "counts", str(path), f"{n} {status} questions but {known} {status} QUES row{'s' if known != 1 else ''}{without}", level="nice"))
     return findings
