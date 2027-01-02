@@ -182,7 +182,7 @@ feature 默认是 `AGENTS.local.md`（旧名字见 skill-factory 的 [DSGN-BV](.
 - 只看评论，不看标签：标签被人去掉了，有效的认领照样算；后面有 `done:` 的认领不算。
 - GitHub 用评论的服务器时间计算过期。本地用文字里的时间计算过期，并按 PIPE-H-D 的事件位置区分认领前后的交接。回读没有有效认领时放弃本次认领，提示重试。
 - 同一会话重领保留原认领。别名是客户端名加会话标识的 SHA-256 前 16 位十六进制字符（[ARD-Z](../decision-history/spec-ticket-decision-history.md#ard-z)）。CODEX_THREAD_ID 和 CLAUDE_CODE_SESSION_ID 同时存在时，以 NUL 分隔后一起计算摘要；两者都缺时用 SDD_SESSION_ID。没有标识不能认领。
-- 在 Claude Code 环境里启动 Codex 时，恢复同一 Codex 会话如果换了外围 Claude 会话或从普通终端启动，组合别名会变。先在原环境交接，再换环境恢复。原环境已无法使用时，等认领过期。
+- 恢复同一 Codex 会话时，如果外围 Claude Code 会话新增、消失或换成另一个，认领别名会变。先在原环境交接，再换环境恢复。原环境已无法使用时，等认领过期。
 - `done` 中途停下，再跑同一条命令就会补完，不会重复写。提交号写错了，用 `done <n> --commit <sha>` 再跑一次，它补上正确的一条。
 - 有效认领只有原会话能完成或交出。交接表的标题不能证明归属。
 - 标成不做的 issue 挡着别的 issue 时，命令列出它们：要改那几张的内容，或者也标成不做。它打印的 `gh` 命令写明 tracker 的仓库，因为代码通常在另一个仓库里。
