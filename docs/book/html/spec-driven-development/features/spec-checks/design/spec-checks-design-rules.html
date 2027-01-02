@@ -216,6 +216,7 @@
 <td>提醒</td>
 </tr>
 </tbody></table></div>
+<p>检查废弃决定链接时，<code>Change Log</code> 内的表格行作为历史记录跳过。遇到下一个同级或更高层级的标题时恢复检查。 章节边界识别井号标题与 Setext 标题。行内代码中的注释标记不会遮住标题。</p>
 <p>为什么后六项只提醒：</p>
 <ul>
 <li>标准没有规定每条需求都要有测试用例，很多 feature 也没有自己的 test-plan。SDD 自己要求得更严：<code>test_gates.py</code> 的 <code>test_test_trace_is_clean_on_repo</code> 不许它漏掉任何一条。</li>
@@ -584,6 +585,16 @@
 <td>0.19.0</td>
 <td>2027-01-02</td>
 <td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：同时声明 open 和 closed 时，两项合计须等于问题行数（#188）</td>
+</tr>
+<tr>
+<td>0.20.0</td>
+<td>2027-01-02</td>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：限定废弃决定链接检查对历史表格行的豁免范围（#193）</td>
+</tr>
+<tr>
+<td>0.20.1</td>
+<td>2027-01-02</td>
+<td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：明确 Setext 标题与行内代码的章节边界（#193）</td>
 </tr>
 </tbody></table></div>
       </div>

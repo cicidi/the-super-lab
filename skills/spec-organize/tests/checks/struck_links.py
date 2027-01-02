@@ -20,6 +20,8 @@ from checks.frontmatter import Finding
 
 _STRUCK_ROW = re.compile(r"^\|\s*~~(ARD-[A-Z]+)~~\s*\|")
 _LINK = re.compile(r"\]\(([^)\s#]*)#(ard-[a-z]+)\)")
+_ATX = re.compile(r"^ {0,3}(#{1,6})(?:[ \t]+(.*?)(?:[ \t]+#+)?)?[ \t]*$")
+_SETEXT = re.compile(r"^ {0,3}(?:=+|-+)[ \t]*$")
 
 
 def _md_files(root: Path) -> list[Path]:
@@ -56,6 +58,26 @@ def _change_log_start(lines: list[str]) -> int:
     return len(lines)
 
 
+def _change_log_rows(text: str) -> set[int]:
+    """Table line numbers within a Change Log section."""
+    rows = set()
+    in_change_log = False
+    previous_was_paragraph = False
+    prose = _prose(text, keep_lines=True, keep_inline_code=True)
+    for n, (line, heading_text) in enumerate(zip(text.splitlines(), prose.splitlines()), 1):
+        heading = _ATX.fullmatch(heading_text)
+        underline = _SETEXT.fullmatch(heading_text)
+        if heading and len(heading[1]) <= 2:
+            in_change_log = heading.groups() == ("##", "Change Log")
+        elif underline and previous_was_paragraph:
+            in_change_log = False
+        elif in_change_log and line.lstrip().startswith("|"):
+            rows.add(n)
+        stripped = heading_text.strip()
+        previous_was_paragraph = bool(stripped and not (heading or underline or stripped.startswith(("|", ">"))))
+    return rows
+
+
 def check_struck_links(root: Path) -> list[Finding]:
     files = _md_files(root)
     struck: dict[str, set[str]] = {}
@@ -71,11 +93,10 @@ def check_struck_links(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     for p in files:
         here = os.path.normpath(p.resolve())
-        lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
-        cl = _change_log_start(lines)
-        historical = historical_rows.get(p, set())
-        for n, line in enumerate(lines, 1):
-            if n in historical or (n - 1 > cl and line.lstrip().startswith("|")):
+        text = p.read_text(encoding="utf-8", errors="replace")
+        historical = historical_rows.get(p, set()) | _change_log_rows(text)
+        for n, line in enumerate(text.splitlines(), 1):
+            if n in historical:
                 continue
             for m in _LINK.finditer(line):
                 if not m.group(1):

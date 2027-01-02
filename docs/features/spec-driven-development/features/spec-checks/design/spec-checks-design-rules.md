@@ -117,6 +117,9 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 | 预测过了到期日，还没有 `VER-*` 验证它 | `research` | 提醒 |
 | 仓库里还有旧目录 `docs/adr` 或 `docs/initiatives` | `no_commit` | 提醒 |
 
+检查废弃决定链接时，`Change Log` 内的表格行作为历史记录跳过。遇到下一个同级或更高层级的标题时恢复检查。
+章节边界识别井号标题与 Setext 标题。行内代码中的注释标记不会遮住标题。
+
 为什么后六项只提醒：
 
 - 标准没有规定每条需求都要有测试用例，很多 feature 也没有自己的 test-plan。SDD 自己要求得更严：`test_gates.py` 的 `test_test_trace_is_clean_on_repo` 不许它漏掉任何一条。
@@ -338,3 +341,5 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.17.1 | 2026-12-28 | DSGN-E：研究类的规则写在 `SPEC-STANDARD.md` 里，也进 MUST 清单；`registry_provenance` 只放过 Sub-problem ownership 一节（SDD 的 IMPL-BP） |
 | 0.18.0 | 2027-01-02 | DSGN-D：问题一节的状态怎样读；表格里两样都不是的答案没有状态；counts 按状态比数量，只读固定写法（#158） |
 | 0.19.0 | 2027-01-02 | DSGN-D：同时声明 open 和 closed 时，两项合计须等于问题行数（#188） |
+| 0.20.0 | 2027-01-02 | DSGN-D：限定废弃决定链接检查对历史表格行的豁免范围（#193） |
+| 0.20.1 | 2027-01-02 | DSGN-D：明确 Setext 标题与行内代码的章节边界（#193） |
