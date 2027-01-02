@@ -6,6 +6,7 @@ import json
 import os
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+import shlex
 import shutil
 import subprocess
 import threading
@@ -81,6 +82,33 @@ def test_claude_denies_search_before_service(session):
                str(r["messages"]) for r in requests)
 
 
+# The loopback model supplies the severity and proposed fix. Use only the
+# installed checker's actual findings as evidence in the synthetic report.
+FILL_REPORT = r"""
+from pathlib import Path
+import subprocess
+import sys
+
+tools, feature = map(Path, sys.argv[1:])
+report, = (feature / "raw/review").glob("*.md")
+lint = subprocess.run([sys.executable, tools / "run_spec_checks.py", feature],
+                      stdout=subprocess.PIPE, text=True, check=False)
+print(lint.stdout)
+rows = []
+for line in lint.stdout.splitlines():
+    if line.startswith("parent_complete\t"):
+        check, directory, message = line.split("\t")
+        assert Path(directory).resolve() == feature.resolve()
+        rows.append(f"| {len(rows)+1} | 4 | `{check}` | {message} | {feature} | Add the required document |")
+assert rows
+text = report.read_text().replace("2 independent reviewers", "fixture, mechanical checks only")
+text = text.replace("Findings (3+): {N}", f"Findings (3+): {len(rows)}")
+text = text.replace("APPROVED / NEEDS REVISION / BLOCKED", "NEEDS REVISION")
+text = text.replace("\n\n## Deferred", "\n" + "\n".join(rows) + "\n\n## Deferred")
+report.write_text(text.format(N=0, important=len(rows), critical=0, discuss=0, resolved=0, deferred=0))
+"""
+
+
 @pytest.mark.parametrize("personal", [False, True])
 def test_codex_installed_chain(session, personal):
     project, env, url, requests, commands = session
@@ -129,7 +157,8 @@ def test_codex_installed_chain(session, personal):
         'sed -n "55,76p" "$HOME/.agents/skills/spec-review/SKILL.md"',
         target + root + ' && python3 "$root/tools/spec.py" new "$feature" review --topic "$feature"',
         target + root + ' && python3 "$root/tools/sdd_tracker.py" resume --goal "$feature"',
-        target + root + ' && python3 "$root/tools/run_spec_checks.py" "docs/features/$feature/"',
+        target + root + f' && python3 -c {shlex.quote(FILL_REPORT)} "$root/tools" "docs/features/$feature"',
+        target + root + ' && python3 "$root/tools/compare_review_report.py" --finish "docs/features/$feature/raw/review/"*.md',
     ])
     provider = f'model_providers.fixture={{name="fixture",base_url="{url}/v1",wire_api="responses"}}'
     subprocess.run(["codex", "exec", "-c", 'model_provider="fixture"', "-c", provider, "-m", "gpt-5.4",
@@ -162,9 +191,9 @@ def test_codex_installed_chain(session, personal):
     assert "# Spec Standard" in outputs[6]
     assert "Start with the reader" in outputs[10]
     assert "## Design review" in outputs[11]
-    assert "keeps this machine offline" in outputs[-2]
+    assert "keeps this machine offline" in outputs[-3]
     assert not (project / "outbound").exists()
-    assert "parent_complete" in outputs[-1]
+    assert "parent_complete" in outputs[-2]
     draft = next((project / "docs/state").rglob("*sort.md"))
     confirmed = draft.read_text()
     assert f"Target feature: {confirmed_name}\nInputs: notes.txt" in confirmed
@@ -173,7 +202,12 @@ def test_codex_installed_chain(session, personal):
     assert list(feature.parent.iterdir()) == [feature]
     assert f"{source} UNKNOWN（notes.txt L1）" in (feature / f"prd/{confirmed_name}-prd.md").read_text()
     report = next((feature / "raw/review").glob("*.md"))
-    assert "Review Report" in report.read_text()
+    summary = report.read_text()
+    assert "- Verdict: NEEDS REVISION" in summary
+    assert "- Findings (3+): 4 — 0C, 4I, 0D" in summary
+    for kind in ("design", "impl-plan", "test-plan", "decision-history"):
+        assert f"missing directory `{kind}/`" in summary
+    assert "Spec-Review: " + str(report.relative_to(project)) in outputs[-1]
     # Codex workspace-write may protect .git/info/exclude. In that case
     # both draft commands must warn the user instead of claiming success.
     for path, result in [(draft, outputs[3]), (report, outputs[12])]:

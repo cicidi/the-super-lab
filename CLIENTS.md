@@ -72,7 +72,10 @@ The loopback model supplies fixed tool calls. In Codex CLI 0.180.0 the two
 sessions listed 19 and 29 repository skills and read the offline flag.
 Each used a different input, confirmed the sort table, copied its requirement
 and source into the PRD, read the English humanizer and review instructions,
-and ran the checks that reported missing documents. The GitHub tracker
+and recorded the four missing document directories from the checker in the
+report. The fixture assigns level 4 to each row. Both sessions finished the
+report with NEEDS REVISION and obtained its Spec-Review line from
+`compare_review_report.py --finish`. The GitHub tracker
 refused the request before calling a service stub. In Claude Code 2.1.349
 the plugin denied the synthetic WebSearch
 before execution. The other rows describe package fixtures, not live CLI runs.
