@@ -32,7 +32,8 @@ _ALL = re.compile(r"all\s+(\d+)\s+questions", re.I)
 _ROW = re.compile(r"^###\s+QUES-[A-Z]+\b", re.M)
 _OPEN = r"open|unresolved|undecided|未决|未定|待定"
 _STATUS = rf"{_OPEN}|closed|resolved|settled|decided|answered|已决|已定|已解决|已回答|已关闭"
-_NEXT_BLOCK = r"[ \t]*(?:\n|[-*+][ \t]|\d+[.)][ \t]|#|\|)"  # a next line that starts a block
+_HEADING = r"#{1,6}(?=[ \t\n]|\Z)"  # `#158` is no heading
+_NEXT_BLOCK = rf"[ \t]*(?:\n|[-*+][ \t]|\d+[.)][ \t]|{_HEADING}|\|)"  # a next line that starts a block
 _W = rf"(?:[ \t]|\n(?!{_NEXT_BLOCK}))"  # a space in the form: it may wrap, but not into another block
 _COUNT = re.compile(rf"(\d+){_W}*(?:个{_W}*)?(?:questions?{_W}+|问题{_W}*)?(?:(?:is|are){_W}+)?({_STATUS})(?:{_W}*questions?\b|{_W}*问题)?", re.I)
 _SEP = rf"(?:{_W}*[,;，；、]{_W}*(?:and{_W}+|和{_W}*)?|{_W}+and{_W}+|{_W}*和{_W}*)"
@@ -50,14 +51,14 @@ _AFTER_MARK = re.compile(r"(?:[.!?][ \t]+|[。！？][ \t]*)\Z")
 
 
 def _starts_sentence(before: str) -> bool:
-    """The form starts a sentence: a block (the text, or the line after a blank line, heading, table
-    row or fence), a list item, or the text after a sentence mark. A line that only goes on with a
-    paragraph starts nothing."""
+    """The form starts a sentence: a block (the text, or the line after a blank line, heading, the
+    `---` or `===` under a heading, table row or fence), a list item, or the text after a sentence
+    mark. A line that only goes on with a paragraph starts nothing."""
     line = before[before.rfind("\n") + 1:]
     if line.strip():
         return bool(_LIST_ITEM.fullmatch(line) or _AFTER_MARK.search(line))
     above = before[: -len(line) - 1].rsplit("\n", 1)[-1] if "\n" in before else ""
-    return not above.strip() or above.lstrip()[:1] in ("#", "|") or bool(re.search(r"[.!?。！？][ \t]*\Z", above))
+    return bool(re.fullmatch(rf"[ \t]*(?:{_HEADING}.*|\|.*|=+[ \t]*|-+[ \t]*)?|.*[.!?。！？][ \t]*", above))
 
 
 def check_counts(path: Path, text: str | None = None) -> list[Finding]:

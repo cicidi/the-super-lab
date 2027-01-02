@@ -896,6 +896,10 @@ def test_a_row_without_a_status_leaves_the_possible_counts(declared, found):
         ("We looked at\nAll 2 questions: 2 closed.", False),
         ("All 2 questions: 2 closed.", True),  # after an empty line
         ("#### Notes\nAll 2 questions: 2 closed.", True),  # after a heading
+        ("#158 asks whether\nall 2 questions are closed.", False),  # `#158` is no heading
+        ("#158 asks whether all 2 questions are closed.", False),
+        ("All 2 questions: 2 closed\n#158 says more.", False),  # nor does it end the form
+        ("Notes\n---\nAll 2 questions: 2 closed.", True),  # after an underlined heading
         ("| a | b |\nAll 2 questions: 2 closed.", True),  # after a table row
         ("```\ncode\n```\nAll 2 questions: 2 closed.", True),  # after a fence
         ("- All 2 questions: 2 closed.", True),  # a list item
