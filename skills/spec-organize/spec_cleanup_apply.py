@@ -32,6 +32,7 @@ LIST_DAYS = 7  # DSGN-I
 TRASH_DAYS = 30  # DSGN-N
 YES = {"确认", "yes", "y", "ok", "✓", "✅"}
 BATCH = re.compile(r"(\d{4}-\d\d-\d\d)-\d{6}(?:-\d+)?")
+FILTERED: dict[Path, dict[str, str]] = {}  # of each checkout in a dry run: {committed file: the git filter it goes through}
 
 
 class Refused(Exception):
@@ -269,6 +270,12 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
     for row in chosen:
         problem = row_problem(root, row, folders, co, refs)
         (skipped.append((row, problem)) if problem else good.append(row))
+    unsure = []
+    for row in good if dry else ():
+        files = folders[row["路径"]] if (root / row["路径"]).is_dir() else [row["路径"]]
+        if names := {FILTERED[co.root][r] for r in files if r in FILTERED[co.root]}:
+            unsure.append((row, "、".join(sorted(names))))
+    good = [row for row in good if row not in [r for r, _ in unsure]]
     print(f"\n将要处理 {len(good)} 项：")
     for row in good:
         print(f"  {row['类别']}  {row['路径']}" + (f"  留下第 {row['保留']} 行" if row["类别"] == scan.PART else ""))
@@ -276,6 +283,10 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
         print(f"跳过 {len(skipped)} 项：")
         for row, problem in skipped:
             print(f"  {row['路径']}  {problem}")
+    if unsure:
+        print(f"没有比较 {len(unsure)} 项：")
+        for row, names in unsure:
+            print(f"  {row['路径']}  要经过 git 过滤器 {names}，演练不启动它；是不是改过还没提交，真正运行时才比较")
     if dry:
         print("\n只是演练，什么都没有动。")
         return
@@ -344,7 +355,7 @@ def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
                           (("--git-path", "index"), ("--absolute-git-dir",), ("--path-format=absolute", "--git-common-dir")))
     with tempfile.TemporaryDirectory() as folder:
         # No optional locks, and an index that is to be split stays whole here.
-        env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0"}
+        env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0", "EMPTY": ""}
         call = ["git", "-C", str(cwd), "-c", "core.splitIndex=false",
                 "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false"]  # programs of the repository, which may write into it
         if index.exists():
@@ -354,14 +365,27 @@ def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
                 shutil.copy2(file, folder)
             there = {"GIT_DIR": folder, "GIT_COMMON_DIR": str(common), "GIT_WORK_TREE": str(cwd)}
             subprocess.run([*call, "update-index", "--no-split-index"], capture_output=True, check=True, env={**env, **there})
-        return subprocess.run([*call, *args], capture_output=True, check=True, env=env).stdout.decode("utf-8", "replace")
+
+        def run(*words: str, check: bool = True, given: bytes | None = None) -> bytes:
+            return subprocess.run([*call, *words], input=given, capture_output=True, check=check, env=env).stdout
+
+        if args[0] != "diff":
+            return run(*args).decode("utf-8", "replace")
+        # `git diff` starts the filter of a file with a new time, and a filter may write, as the one of Git LFS does under .git.
+        # Without its filter a file looks changed, so what goes through one is left out of the answer and named in FILTERED.
+        found = run("config", "-z", "--get-regexp", r"^filter\..*\.(clean|process)$", check=False).decode("utf-8", "replace")
+        drivers = {key[7:].rpartition(".")[0] for key, _, value in (entry.partition("\n") for entry in found.split("\0")) if value}
+        said = run("check-attr", "-z", "--stdin", "filter", given=run("ls-files", "-z") if drivers else b"").decode("utf-8", "replace").split("\0")
+        left_out = FILTERED[cwd] = {path: name for path, name in zip(said[::3], said[2::3]) if name in drivers}
+        call += [f"--config-env=filter.{name}.{key}=EMPTY" for name in drivers for key in ("clean", "process", "required")]
+        return "\0".join(path for path in run(*args).decode("utf-8", "replace").split("\0") if path not in left_out)
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("list", nargs="?", type=Path)
     parser.add_argument("--repo", type=Path, help="default: the checkout the list is in")
-    parser.add_argument("--dry-run", action="store_true", help="check and print only; clean filters set up in git still run, as git needs them to compare")
+    parser.add_argument("--dry-run", action="store_true", help="check and print only; starts no git filter, so a file that goes through one is named and not compared")
     parser.add_argument("--issues", type=Path)
     args = parser.parse_args()
     if not args.dry_run and not sys.stdin.isatty():

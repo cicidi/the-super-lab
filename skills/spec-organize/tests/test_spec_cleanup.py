@@ -1034,7 +1034,7 @@ exec "{shutil.which("git")}" "$@"
         else:
             copied.add(words[0])
     assert [w for w in real if w[0] != "rev-parse" and w[:2] != ["remote", "get-url"]] == []  # these two read no index
-    assert copied == {"check-ignore", "ls-files", "diff", "log", "worktree"}
+    assert copied >= {"check-ignore", "ls-files", "diff", "log", "worktree"}
 
 
 @pytest.mark.parametrize("program", ["post-index-change", "fsmonitor"])
@@ -1052,6 +1052,107 @@ def test_a_dry_run_starts_no_program_of_the_repository(repo, program):
     out = apply(repo, target, flags=["--repo", str(repo), "--dry-run"])
     assert "将要处理 1 项" in out and not ran.exists(), out
     assert tree(repo.parent) == before
+
+
+FILTER = """#!%s
+import sys
+open(%r, "a").close()
+read, write = sys.stdin.buffer.read, sys.stdout.buffer.write
+def packets():
+    while size := int(read(4) or b"0", 16):
+        yield read(size - 4)
+def send(*texts):
+    for text in texts: write(b"%%04x" %% (len(text) + 4) + text)
+    write(b"0000"); sys.stdout.flush()
+if %r == "clean":
+    write(read().upper())
+else:  # gitattributes(5), "Long Running Filter Process"
+    list(packets()); send(b"git-filter-server\\n", b"version=2\\n")
+    list(packets()); send(b"capability=clean\\n")
+    while list(packets()):
+        text = b"".join(packets()).upper()
+        send(b"status=success\\n"); send(text); send()
+"""
+
+
+def filtered(repo, setting="clean", name="up"):
+    """Committed notes that are old: h.md and a page folder go through the git filter `up`, i.md and the script of the page do not.
+    The filter makes a file under .git, as the one of Git LFS does. Returns that file."""
+    ran = repo / ".git/ran"
+    program = put(repo.parent, "filter", FILTER % (sys.executable, str(ran), setting))
+    program.chmod(0o755)
+    put(repo, ".git/info/attributes", f"h.md filter={name}\npage.html filter={name}\n")  # counts in the linked checkout too
+    git(repo, "config", f"filter.up.{setting}", str(program))
+    git(repo, "config", "filter.up.required", "true")
+    put(repo, f"{F}/research/i.md", "another old note\n")
+    put(repo, f"{F}/research/web/page.html", "<link href=look.css>\n")
+    put(repo, f"{F}/research/web/look.css", "b{}\n")
+    put(repo, f"{F}/research/h.md", "old committed note, filtered\n")
+    git(repo, "add", f"{F}/research")
+    git(repo, "commit", "-qm", "filtered", days=OLD)
+    return ran
+
+
+def change(repo, target, name):
+    """Change a file, and put its new sum into the list."""
+    digest = hashlib.sha256(put(repo, f"{F}/{name}", "changed\n").read_bytes()).hexdigest()
+    edit(target, lambda row: row.update({"校验和": digest} if row["路径"] == f"{F}/{name}" else {}))
+
+
+@pytest.mark.parametrize("changed", [False, True])
+@pytest.mark.parametrize("setting", ["clean", "process"])
+def test_a_dry_run_starts_no_git_filter_and_says_what_it_did_not_compare(repo, setting, changed):
+    ran = filtered(repo, setting)
+    assert ran.exists()  # git add did start it
+    target = scan(repo)
+    confirm(target, "research/h.md", "research/i.md", "research/web")
+    if changed:
+        change(repo, target, "research/h.md")
+    for checkout in (repo, repo.parent / "side"):
+        for name in ("h.md", "i.md"):
+            if (checkout / F / "research" / name).exists() and not changed:
+                os.utime(checkout / F / "research" / name, (1, 1))
+    ran.unlink(missing_ok=True)
+    before = tree(repo.parent)
+    out = apply(repo, target, flags=["--dry-run"])
+    assert not ran.exists() and tree(repo.parent) == before, out
+    sure, unsure = out.split("没有比较 2 项")
+    assert "将要处理 1 项" in sure and "research/i.md" in sure and "h.md" not in sure and "research/web" not in sure, out
+    assert re.search(r"research/h\.md .*过滤器 up", unsure) and re.search(r"research/web .*过滤器 up", unsure), out
+    assert "跳过" not in out and "有没提交的改动" not in out, out
+
+
+def test_a_dry_run_compares_a_file_whose_filter_has_no_program(repo):
+    filtered(repo, name="nobody")
+    target = scan(repo)
+    confirm(target, "research/h.md", "research/web")
+    change(repo, target, "research/h.md")
+    out = apply(repo, target, flags=["--dry-run"])
+    assert re.search(r"research/h\.md  有没提交的改动", out) and "将要处理 1 项" in out and "过滤器" not in out, out
+
+
+def test_what_stops_a_filtered_file_anyway_is_said_in_a_dry_run(repo):
+    filtered(repo)
+    target = scan(repo)
+    confirm(target, "research/h.md", "research/web")
+    put(repo, f"{F}/research/h.md", "changed\n")
+    change(repo, target, "research/web/look.css")
+    out = apply(repo, target, flags=["--dry-run"])
+    assert re.search(r"research/h\.md  扫描以后改过", out) and re.search(r"research/web  扫描以后改过", out) and "过滤器" not in out, out
+
+
+@pytest.mark.parametrize("changed", [False, True])
+def test_a_real_run_compares_through_the_filter(repo, changed):
+    ran = filtered(repo)
+    target = scan(repo)
+    confirm(target, "research/h.md", "research/i.md")
+    os.utime(repo / F / "research/h.md", (1, 1))
+    if changed:
+        change(repo, target, "research/h.md")
+    ran.unlink(missing_ok=True)
+    out = apply(repo, target, 1 if changed else 2)
+    assert ran.exists() and "过滤器" not in out and not here(repo, "research/i.md"), out
+    assert here(repo, "research/h.md") == changed == ("有没提交的改动" in out), out
 
 
 def test_no_signature_is_checked(repo):
@@ -1415,7 +1516,7 @@ def test_the_trash_is_emptied_after_30_days_and_a_second_yes(repo):
 def test_no_option_skips_the_question():
     text = APPLY.read_text(encoding="utf-8")
     assert set(re.findall(r'add_argument\("(--[a-z-]+)"', text)) == {"--repo", "--dry-run", "--issues"}
-    assert re.findall(r".*(?:environ|getenv).*", text) == ['        env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0"}']  # for git; none is asked
+    assert re.findall(r".*(?:environ|getenv).*", text) == ['        env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0", "EMPTY": ""}']  # for git; none is asked
 
 
 def test_the_trash_must_be_ignored_by_git(repo):
