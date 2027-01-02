@@ -377,7 +377,7 @@ IMPL-E 只剩 TST-V 没过；本任务要用的评测结果已经有了，不用
 
 **目标：** 未决问题清单和 Decision Log 的三个检查，原来在真实文档上从不报错：`open_questions.py`、`counts.py` 只认带 `role: open-questions` 的文件，`decision_log.py` 只查表头。现在未决问题检查读 `## Open Questions` 下的五列表格（编号、五格、是否阻塞）；Decision Log 和 Judgment Log 多查两条：新的在上，每条没划掉的记录在附录里有一节。附录那一节写得好不好，仍由 spec-review 判断。`resolved_refs.py` 同样不报错，是 IMPL-AJ。
 
-**还查不到的：** `counts.py` 现在会数表格的行，但只比对英文的「all N questions」；真实文档没有这句话，所以它仍然不会报。
+**还查不到的：** 当时 `counts.py` 只比对英文的「all N questions」和行数；后来也比按状态的数量，见 [spec-checks/DSGN-D](../features/spec-checks/design/spec-checks-design-rules.md#dsgn-d--哪些检查对哪个目标运行)。真实文档没有这种句子，所以它在真实文档上仍然不报。
 
 **标准没写明、脚本这样处理的两点：** 表格必须正好五列；「是否阻塞」以 yes、no、是、否开头，后面可以写原因。每格都不能空。要不要写进标准，等人决定。
 
@@ -895,3 +895,4 @@ spec-review 的研究类清单没有「验证结果有没有人确认」一项�
 | 0.15.3 | 2026-12-28 | IMPL-BP 完成；执行顺序去掉它 |
 | 0.15.4 | 2026-12-28 | IMPL-E：TST-V 的新结果 |
 | 0.15.5 | 2026-12-28 | IMPL-BJ 完成：范例已认可 |
+| 0.15.6 | 2027-01-02 | IMPL-AI：counts.py 后来也比按状态的数量，改正一句（#158） |

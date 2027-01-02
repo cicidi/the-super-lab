@@ -116,6 +116,29 @@ def test_pos_sdd_index_book():
     assert not check_index_book(repo)
 
 
+@pytest.mark.parametrize("fragment", ["", "#overview"])
+def test_index_target_file_with_optional_fragment(tmp_path, fragment):
+    repo = ROOT.parents[2]
+    target = Path("features/demo/prd/demo-prd.md")
+    docs = tmp_path / "docs"
+    (docs / target).parent.mkdir(parents=True)
+    (docs / "INDEX.md").write_text(f"[Demo]({target}{fragment})\n", encoding="utf-8")
+
+    def index_findings():
+        result = subprocess.run(
+            [sys.executable, str(repo / "tools/run_spec_checks.py"), "docs/features/demo"],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode in (0, 1), result.stderr
+        return [line for line in result.stdout.splitlines() if line.startswith("index_book\t")]
+
+    assert index_findings() == [f"index_book\tdocs/INDEX.md\tdead link: {target}"]
+    (docs / target).write_text("## Overview\n", encoding="utf-8")
+    assert index_findings() == []
+
+
 def test_must_registry_coverage_script():
     repo = ROOT.parents[2]
     r = subprocess.run(
@@ -485,6 +508,455 @@ def test_tracker_count_in_prose_is_compared_with_the_table_rows():
     text = _OQ.format(rows="| QUES-A | a | b | c | no |\n| QUES-B | a | b | c | no |")
     assert not check_counts(Path("x.md"), text + "\nall 2 questions are open.\n")
     assert check_counts(Path("x.md"), text + "\nall 3 questions are open.\n")
+
+
+_OQ_ROLE = """---
+feature: demo
+type: design
+role: open-questions
+---
+
+## Open Questions
+
+{declared}
+
+### QUES-A
+
+Status: closed.
+
+### QUES-B
+
+Status: open.
+"""
+
+
+@pytest.mark.parametrize(
+    "declared, found",
+    [
+        # the form, read and right
+        ("All 2 questions: 1 open, 1 closed.", []),
+        ("all 2 questions: 1 个未决, 1 个已决.", []),
+        ("All 2 questions: 1 open and 1 closed.", []),
+        ("All 2 questions：1 个未决；1 个已决。", []),
+        ("All 2 questions: 1 open,\n  1 closed", []),  # a list wraps to the next line
+        ("All 2 questions: 1 open question, 1 closed question.", []),
+        ("- All 2 questions (1 open, 1 closed)", []),
+        ("Checked today. All 2 questions: 1 open, 1 closed.", []),
+        # the form, read and wrong (#158)
+        ("All 2 questions: 2 closed.", ["2 closed questions but 1 closed QUES row"]),
+        ("All 2 questions are open.", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions\nare open", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions: 2 open questions.", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions: 2 个未决问题.", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions: 1 open question, 2 closed questions.", ["2 closed questions but 1 closed QUES row"]),
+        ("All 2 questions: 0 closed.", ["0 closed questions but 1 closed QUES row"]),
+        ("All 3 questions: 1 open, 1 closed.", ["all 3 questions but 2 QUES rows"]),  # the total, as before
+        ("All 3 questions are open.", ["all 3 questions but 2 QUES rows", "3 open questions but 1 open QUES row"]),
+        # not the form: no count per status is read (#165 review)
+        ("all 2 questions.", []),
+        ("We checked all 2 questions. 2 are closed.", []),
+        ("We checked all 2 questions. 3 open and 4 closed tickets remain.", []),
+        ("If all 2 questions are closed, we can proceed.", []),
+        ("Of the 9 tickets 3 are open; all 2 questions: 2 closed.", []),
+        ("All 2 questions: 3 open issues.", []),
+        ("All 2 questions: 3 个未决工单.", []),
+        ("All 2 questions: 2 open **issues**.", []),
+        ("All 2 questions are open, and 5 open pull requests wait.", []),
+        ("All 2 questions: 1 open, then the tickets, 3 closed.", []),
+        ("All 2 questions, of which 2 are closed.", []),
+        ("All 2 questions: 1 open. 5 are closed.", []),  # a later sentence is never read
+        # the line end ends the form only where the block ends (#165 review)
+        ("All 2 questions: 3 open\nissues.", []),
+        ("All 2 questions: 2 open,\n1 closed", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions: 2 closed\n- the next item", ["2 closed questions but 1 closed QUES row"]),
+        ("All 2 questions: 2 closed\n## Next", ["2 closed questions but 1 closed QUES row"]),
+        ("All 2 questions: 2 closed\n| a | b |", ["2 closed questions but 1 closed QUES row"]),
+        # a question declares nothing
+        ("All 2 questions are closed?", []),
+        ("All 2 questions: 2 closed？", []),
+        ("All 2 questions (2 closed)?", []),  # a question mark after the bracket (#165 review)
+        ("All 2 questions（2 个已决）？", []),
+        ("All 2 questions (2 closed) ?", []),
+        ("All 2 questions: 2 closed.?", []),
+        ("All 2 questions: 2 closed!?", []),
+        ("All 2 questions: 2 closed**?", []),
+        ("All 2 questions: 2 closed. Right?", ["2 closed questions but 1 closed QUES row"]),  # a new sentence
+        ("All 2 questions: 2 closed\n```\ncode\n```\nprose", ["2 closed questions but 1 closed QUES row"]),  # a fence ends the block
+    ],
+)
+def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
+    """ARD-BB: the count per status is checked like the total, at the same `nice` level (#158)."""
+    from checks.counts import check_counts
+
+    findings = check_counts(Path("x.md"), _OQ_ROLE.format(declared=declared))
+    assert [f.message for f in findings] == found
+    assert all(f.level == "nice" for f in findings)
+
+
+@pytest.mark.parametrize(
+    "status, declared, found",
+    [
+        ("closed", "All 2 questions: 1 decided, 1 answered.", []),  # counts of one status are added
+        ("closed", "All 2 questions: 2 closed, 1 answered.", ["3 closed questions but 2 closed QUES rows"]),
+        ("closed", "All 2 questions: 1 is closed. 1 is closed.", ["1 closed questions but 2 closed QUES rows"]),
+        ("closed", "All 2 questions：1 个已决。1 个已决。", ["1 closed questions but 2 closed QUES rows"]),
+        ("closed", "All 2 questions: 2 closed. 1 is answered.", []),
+        ("open", "All 2 questions: 1 is open. 1 is open.", ["1 open questions but 2 open QUES rows"]),
+        ("open", "All 2 questions：1 个未决，1 个待定。", []),
+    ],
+)
+def test_tracker_count_per_status_with_rows_of_one_status(status, declared, found):
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared=declared).replace("Status: open.", f"Status: {status}.").replace("Status: closed.", f"Status: {status}.")
+    assert [f.message for f in check_counts(Path("x.md"), text)] == found
+
+
+def test_tracker_count_per_status_in_a_table_is_compared_with_the_answers():
+    from checks.counts import check_counts
+
+    text = _OQ.format(rows="| QUES-A | a | decided: yes | c | no |\n| QUES-B | a | open, waiting on Ada | c | no |")
+    assert not check_counts(Path("x.md"), text + "\nAll 2 questions: 1 open, 1 decided.\n")
+    assert [f.message for f in check_counts(Path("x.md"), text + "\nAll 2 questions: 2 open.\n")] == [
+        "2 open questions but 1 open QUES row"
+    ]
+    assert not check_counts(Path("x.md"), text + "\nWe checked all 2 questions. There are 3 open issues.\n")
+    assert [f.message for f in check_counts(Path("x.md"), text + "\nAll 2 questions: 2 open")] == [
+        "2 open questions but 1 open QUES row"  # the end of the text ends the form
+    ]
+
+
+def test_tracker_counts_leave_code_fences_out():
+    """An example in a code fence is no row and no total (#165 review)."""
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.")
+    assert not check_counts(Path("x.md"), text + "\n```\n### QUES-C\n\nall 5 questions\n```\n")
+
+
+@pytest.mark.parametrize(
+    "field, cited, says",
+    [
+        ("Status: closed (was open).", "[QUES-A](tracker.md) 未决。", "QUES-A is open here and closed in the tracker"),
+        ("状态：已决（原来未决）", "[QUES-A](tracker.md) 未决。", "QUES-A is open here and closed in the tracker"),
+        ("Status: not yet closed", "[QUES-A](tracker.md) 未决。", None),  # not closed is open
+        ("状态：不是已决", "[QUES-A](tracker.md) 已决。", "QUES-A is closed here and open in the tracker"),
+    ],
+)
+def test_resolved_refs_reads_the_status_field_by_its_beginning(tmp_path, field, cited, says):
+    from checks.resolved_refs import check_resolved_refs
+
+    (tmp_path / "tracker.md").write_text(f"### QUES-A\n\n**Question.** Can we open the gate?\n\n{field}\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text(cited + "\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ([says] if says else [])
+
+
+@pytest.mark.parametrize(
+    "field, status",
+    [
+        ("Status: closed (was open).", "closed"),
+        ("状态：已决（原来未决）", "closed"),
+        ("Status: not yet closed", "open"),  # every value that does not begin closed is open
+    ],
+)
+def test_tracker_count_per_status_reads_the_status_field_by_its_beginning(field, status):
+    from checks.counts import check_counts
+
+    right, wrong = ("All 2 questions: 1 open, 1 closed.", "All 2 questions: 2 open.")[:: 1 if status == "closed" else -1]
+    assert not check_counts(Path("x.md"), _OQ_ROLE.format(declared=right).replace("Status: closed.", field))
+    assert check_counts(Path("x.md"), _OQ_ROLE.format(declared=wrong).replace("Status: closed.", field))
+
+
+def test_an_answered_question_is_closed_through_both_callers(tmp_path):
+    """Point 15: a question that names a status word, with an answer that begins `decided`."""
+    from checks.counts import check_counts
+    from checks.resolved_refs import check_resolved_refs
+
+    entry = "**Question.** Can we open the gate?\n\n**Answer.** decided: yes."
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.").replace("Status: closed.", entry)
+    assert not check_counts(Path("x.md"), text)
+    (tmp_path / "tracker.md").write_text(f"### QUES-A\n\n{entry}\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text("[QUES-A](tracker.md) 未决。\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is open here and closed in the tracker"]
+
+
+_CLOSED_ENTRIES = [
+    "### QUES-A\n\n**Question.** Can we open the gate?\n\n**Answer.**\n\ndecided: yes.",  # the value on the next line
+    "### QUES-A\n\nStatus:\n\nclosed.",
+    "### QUES-A\n\n**Question.** Can we\nopen the gate?\n\nWe closed it.",  # a wrapped question says nothing
+    "### QUES-A — Can we open the gate?\n\nWe closed it.",  # nor a heading that is the question
+    "### QUES-A — closed",  # a heading that is no question is read, as on master
+]
+
+
+@pytest.mark.parametrize("entry", _CLOSED_ENTRIES)
+def test_a_closed_entry_is_closed_through_both_callers(tmp_path, entry):
+    from checks.counts import check_counts
+    from checks.resolved_refs import _tracker_status, check_resolved_refs
+
+    assert _tracker_status(entry + "\n", "QUES-A") == "closed"
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.").replace("### QUES-A\n\nStatus: closed.", entry)
+    assert not check_counts(Path("x.md"), text)
+    (tmp_path / "tracker.md").write_text(entry + "\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text("[QUES-A](tracker.md) 未决。\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is open here and closed in the tracker"]
+
+
+@pytest.mark.parametrize(
+    "entry, status",
+    [
+        ("### QUES-A\n\n**Answer.**\n\n**Owner.** Ada", "open"),  # the next field is no closed word
+        ("### QUES-A — Can we open the gate?", None),
+        ("### QUES-A — Is it closed？\n\n还没定。", "open"),
+    ],
+)
+def test_tracker_status_of_an_entry_across_lines(entry, status):
+    from checks.resolved_refs import _tracker_status
+
+    assert _tracker_status(entry + "\n", "QUES-A") == status
+
+
+def test_tracker_count_per_status_reads_the_status_field_of_an_entry():
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.")
+    asked = text.replace("Status: closed.", "**Question.** Can we open the gate?\n\nStatus: closed.")
+    assert not check_counts(Path("x.md"), asked)
+
+
+def test_tracker_count_per_status_reads_no_status_past_the_last_entry():
+    """The last `### QUES` entry ends at the next heading: `## Summary` is not part of it (#165 review)."""
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 2 closed.").replace("Status: open.", "Status: closed.")
+    assert not check_counts(Path("x.md"), text + "\n## Summary\n\nThe board still has open tickets.\n")
+
+
+def test_tracker_status_of_an_entry_ends_at_the_next_heading():
+    from checks.resolved_refs import _tracker_status
+
+    raw = "### QUES-A\n\nStatus: closed.\n\n## Summary\n\nThe board still has open tickets.\n"
+    assert _tracker_status(raw, "QUES-A") == "closed"
+    assert _tracker_status("### QUES-A\n\n# Notes\n\nstill open\n", "QUES-A") is None
+    # a heading inside a code fence is an example, not the end of the entry
+    assert _tracker_status("### QUES-A\n\n```\n# example\n```\n\nStatus: closed.\n", "QUES-A") == "closed"
+
+
+# What a reader gives as the status of `Status: <value>` (#165 review, point 14).
+_FIELD_VALUES = [
+    ("closed.", "closed"),
+    ("open", "open"),
+    ("still open.", "open"),
+    ("2026-12-01 **open**.", "open"),
+    ("**closed**", "closed"),
+    ("_resolved_", "closed"),
+    ("`closed`", "closed"),
+    ("✅ closed", "closed"),
+    ("- closed", "closed"),
+    ("(still) open", "open"),
+    ("currently open", "open"),
+    ("is open", "open"),
+    ("already answered", "closed"),
+    ("now closed, was open", "closed"),  # a remark behind the first status word changes nothing
+    ("closed (was open).", "closed"),
+    ("not closed", "open"),  # only a value that begins closed is closed; all else is open
+    ("no longer open", "open"),
+    ("not yet decided", "open"),
+    ("not yet closed", "open"),
+    ("waits for the owner", "open"),
+    ("", "open"),
+    ("2026-12-01 — **open**.", "open"),
+    ("2026-12-01 — **closed**.", "closed"),
+    ("已决", "closed"),
+    ("仍未决", "open"),
+    ("还没定", "open"),
+    ("目前是已决", "closed"),
+    ("现在：已解决", "closed"),
+    ("2026-12-01 已决（原来未决）", "closed"),
+    ("未定", "open"),
+    ("没定", "open"),
+    ("不是已决", "open"),
+    ("未解决", "open"),
+    ("未关闭", "open"),
+    ("仍然未决", "open"),
+    ("尚未定", "open"),
+]
+
+
+@pytest.mark.parametrize("value, status", _FIELD_VALUES)
+def test_tracker_status_of_a_field_value(value, status):
+    from checks.resolved_refs import _tracker_status
+
+    assert _tracker_status(f"### QUES-A\n\n**Question.** Can we open the gate?\n\nStatus: {value}\n", "QUES-A") == status
+
+
+@pytest.mark.parametrize("value", ["still open.", "2026-12-01 **open**.", "仍未决", "仍然未决", "尚未定", "2026-12-01 — **open**."])
+def test_an_open_field_value_reaches_both_callers(tmp_path, value):
+    from checks.counts import check_counts
+    from checks.resolved_refs import check_resolved_refs
+
+    wrong = _OQ_ROLE.format(declared="All 2 questions: 2 closed.").replace("Status: open.", f"Status: {value}")
+    assert [f.message for f in check_counts(Path("x.md"), wrong)] == ["2 closed questions but 1 closed QUES row"]
+    (tmp_path / "tracker.md").write_text(f"### QUES-A\n\nStatus: {value}\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text("[QUES-A](tracker.md) 已决。\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is closed here and open in the tracker"]
+
+
+@pytest.mark.parametrize(
+    "entry, status",
+    [
+        ("**Question.** Can we open the gate?\n\nStatus: closed.", "closed"),  # only the field decides
+        ("**Question.** Is it settled?\n\n**Status.** open", "open"),
+        ("**Question.** Open or not?\n\n**Status:** resolved", "closed"),
+        ("**问题。** 要不要打开？\n\n状态：已决", "closed"),
+        ("**Question.** Can we open the gate?\n\nStatus: see below.", "open"),
+        ("Status: closed (was open).", "closed"),  # the value decides by how it begins (#165 review)
+        ("Status: open (was closed).", "open"),
+        ("**Status:** 2026-12-01 closed", "closed"),
+        ("Status: not yet closed", "open"),
+        ("状态：已决（原来未决）", "closed"),
+        ("状态：还没定，原来以为已决", "open"),
+        ("状态：不是已决", "open"),
+        ("```\nStatus: open\n```\nStatus: closed.", "closed"),  # a field in a fence right after the heading is an example
+        ("Status: open\n\n**Answer.** decided: yes.", "open"),  # the status field comes before the answer
+        # without a status field the answer field decides, in the forms the templates use
+        ("**Question.** Can we open the gate?\n\n**Answer.** decided: yes.", "closed"),
+        ("**Question.** Is it settled?\n\n**Answer so far.** 已定（用户 2026-12-25）：不做", "closed"),
+        ("**Question.** Is it settled?\n\nAnswer so far: waits for the owner", "open"),
+        ("Answer: decided, closed", "closed"),
+        ("答案：已定", "closed"),
+        ("回答：还没定", "open"),
+        ("目前的答案：尚未定", "open"),
+        ("**Answer.** We have not closed it.", "open"),
+        # without either field the entry decides, as on master, but not the question's own text
+        ("still open", "open"),
+        ("**Question.** Can we open the gate?\n\nWe closed it.", "closed"),
+        ("**问题。** 要不要打开？\n\n已决。", "closed"),
+        ("**Question.** Can we open the gate?", None),
+    ],
+)
+def test_tracker_status_of_an_entry_with_a_status_field(entry, status):
+    from checks.resolved_refs import _tracker_status
+
+    assert _tracker_status(f"### QUES-A\n\n{entry}\n", "QUES-A") == status
+
+
+_LIST_ENTRY = "### QUES-A\n\n- **Question.** Can we\n  open the gate?\n- **Answer.** decided: yes.\n- **Owner.** Ada."
+
+
+@pytest.mark.parametrize(
+    "entry, status",
+    [
+        (_LIST_ENTRY, "closed"),  # fields as a Markdown list (#165 review, point 15)
+        ("### QUES-A\n\n* **Answer so far.** still open\n* **Owner.** Ada.", "open"),
+        ("### QUES-A\n\n1. **Question.** Is it closed?\n2. **Answer.**\n3. **Owner.** Ada.", "open"),
+        ("### QUES-A\n\n+ **Status:** resolved", "closed"),
+        ("### QUES-A\n\n- **Question.** Can we open the gate?\n- We closed it.", "closed"),  # the question ends at the next item
+    ],
+)
+def test_tracker_status_of_fields_in_a_list(entry, status):
+    from checks.resolved_refs import _tracker_status
+
+    assert _tracker_status(entry + "\n", "QUES-A") == status
+
+
+def test_fields_in_a_list_reach_both_callers(tmp_path):
+    from checks.counts import check_counts
+    from checks.open_questions import check_open_questions
+    from checks.resolved_refs import check_resolved_refs
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.").replace("### QUES-A\n\nStatus: closed.", _LIST_ENTRY)
+    assert not check_open_questions(Path("x.md"), text)  # the tracker check accepts this form
+    assert not check_counts(Path("x.md"), text)
+    (tmp_path / "tracker.md").write_text(_LIST_ENTRY + "\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text("[QUES-A](tracker.md) 未决。\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is open here and closed in the tracker"]
+
+
+def _rows(closed: int, open_: int, unknown: int) -> str:
+    cells = ["decided: yes"] * closed + ["open, waiting"] * open_ + ["用户说尽量用 Mermaid"] * unknown
+    return "\n".join(f"| QUES-{chr(65 + i)} | a | {c} | c | no |" for i, c in enumerate(cells))
+
+
+@pytest.mark.parametrize(
+    "declared, found",
+    [
+        # as the tracker of document-standard-design.md: 8 closed, 3 open, 1 without a status (point 16)
+        ("All 12 questions: 12 open, 0 closed.", [
+            "12 open questions but 3 open QUES rows and 1 without a status",
+            "0 closed questions but 8 closed QUES rows and 1 without a status",
+        ]),
+        ("All 12 questions: 4 open, 8 closed.", []),  # possible: the unknown row may be open
+        ("All 12 questions: 3 open, 9 closed.", []),
+        # both statuses in one sentence: their sum may not pass the rows (#165 review, point 16)
+        ("All 12 questions: 4 open, 9 closed.", ["4 open and 9 closed questions but 12 QUES rows"]),
+        ("All 12 questions: 3 open, 8 closed.", []),  # under the rows: the unknown row may be either
+        ("All 12 questions: 5 open, 9 closed.", ["5 open questions but 3 open QUES rows and 1 without a status"]),  # once
+        ("All 12 questions: 2 open, 10 closed.", [
+            "2 open questions but 3 open QUES rows and 1 without a status",
+            "10 closed questions but 8 closed QUES rows and 1 without a status",
+        ]),
+    ],
+)
+def test_a_row_without_a_status_leaves_the_possible_counts(declared, found):
+    from checks.counts import check_counts
+
+    text = _OQ.format(rows=_rows(8, 3, 1)) + f"\n{declared}\n"
+    assert [f.message for f in check_counts(Path("x.md"), text)] == found
+
+
+@pytest.mark.parametrize(
+    "declared, read",
+    [
+        # the form starts only where a sentence starts (#165 review, point 18)
+        ("The owner has not yet confirmed whether\nall 2 questions are closed.", False),  # a soft wrap is no start
+        ("The owner has not yet confirmed whether all 2 questions are closed.", False),
+        ("We looked at\nAll 2 questions: 2 closed.", False),
+        ("All 2 questions: 2 closed.", True),  # after an empty line
+        ("#### Notes\nAll 2 questions: 2 closed.", True),  # after a heading
+        ("#158 asks whether\nall 2 questions are closed.", False),  # `#158` is no heading
+        ("#158 asks whether all 2 questions are closed.", False),
+        ("All 2 questions: 2 closed\n#158 says more.", False),  # nor does it end the form
+        ("Notes\n---\nAll 2 questions: 2 closed.", True),  # after an underlined heading
+        ("| a | b |\nAll 2 questions: 2 closed.", True),  # after a table row
+        ("```\ncode\n```\nAll 2 questions: 2 closed.", True),  # after a fence
+        ("- All 2 questions: 2 closed.", True),  # a list item
+        ("Checked today. All 2 questions: 2 closed.", True),  # after a sentence mark and a space
+        ("Checked today.\nAll 2 questions: 2 closed.", True),  # after a sentence mark and a line break
+        ("检查过了。\nAll 2 questions: 2 closed.", True),
+        ("All 2 questions:\n1 open, 2 closed.", True),  # the declaration may wrap
+        ("All 2 questions: 1 open,\n2 closed.", True),
+        ("All 2 questions:\n\n1 open, 2 closed.", False),  # nor across a blank line
+        ("All 2 questions: 2 closed\nand more text.", False),  # the end may not wrap into other words
+    ],
+)
+def test_the_form_starts_where_a_sentence_starts(declared, read):
+    from checks.counts import check_counts
+
+    found = [f.message for f in check_counts(Path("x.md"), _OQ_ROLE.format(declared=declared))]
+    assert found == (["2 closed questions but 1 closed QUES row"] if read else [])
+
+
+def test_the_form_at_the_start_of_the_text():
+    from checks.counts import check_counts
+
+    body = _OQ.split("---\n", 2)[2].format(rows="| QUES-A | a | decided: yes | c | no |\n| QUES-B | a | open, waiting | c | no |")
+    assert [f.message for f in check_counts(Path("x.md"), "All 2 questions: 2 open.\n" + body)] == ["2 open questions but 1 open QUES row"]
+
+
+def test_tracker_count_per_status_with_a_row_without_a_plain_status():
+    from checks.counts import check_counts
+
+    text = _OQ.format(rows="| QUES-A | a | decided: yes | c | no |\n| QUES-B | a | b | c | no |")
+    assert not check_counts(Path("x.md"), text + "\nall 2 questions: 2 closed.\n")
+    assert [f.message for f in check_counts(Path("x.md"), text + "\nAll 2 questions: 0 closed.\n")] == [
+        "0 closed questions but 1 closed QUES row and 1 without a status"
+    ]
 
 
 _LOG = """---
