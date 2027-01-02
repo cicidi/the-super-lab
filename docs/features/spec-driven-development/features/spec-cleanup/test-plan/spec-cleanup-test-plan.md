@@ -103,6 +103,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | TST-AQ | 不让联网时不问 GitHub | `offline:` 行在扫描前就有、扫描后才加、只在被扫描的那个工作目录里，或者用 `--tracker` 指定仓库：脚本都不调用 `gh`，写明原因，执行时拒绝；本地的 tracker 照常。真的 `ww` 自己可能会问 `gh`，这里用的是假的 | PRD-C、PRD-H | 通过 2026-12-28 |
 | TST-AR | tracker 是 GitHub，本地还留着工单 | 留下的工单引用的文件不在清单里；扫描后才被它引用的，执行时跳过；那个文件夹读不了或后来不见了，整份拒绝 | PRD-C、PRD-H | 通过 2026-12-28 |
 | TST-AS | 第二个工作目录写着另一个 tracker | 从哪一个扫描，两份清单都写“没有查 tracker”，执行时拒绝，文件还在；两边查到的一样，或者主工作目录的是 GitHub、它的是本地时，清单照常能用 | PRD-C、PRD-H | 通过 2026-12-28 |
+| TST-AT | 裁剪只替换原文件 | 已有的相邻文件原样保留。两次裁剪各用自己的临时文件。替换失败时原文件原样保留，且不留临时文件 | PRD-E | 通过 2027-01-02 |
 
 ### agent 的步骤和文字
 
@@ -140,7 +141,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | PRD-B | TST-A；TST-E |
 | PRD-C | TST-B；TST-C；TST-D；TST-F；TST-H；TST-X；TST-AA；TST-AB；TST-AG；TST-AN；TST-AO；TST-AP；TST-AQ；TST-AR；TST-AS |
 | PRD-D | TST-E；TST-I |
-| PRD-E | TST-O；TST-AD |
+| PRD-E | TST-O；TST-AD；TST-AT |
 | PRD-F | TST-P；TST-Y；TST-AD |
 | PRD-G | TST-G；TST-Q；TST-AF；TST-AI；TST-AL |
 | PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK；TST-AM；TST-AN；TST-AO；TST-AP；TST-AQ；TST-AR；TST-AS |
@@ -167,4 +168,5 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | 0.5.0 | 2026-12-28 | TST-AO、TST-AP 加上审查找到的情况；新增 TST-AQ：不让联网时不问 GitHub（the-super-lab #147） |
 | 0.6.0 | 2026-12-28 | 新增 TST-AR、TST-AS：留在本地的工单，写着另一个 tracker 的工作目录（the-super-lab #147） |
 | 0.6.1 | 2026-12-28 | TST-AS：两份清单都拒绝；改正什么时候清单照常能用（the-super-lab #147） |
-| 0.6.2 | 2027-01-02 | 记录锁竞争与系统加锁错误的模拟覆盖（#187） |
+| 0.7.0 | 2027-01-02 | 新增 TST-AT，覆盖相邻文件、并发和替换失败 |
+| 0.7.1 | 2027-01-02 | 记录锁竞争与系统加锁错误的模拟覆盖（#187） |

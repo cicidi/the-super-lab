@@ -81,7 +81,7 @@
 </tr>
 </tbody></table></div>
 <p>不到期限的文件，和整份被引用的文件，不进清单。 里面有受保护块（一行以 <code>&lt;!-- PROTECTED</code> 开头，document-standard 的 <a class="id-ref" href="../../document-standard/design/document-standard-design.html#DSGN-E">DSGN-E</a>）的文件也不进清单，不管哪一类：块里的内容只有人能动。网页目录里有一个这样的文件，整个目录都留。</p>
-<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 部分清理（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a>）。</strong> 只对超过 200 行的文本文件做（<a class="id-ref" href="#QUES-A">QUES-A</a>）；更短的文件只要有引用就整份保留。 留哪几节由 agent 提出，写进清单：这一行的建议是“保留第几行到第几行”。动手裁剪的是执行脚本，不是 agent；它和整份删除走同一套检查（确认、校验和、有效期、日志）。裁掉的内容同样找不回来。 引用带锚点或行号时，被指向的那几节算被引用。 引用只写了路径、没指明哪一节时，agent 去读引用它的那句话，判断它依据的是哪几节，把结果写进清单，由人确认。 清理一个文件的一部分时，在文件开头加一行，写明哪天清掉了哪些节，免得后来的人以为文件本来就这么短。</p>
+<p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> 部分清理（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a>）。</strong> 只对超过 200 行的文本文件做（<a class="id-ref" href="#QUES-A">QUES-A</a>）；更短的文件只要有引用就整份保留。 留哪几节由 agent 提出，写进清单：这一行的建议是“保留第几行到第几行”。动手裁剪的是执行脚本，不是 agent；它和整份删除走同一套检查（确认、校验和、有效期、日志）。裁掉的内容同样找不回来。 引用带锚点或行号时，被指向的那几节算被引用。 引用只写了路径、没指明哪一节时，agent 去读引用它的那句话，判断它依据的是哪几节，把结果写进清单，由人确认。 清理一个文件的一部分时，在文件开头加一行，写明哪天清掉了哪些节，免得后来的人以为文件本来就这么短。 每次裁剪在原文件的目录里独占创建一份临时文件，写完后只拿它替换原文件。写入或替换失败时，原文件和相邻文件保持原样，只清掉这次建的临时文件。</p>
 <p><strong id="DSGN-G"><a id="dsgn-g"></a><a class="id-ref" href="#DSGN-G">DSGN-G</a> 证据和结论（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a>）。</strong> 脚本分不出证据和结论，这一步由 agent 做。 对清单里每个文本文件，agent 读内容，找其中的结论和决定，再到同一个 feature 的 spec 文档里找有没有对应的条款。 找不到对应条款的，这个文件改归“先搬再清”一类，清单里写明是哪一条结论、建议搬到哪份文档。搬的动作走 spec-write，不由清理功能自己写 spec。 图片、导出的网页这类不是文本的文件不做这一步，只看有没有被引用。 agent 读完一个文本文件，在清单这一行的“内容已读”栏里写上结果（没有未进 spec 的结论，或者是哪一条）。这一栏空着的文本文件，执行脚本不删。</p>
 <p><strong id="DSGN-H"><a id="dsgn-h"></a><a class="id-ref" href="#DSGN-H">DSGN-H</a> 重复（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-G">PRD-G</a>）。</strong> 两个文件的校验和（对文件内容算出的一串固定长度的数，内容相同它就相同）相同，就是完全重复，不管它们多旧。这是 <a href="../prd/spec-cleanup-prd.html">PRD-B</a>“超过三个月才清”的一个例外：多出来的那份不含任何别处没有的内容。 保留哪一份，见 <a href="../prd/spec-cleanup-prd.html">PRD-G</a>。都没有引用时，先留已经提交、之后没有改过的那一份，因为没有提交的内容只在这台机器上。几份都有引用时都留着，也不进清单。 只是相近的文件（去掉空白之后相同，或者同名但内容不同），清单里单列一节给人看，不给删除建议。</p>
 <p><strong id="DSGN-I"><a id="dsgn-i"></a><a class="id-ref" href="#DSGN-I">DSGN-I</a> 清单（<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a>）。</strong> 清单是一份 markdown 文件，放在 <code>docs/state/spec-cleanup/&lt;日期&gt;-candidates.md</code>，只在本地。 清单开头写明：生成时间、这个工作目录的绝对路径、有没有查 tracker、读了多少个 issue。 每个候选一行：路径、大小、最后改动的日期、类别、为什么是候选、扫描时找到的引用（没有就写“无”）、这些引用的校验和（“引用校验”栏）、建议怎么处理、文件的校验和、“内容已读”栏、“确认”栏。 “重复”一类的行还写上要保留的那一份的路径和校验和。 用户在“确认”栏里写上确认，或者在对话里说确认哪几项，由 agent 照着代填，用户没说到的项不填。代填只是省了打字，它本身不能让任何文件被删：删除还要过 <a class="id-ref" href="#DSGN-J">DSGN-J</a> 的当场确认。 一份清单的有效期是 7 天（<a class="id-ref" href="#QUES-B">QUES-B</a>）。</p>
@@ -318,6 +318,11 @@
 <td>0.10.1</td>
 <td>2026-12-28</td>
 <td><a class="id-ref" href="#DSGN-D">DSGN-D</a>：一个工作目录的 tracker 没被读到，这次扫描的所有清单都不能用（the-super-lab #147）</td>
+</tr>
+<tr>
+<td>0.11.0</td>
+<td>2027-01-02</td>
+<td>明确部分裁剪的临时文件和失败处理</td>
 </tr>
 </tbody></table></div>
       </div>

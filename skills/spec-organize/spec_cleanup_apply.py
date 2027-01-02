@@ -180,10 +180,16 @@ def cut(root: Path, row: dict) -> None:
         at = last + 1
     note = f"> {datetime.now():%Y-%m-%d}：spec-cleanup 清掉了原来的第 {', '.join(gone)} 行，只留下被引用的部分。\n\n"
     body = "\n".join("".join(lines[a - 1:b]) for a, b in ranges)
-    part = path.with_name(path.name + ".spec-cleanup-part")
-    part.write_bytes((note + body).encode("utf-8"))
-    shutil.copymode(path, part)
-    os.replace(part, path)
+    out = tempfile.NamedTemporaryFile(dir=path.parent, prefix=".spec-cleanup-", delete=False)
+    part = Path(out.name)
+    try:
+        with out:
+            out.write((note + body).encode("utf-8"))
+        shutil.copymode(path, part)
+        os.replace(part, path)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
 
 
 def drop_empty(root: Path, rel: str) -> None:

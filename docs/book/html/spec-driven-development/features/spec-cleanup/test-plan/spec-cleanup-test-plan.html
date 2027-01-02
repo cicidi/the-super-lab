@@ -413,6 +413,13 @@
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-H">PRD-H</a></td>
 <td>通过 2026-12-28</td>
 </tr>
+<tr>
+<td id="TST-AT"><a id="tst-at"></a><a class="id-ref" href="#TST-AT">TST-AT</a></td>
+<td>裁剪只替换原文件</td>
+<td>已有的相邻文件原样保留。两次裁剪各用自己的临时文件。替换失败时原文件原样保留，且不留临时文件</td>
+<td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a></td>
+<td>通过 2027-01-02</td>
+</tr>
 </tbody></table></div>
 <h4 id="agent-的步骤和文字">agent 的步骤和文字</h4>
 <div class="table-wrap"><table><thead><tr>
@@ -505,7 +512,7 @@
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-E">PRD-E</a></td>
-<td><a class="id-ref" href="#TST-O">TST-O</a>；<a class="id-ref" href="#TST-AD">TST-AD</a></td>
+<td><a class="id-ref" href="#TST-O">TST-O</a>；<a class="id-ref" href="#TST-AD">TST-AD</a>；<a class="id-ref" href="#TST-AT">TST-AT</a></td>
 </tr>
 <tr>
 <td><a class="id-ref" href="../prd/spec-cleanup-prd.html#PRD-F">PRD-F</a></td>
@@ -613,7 +620,12 @@
 <td><a class="id-ref" href="#TST-AS">TST-AS</a>：两份清单都拒绝；改正什么时候清单照常能用（the-super-lab #147）</td>
 </tr>
 <tr>
-<td>0.6.2</td>
+<td>0.7.0</td>
+<td>2027-01-02</td>
+<td>新增 <a class="id-ref" href="#TST-AT">TST-AT</a>，覆盖相邻文件、并发和替换失败</td>
+</tr>
+<tr>
+<td>0.7.1</td>
 <td>2027-01-02</td>
 <td>记录锁竞争与系统加锁错误的模拟覆盖（#187）</td>
 </tr>

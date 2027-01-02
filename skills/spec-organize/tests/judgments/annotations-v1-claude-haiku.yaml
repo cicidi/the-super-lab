@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 0217b83eda140053
+corpus_sha: e5a30fb809fdc5dc
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,10 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Feature docs use letter ids throughout (ARD-EM, PRD-AJ, IMPL-BU, TST-BT);
-    numeric forms appear only in old-to-new tables, e.g. pipeline-design.md Further
-    Notes.
-  confidence: 0.6
+  evidence: spec-driven-development decision-history, PRD, design and test-plan use
+    letter ids (ARD-EM, PRD-AJ, IMPL-BU, TST-BT); no PRD-1, ARD-2 or 0001 ids seen.
+  confidence: 0.7
 - id: GOOD-B
   verdict: pass
   votes:
@@ -23,10 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Each parent PRD id (PRD-A..PRD-AJ, PRD-G deferred) is named in a design
-    clause, e.g. PRD-U in pipeline-design.md PIPE-D and PRD-AA in document-standard-design.md
-    DSGN-E.
-  confidence: 0.65
+  evidence: test-plan TST-O (test_tst_o_trace.py) passes; design files cite PRD-AA..AJ
+    in DSGN clauses, e.g. document-standard-design.md DSGN-E/H and SDD design DSGN-D.
+  confidence: 0.7
 - id: GOOD-C
   verdict: pass
   votes:
@@ -35,8 +33,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent feature directories prd/, design/, decision-history/, impl-plan/
-    and test-plan/ each hold committed entry files (e.g. spec-driven-development-test-plan.md).
+  evidence: docs/features/spec-driven-development/{prd,design,decision-history,impl-plan,test-plan}/
+    each hold a committed entry .md file (e.g. spec-driven-development-prd.md).
   confidence: 0.95
 - id: GOOD-D
   verdict: pass
@@ -46,10 +44,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: Committed feature docs such as spec-driven-development-decision-history.md,
-    spec-write-design.md and test-plan end with a Change Log; SPEC-STANDARD.md is
-    a supporting file.
-  confidence: 0.7
+  evidence: 'Last ## heading is Change Log in the SDD PRD, design, decision-history,
+    impl-plan and test-plan; SPEC-STANDARD.md is a supporting file with no Change
+    Log, which the standard allows.'
+  confidence: 0.6
 - id: GOOD-E
   verdict: pass
   votes:
@@ -58,8 +56,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has 子问题归属 table; owners are 人决定 / AI
-    查完人决定, evidence cites ARD-CK, ARD-T, ARD-BL, ARD-BN.
+  evidence: spec-driven-development-design.md has 子问题归属 table; owners 人决定 / AI 查完人决定
+    with evidence ARD-CK, ARD-T, ARD-BL, ARD-BN, ARD-CJ.
   confidence: 0.9
 - id: GOOD-F
   verdict: pass
@@ -69,9 +67,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name 盖
-    shed, 北京旅游, 数学题 and 股票 in their body.
-  confidence: 0.9
+  evidence: spec-write/SKILL.md 'Example Domains' names 盖 shed, 北京旅游, 数学题, 股票; spec-review/SKILL.md
+    'Examples' names the same four.
+  confidence: 0.95
 - id: BAD-B
   verdict: pass
   votes:
@@ -80,9 +78,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Longest committed docs are under cap once flowchart blocks are excluded:
-    impl-plan 898/1000, test-plan 786/800, skill-contracts 1190 total but mostly Mermaid
-    flowcharts.'
+  evidence: Line counts sit under caps (test-plan 786<800, impl-plan 898<1000, design
+    files under 1000); skill-contracts 1191 lines is mostly Mermaid flowcharts, exempt
+    by ARD-DH.
   confidence: 0.7
 - id: BAD-C
   verdict: pass
@@ -93,7 +91,7 @@ items:
   - pass
   - pass
   evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    as Contract authority and says the contract wins.
+    as Contract authority and says the contract wins on conflict.
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -103,6 +101,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log rows run newest
-    first (ARD-EM 2026-12-28 at top, ARD-I 2025-09-25 last).
+  evidence: spec-driven-development-decision-history.md Decision Log rows run ARD-EM
+    2026-12-28 down to ARD-A in date-descending order; no out-of-order date seen.
   confidence: 0.8
