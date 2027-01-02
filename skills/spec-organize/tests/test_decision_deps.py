@@ -96,7 +96,7 @@ def test_markdown_named_directory_does_not_interrupt_spec_checks(repo, with_word
     assert (after.returncode, after.stdout, after.stderr) == (before.returncode, before.stdout, before.stderr)
 
 
-@pytest.mark.parametrize("text", ["无效", "nonetheless", "not none", ""])
+@pytest.mark.parametrize("text", ["无效", "nonetheless", "not none.", "none..", ""])
 def test_invalid_dependency_text_is_reported(repo, text):
     _log(repo, [("ARD-A", f"**Depends on:** {text}")])
 
@@ -106,9 +106,16 @@ def test_invalid_dependency_text_is_reported(repo, text):
     )
 
 
-@pytest.mark.parametrize("text", ["无", "none", "  NONE  ", "[ARD-B](#ard-b)"])
-def test_valid_dependency_declaration_has_no_reminder(repo, text):
-    _log(repo, [("ARD-A", f"**Depends on:** {text}"), ("ARD-B", "**依赖：** 无")])
+@pytest.mark.parametrize("line", [
+    "**依赖：** 无",
+    "**依赖：** 无。",
+    "**Depends on:** none",
+    "**Depends on:** none.",
+    "**Depends on:**   NONE  ",
+    "**Depends on:** [ARD-B](#ard-b)",
+])
+def test_valid_dependency_declaration_has_no_reminder(repo, line):
+    _log(repo, [("ARD-A", line), ("ARD-B", "**依赖：** 无")])
 
     assert _messages(repo) == []
 

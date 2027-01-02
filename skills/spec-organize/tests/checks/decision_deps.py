@@ -100,7 +100,7 @@ def dependency_findings(now: dict[Key, Decision], before: dict[Key, Decision]) -
             if not one.struck and one.date >= LINE_FROM:
                 findings.append(Finding("decision_deps", one.path, f"{name} has no dependency line; write **Depends on:** with the decisions it rests on, or none", "nice"))
             continue
-        if not one.deps and one.deps_text.strip().casefold() not in {"无", "none"}:
+        if not one.deps and not re.fullmatch(r"(?:无|none)[。.]?", one.deps_text.strip(), re.IGNORECASE):
             findings.append(Finding("decision_deps", one.path, f"{name}: the dependency line names no decision and does not say none", "nice"))
         for dep in dict.fromkeys(one.deps):
             dependents.setdefault(dep, []).append(key)
