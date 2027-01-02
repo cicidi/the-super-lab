@@ -29,8 +29,10 @@ _ONE = r"(?:\[[^\]\n]*?QUES-[A-Z]+[^\]\n]*\]\([^)\s]*\)|QUES-[A-Z]+(?![A-Z-]))"
 _CITED = re.compile(rf"{_ONE}(?:\s*(?:[、,/和与到]|and|or)\s*{_ONE})*")
 _ID = re.compile(r"QUES-[A-Z]+")
 _LINK = re.compile(r"\[([^\]]*)\]\(([^)#]*)[^)]*\)")
+# Words that may stand between a question, or a status field, and its status word.
+_MODIFIERS = r"is|are|still|now|already|currently|仍|还|现在|目前|是"
 _AFTER = re.compile(
-    rf"[ \t）)（(：:]*(?:\d{{4}}-\d\d-\d\d\s*)?(?:(?:is|are|was|still|now|already|仍|还|现在|目前)\s*)*(?:({_OPEN_WORD})|{_CLOSED_WORD})", re.I)
+    rf"[ \t）)（(：:]*(?:\d{{4}}-\d\d-\d\d\s*)?(?:(?:was|{_MODIFIERS})\s*)*(?:({_OPEN_WORD})|{_CLOSED_WORD})", re.I)
 _OWNER = r"(?:[\w\0 -]{1,60}(?:的\s*|/))?"  # `other 的 `, `skill-factory design 的 `, `other/`
 _BEFORE = re.compile(
     rf"(?:({_OPEN_WORD})[^。；|\n]{{0,12}}?|{_CLOSED_WORD})(?:[（(]|[，,]\s*(?:见|see)\s*)(?:见|see)?\s*{_OWNER}$", re.I)
@@ -41,6 +43,11 @@ _THEN = re.compile(r"[ \t]*(?:之?前|之?后|以[前后]|才|时|的时候|的�
 _ENDS = re.compile(r"\s*(?:[）)。；;，,、|]|$)", re.M)  # `已定（QUES-A 除外）` says nothing about QUES-A
 _NAMED = re.compile(r"([A-Za-z\0][A-Za-z0-9_\0 -]*?)\s*(?:的\s*|/)$")
 _FIELD = re.compile(r"^[ \t]*(?:\*\*)?(?:status|状态)[ \t]*(?:\*\*)?[ \t]*[:：.。](?P<value>.*)", re.I | re.M)
+# A field value gives its status by how it begins: before the first status word only dates, marks,
+# light punctuation, an emoji and `_MODIFIERS`; a negation (`not`, 不, 未解决) gives no status.
+_VALUE = re.compile(
+    r"(?:\d{4}-\d\d-\d\d|[\s*`~,:：，、()（）\[\]【】\-\u2600-\u27bf\ufe0f\U0001f000-\U0001faff]"
+    rf"|(?:{_MODIFIERS})(?![a-z]))*(?:({_OPEN_WORD})|{_CLOSED_WORD})", re.I)
 _TYPES = {"prd", "design", "impl-plan", "test-plan", "decision-history", "how-to", "synthesis"}
 
 
@@ -57,7 +64,8 @@ def _tracker_status(raw: str, ident: str) -> str | None:
         return None
     field = _FIELD.search(entry[0])  # `Status: closed.`: when the entry has one, only how its value begins decides
     if field:
-        return "closed" if _CLOSED_ANSWER.match(field["value"]) else "open" if _OPEN_ANSWER.match(field["value"]) else None
+        said = _VALUE.match(field["value"].replace("_", " "))  # `_resolved_`: \b needs no `_` before the word
+        return None if not said else "open" if said[1] else "closed"
     return "open" if _OPEN.search(entry[0]) else "closed" if _CLOSED.search(entry[0]) else None
 
 

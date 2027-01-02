@@ -672,6 +672,60 @@ def test_tracker_status_of_an_entry_ends_at_the_next_heading():
     assert _tracker_status("### QUES-A\n\n```\n# example\n```\n\nStatus: closed.\n", "QUES-A") == "closed"
 
 
+# What a reader gives as the status of `Status: <value>` (#165 review, point 14).
+_FIELD_VALUES = [
+    ("closed.", "closed"),
+    ("open", "open"),
+    ("still open.", "open"),
+    ("2026-12-01 **open**.", "open"),
+    ("**closed**", "closed"),
+    ("_resolved_", "closed"),
+    ("`closed`", "closed"),
+    ("✅ closed", "closed"),
+    ("- closed", "closed"),
+    ("(still) open", "open"),
+    ("currently open", "open"),
+    ("is open", "open"),
+    ("already answered", "closed"),
+    ("now closed, was open", "closed"),  # a remark behind the first status word changes nothing
+    ("closed (was open).", "closed"),
+    ("not closed", None),  # a negation gives no status
+    ("no longer open", None),
+    ("not yet decided", None),
+    ("已决", "closed"),
+    ("仍未决", "open"),
+    ("还没定", "open"),
+    ("目前是已决", "closed"),
+    ("现在：已解决", "closed"),
+    ("2026-12-01 已决（原来未决）", "closed"),
+    ("未定", "open"),
+    ("没定", "open"),
+    ("不是已决", None),
+    ("未解决", None),
+    ("未关闭", None),
+]
+
+
+@pytest.mark.parametrize("value, status", _FIELD_VALUES)
+def test_tracker_status_of_a_field_value(value, status):
+    from checks.resolved_refs import _tracker_status
+
+    assert _tracker_status(f"### QUES-A\n\n**Question.** Can we open the gate?\n\nStatus: {value}\n", "QUES-A") == status
+
+
+@pytest.mark.parametrize("value", ["still open.", "2026-12-01 **open**.", "仍未决"])
+def test_an_open_field_value_reaches_both_callers(tmp_path, value):
+    from checks.counts import check_counts
+    from checks.resolved_refs import check_resolved_refs
+
+    wrong = _OQ_ROLE.format(declared="All 2 questions: 2 closed.").replace("Status: open.", f"Status: {value}")
+    assert [f.message for f in check_counts(Path("x.md"), wrong)] == ["2 closed questions but 1 closed QUES row"]
+    (tmp_path / "tracker.md").write_text(f"### QUES-A\n\nStatus: {value}\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text("[QUES-A](tracker.md) 已决。\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is closed here and open in the tracker"]
+
+
 @pytest.mark.parametrize(
     "entry, status",
     [
