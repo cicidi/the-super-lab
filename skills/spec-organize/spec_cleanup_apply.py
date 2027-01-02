@@ -338,12 +338,14 @@ def empty_trash(root: Path, dry: bool) -> None:
 def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
     """scan.git for a dry run: git reads a copy of the checkout's index, because reading the real one can change it.
     `git diff` notes new file times in it, and a split index gets a new time on its shared part each time it is read."""
+    if args[0] == "diff":  # no look into submodules, whatever their own settings say: no candidate lies in one
+        args = ("diff", "--ignore-submodules=dirty", *args[1:])
     index, own, common = (cwd / git(cwd, "rev-parse", *what).removesuffix("\n") for what in
                           (("--git-path", "index"), ("--absolute-git-dir",), ("--path-format=absolute", "--git-common-dir")))
     with tempfile.TemporaryDirectory() as folder:
-        # No optional locks, and no look into submodules: no candidate lies in one. An index that is to be split stays whole here.
+        # No optional locks, and an index that is to be split stays whole here.
         env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0"}
-        call = ["git", "-C", str(cwd), "-c", "core.splitIndex=false", "-c", "diff.ignoreSubmodules=dirty"]
+        call = ["git", "-C", str(cwd), "-c", "core.splitIndex=false"]
         if index.exists():
             shutil.copy2(index, f"{folder}/index")  # with its time, by which git knows what it has to compare again
         if parts := list(own.glob("sharedindex.*")):  # join them, in a git folder made for it; all else is asked in the real one

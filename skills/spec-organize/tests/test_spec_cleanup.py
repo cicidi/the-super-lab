@@ -986,22 +986,24 @@ def test_a_dry_run_leaves_every_file_and_folder_alone(repo, with_list, state):
 
 
 @pytest.mark.parametrize("with_list", [False, True])
-@pytest.mark.parametrize("index", ["whole", "to be split", "split", "none", "named from outside"])
+@pytest.mark.parametrize("index", ["whole", "to be split", "split", "split .gitmodules", "split .git/config", "none", "named from outside"])
 def test_a_dry_run_leaves_the_index_of_git_alone(repo, index, with_list):
     target, side, sub, env = outside(repo), repo.parent / "side", repo / "sub", {}
     git(repo, "-c", "protocol.file.allow=always", "submodule", "--quiet", "add", str(repo), "sub")
-    git(repo, "commit", "-qm", "sub")
+    if index.startswith("split ."):  # this setting asks git to look into the submodule
+        git(repo, "config", "-f", str(repo / index.split()[1]), "submodule.sub.ignore", "none")
+    git(repo, "commit", "-qam", "sub")
     for checkout in (repo, side, sub):
         if index == "to be split":
             git(checkout, "config", "core.splitIndex", "true")  # the next write would split it
-        if index == "split":
+        if index.startswith("split"):
             git(checkout, "update-index", "--split-index")
         os.utime(checkout / "other.txt", (1, 1))  # git diff wants to note the new time in the index
     if index == "none":
         (repo / ".git/index").unlink()
     if index == "named from outside":
         env["GIT_INDEX_FILE"] = str(shutil.copy2(repo / ".git/index", repo.parent / "index"))
-    assert len(list((repo / ".git").rglob("sharedindex.*"))) == (3 if index == "split" else 0)
+    assert len(list((repo / ".git").rglob("sharedindex.*"))) == (3 if index.startswith("split") else 0)
     before = tree(repo.parent)
     out = apply(repo, target if with_list else None, flags=["--repo", str(repo), "--dry-run"], env=env)
     assert ("将要处理 1 项" in out) == with_list and "Traceback" not in out, out
