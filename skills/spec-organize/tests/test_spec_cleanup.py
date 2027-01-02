@@ -748,6 +748,37 @@ def test_an_issues_file_asks_no_tracker(repo):
     assert not (repo.parent / "home/asked").exists()
 
 
+@pytest.mark.parametrize(("content", "reason"), [
+    (None, "No such file or directory"),
+    (b"{", "Expecting property name"),
+    (b"\xff", "invalid start byte"),
+])
+def test_unavailable_issue_fixture_keeps_cleanup_read_only(repo, content, reason):
+    fixture = repo.parent / "issues.json"
+    fixture.write_text("[]", encoding="utf-8")
+    target = scan(repo)
+    assert "读了 0 个没有关闭的 issue、0 条评论" in target.read_text(encoding="utf-8")
+    confirm(target, "raw/a.md")
+
+    if content is None:
+        fixture.unlink()
+    else:
+        fixture.write_bytes(content)
+    env = {**os.environ, **machine(repo, OPTION), "LC_ALL": "C"}
+    rerun = subprocess.run(
+        [sys.executable, str(SCAN), str(repo), "--issues", str(fixture)],
+        capture_output=True, encoding="utf-8", env=env, check=True,
+    )
+    assert str(fixture) in rerun.stderr and reason in rerun.stderr
+    assert "Traceback" not in rerun.stderr
+    latest = target.with_name(target.name.replace("-candidates.md", "-2-candidates.md"))
+    assert "- tracker：没有查 tracker" in latest.read_text(encoding="utf-8")
+    said = apply(repo, target, 1, env=env)
+    assert "现在查不到 tracker" in said and reason in said
+    assert "Traceback" not in said and here(repo, "raw/a.md")
+    assert not (repo.parent / "home/asked").exists()
+
+
 def test_the_reason_is_said_when_github_gives_no_issues(repo):
     env = machine(repo, OPTION, issues="not json")
     target, said = scan_alone(repo, env)
