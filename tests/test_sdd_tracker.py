@@ -158,6 +158,27 @@ def test_nested_claude_sessions_do_not_share_the_inherited_codex_claim(world, ru
     assert len(world.said(ticket)) == 1
 
 
+@pytest.mark.parametrize("resume_inside_claude", [False, True], ids=["leave-claude", "enter-claude"])
+def test_resumed_codex_in_a_different_claude_environment_cannot_take_an_active_claim(
+    world, run, monkeypatch, resume_inside_claude,
+):
+    monkeypatch.setenv("CODEX_THREAD_ID", "resumed-codex")
+    if resume_inside_claude:
+        monkeypatch.delenv("CLAUDE_CODE_SESSION_ID")
+    ticket = world.issue("claimed before changing the surrounding Claude session")
+    assert run("claim", ticket)[0] == 0
+    original = world.said(ticket)
+
+    if resume_inside_claude:
+        monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "outer-claude")
+    else:
+        monkeypatch.delenv("CLAUDE_CODE_SESSION_ID")
+    code, said = run("claim", ticket)
+    assert code == 1 and "held by another session" in said
+    assert run("done", ticket, "--no-commit", "work finished")[0] == 1
+    assert world.issues()[ticket]["state"] == "OPEN" and world.said(ticket) == original
+
+
 def test_claim_refuses_the_main_issue(world, run):
     for n in (world.issue("[demo] feature"), world.issue("the map", "wayfinder:map")):
         code, said = run("claim", n)
@@ -521,6 +542,21 @@ def test_a_local_claim_of_another_session(world, run):
     assert file.read_text().count("Claimed-by:") == 1
     file.write_text(text.format(ago(25)))
     assert run("claim", "TICKET-01")[0] == 0
+
+
+def test_local_legacy_handoff_matches_the_single_saved_claim(world, run):
+    world.use_local()
+    file = world.local / "issues/TICKET-01.md"
+    file.parent.mkdir(parents=True)
+    file.write_text(
+        f"# [demo] x\n\nStatus: claimed\nClaimed-by: other @ tree {ago(3)}\nParent: _feature\n\nx\n"
+        f"\nhanded-off: other @ tree {ago(4)} — see map\n"
+    )
+    assert run("claim", "TICKET-01")[0] == 1
+    with file.open("a") as stream:
+        stream.write(f"\nhanded-off: other @ tree {ago(2)} — see map\n")
+    assert run("claim", "TICKET-01")[0] == 0
+    assert file.read_text().count("Claimed-by:") == 1
 
 
 def test_two_local_claims_cannot_both_succeed(world, monkeypatch):
