@@ -15,7 +15,9 @@ _ALL = re.compile(r"all\s+(\d+)\s+questions", re.I)
 _ROW = re.compile(r"^###\s+QUES-[A-Z]+\b", re.M)
 _OPEN = r"open|unresolved|undecided|未决|未定|待定"
 _STATUS = re.compile(
-    rf"(?<![\w-])(\d+)\s*个?\s*(?:questions?\s+)?(?:(?:are|is|still)\s+)*(?:({_OPEN})|closed|resolved|settled|decided|answered|已决|已定|已解决|已回答|已关闭)(?![a-z])",
+    rf"(?<![\w-])(\d+)\s*个?\s*(?:questions?\s+)?(?:(?:are|is|still)\s+)*(?:({_OPEN})|closed|resolved|settled|decided|answered|已决|已定|已解决|已回答|已关闭)"
+    # `3 open issues`, `3 个未决工单` count something else: only `questions` / 问题 or `and` / `or` may follow.
+    r"(?![a-z])(?![ \t]*(?!questions?\b|问题|and\b|or\b)[^\W\d_])",
     re.I,
 )
 

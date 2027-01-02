@@ -516,6 +516,16 @@ Status: open.
         ("all 2 questions: 1 open, 1 closed.", []),
         ("all 2 questions: 1 个未决, 1 个已决.", []),
         ("all 2 questions.", []),  # no count per status: nothing to compare
+        # another noun after the status word counts something else, not questions (#165 review)
+        ("We checked all 2 questions. There are 3 open issues.", []),
+        ("all 2 questions. 2 closed tickets remain.", []),
+        ("all 2 questions: 3 个未决工单.", []),
+        ("all 2 questions are open, and 5 open pull requests wait.", ["2 open questions but 1 open QUES row"]),
+        # a later sentence of the same paragraph, `questions` after the word, `and` between counts
+        ("We checked all 2 questions. 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
+        ("all 2 questions: 2 open questions.", ["2 open questions but 1 open QUES row"]),
+        ("all 2 questions: 1 open and 1 closed.", []),
+        ("all 2 questions: 2 个未决问题.", ["2 open questions but 1 open QUES row"]),
     ],
 )
 def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
@@ -535,6 +545,7 @@ def test_tracker_count_per_status_in_a_table_is_compared_with_the_answers():
     assert [f.message for f in check_counts(Path("x.md"), text + "\nall 2 questions: 2 open.\n")] == [
         "2 open questions but 1 open QUES row"
     ]
+    assert not check_counts(Path("x.md"), text + "\nWe checked all 2 questions. There are 3 open issues.\n")
 
 
 def test_tracker_count_per_status_is_not_checked_when_a_row_has_no_plain_status():
