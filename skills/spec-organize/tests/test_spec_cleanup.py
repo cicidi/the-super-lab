@@ -1009,6 +1009,23 @@ def test_a_dry_run_leaves_the_index_of_git_alone(repo, index, with_list):
     assert {k for k in before.keys() | after.keys() if before.get(k) != after.get(k)} == set()  # the linked checkout and the submodule too
 
 
+@pytest.mark.parametrize("settings", ["", "options:\n  tracker_repo: mine/tracker\n"])
+def test_every_git_call_of_a_dry_run_gets_a_copy_of_the_index(repo, settings):
+    env, calls = machine(repo, settings), repo.parent / "calls"
+    target, _ = scan_alone(repo, env)
+    confirm(target, "raw/a.md")
+    wrapper = repo.parent / "bin/git"  # notes the index and the words of each call, then is git
+    wrapper.write_text(f'#!/bin/sh\necho "${{GIT_INDEX_FILE:-real}} $*" >> "{calls}"\nexec "{shutil.which("git")}" "$@"\n', encoding="utf-8")
+    wrapper.chmod(0o755)
+    run = subprocess.run([sys.executable, str(APPLY), str(target), "--dry-run"], capture_output=True, text=True, env={**os.environ, **env})
+    assert "将要处理 1 项" in run.stdout, run.stderr
+    noted = calls.read_text(encoding="utf-8").splitlines()
+    real = [line for line in noted if line.startswith(("real ", str(repo)))]
+    assert [line for line in real if not re.match(r"real (-C \S+ )?(rev-parse|remote get-url) ", line)] == []  # these two read no index
+    for command in ("check-ignore", "ls-files", "diff", "log", "worktree"):
+        assert any(f" {command} " in line for line in noted), noted
+
+
 def test_a_dry_run_follows_the_settings_for_this_git_folder(repo):
     target, home = outside(repo), repo.parent
     put(repo, ".gitignore", "raw/\n")
