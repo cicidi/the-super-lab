@@ -606,7 +606,8 @@ class Refs:
         def named(rel: str) -> set[str]:
             if rel not in used_by:
                 used_by[rel], folder = set(), norm(str(PurePosixPath(rel).parent))
-                for low in map(norm, self._spellings(read_text(co.files[rel]) or "")):
+                spellings = (spelling for text in readings(co.files[rel]) for spelling in self._spellings(text))
+                for low in map(norm, spellings):
                     for name, group in assets.items():
                         for at, end in self._hits(low, name, file=True) if name in low else ():
                             to = os.path.normpath(os.path.join(folder, self._token(low, at, end)))

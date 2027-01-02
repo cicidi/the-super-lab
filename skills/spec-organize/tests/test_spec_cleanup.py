@@ -350,6 +350,17 @@ def test_scan_finds_ascii_path_in_bomless_utf16(repo, code):
     assert "raw/evidence.md" not in rows(scan(repo))
 
 
+@pytest.mark.parametrize("code", ["utf-16-le", "utf-16-be"])
+def test_scan_keeps_stylesheet_used_by_bomless_utf16_page(repo, code):
+    put(repo, f"{F}/raw/style.css", "p {}\n")
+    put(repo, f"{F}/raw/independent.css", "div {}\n")
+    put(repo, f"{F}/raw/page.html", "<link href=style.css>".encode(code))
+
+    listed = rows(scan(repo))
+    assert "raw/style.css" not in listed
+    assert listed["raw/independent.css"]["类别"] == "整份可删"
+
+
 def test_a_damaged_byte_hides_nothing(repo):
     put(repo, f"{F}/raw/笔记.md", "x\n")
     for bad in range(1, 5):
