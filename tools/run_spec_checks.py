@@ -174,7 +174,7 @@ def main() -> None:
             findings.extend(check_research_feature(feature))
     for path in [target] if target.is_file() else sorted(target.rglob("*.md")):
         inside = _inside(path)
-        if path.name.startswith("._") or "raw" in inside or ".scratch" in inside:
+        if path.name.startswith("._") or "raw" in inside or ".scratch" in inside or not path.is_file():
             continue
         if path.resolve() in EXEMPT:
             continue

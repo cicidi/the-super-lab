@@ -242,7 +242,6 @@ def test_a_citation_of_any_of_two_homes_leads_home(tmp_path):
 
 
 @pytest.mark.parametrize("text", [
-    'Write `<a id="ref-kqt"></a>` above it.\n\nSee [REF-KQT](#ref-kqt).\n',  # the only anchor is an example
     "## Ref kqt\n\nSee [REF-KQT](#ref-kqt).\n",  # a heading has that fragment
     "See [REF-KQT](https://example.com/rules#ref-kqt).\n",
     "See [REF-KQT](../raw/notes.md#ref-kqt).\n",
@@ -262,6 +261,13 @@ def test_a_citation_that_opens_without_a_home_is_reported(tmp_path, text):
 def test_a_citation_that_does_not_open_is_reported_by_anchors_only(tmp_path, target, says):
     root = _tree(tmp_path, {HOME_FILE: "# Design\n", USER_FILE: f"See [REF-KQT]({target}).\n"})
     assert [f.message for f in check_anchors(root / USER_FILE)] == [says]
+    assert _found(root) == []
+
+
+def test_a_citation_to_an_anchor_example_is_reported_by_anchors_only(tmp_path):
+    text = 'Write `<a id="ref-kqt"></a>` above it.\n\nSee [REF-KQT](#ref-kqt).\n'
+    root = _tree(tmp_path, {USER_FILE: text, "user/raw/notes.md": HOME})
+    assert [f.message for f in check_anchors(root / USER_FILE)] == ["dead anchor: ref-kqt"]
     assert _found(root) == []
 
 

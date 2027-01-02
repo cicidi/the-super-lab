@@ -26,7 +26,7 @@ def _md_files(root: Path) -> list[Path]:
     return [
         p
         for p in sorted(root.rglob("*.md"))
-        if not p.name.startswith("._") and "raw" not in p.relative_to(root).parts
+        if not p.name.startswith("._") and "raw" not in p.relative_to(root).parts and p.is_file()
     ]
 
 
