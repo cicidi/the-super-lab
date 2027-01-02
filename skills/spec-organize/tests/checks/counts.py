@@ -15,8 +15,8 @@ sentence, the closing bracket or the end of the block; the form may wrap, but no
 block. A `?` there, or right after it, makes it a question that declares nothing. Counts of one
 status are added. Code fences are left out. Any other sentence, and every later one, gives no
 count. A status is what the tracker plainly says (`resolved_refs`); a row that says neither may be
-either, so only a count that no reading of it makes true is reported, and open and closed together
-may not pass the rows.
+either, so only a count that no reading of it makes true is reported. Declaring both statuses requires their sum
+to match the row count.
 """
 
 from __future__ import annotations
@@ -94,7 +94,7 @@ def check_counts(path: Path, text: str | None = None) -> list[Finding]:
             if not known <= n <= known + unknown:
                 findings.append(Finding(
                     "counts", str(path), f"{n} {status} questions but {known} {status} QUES row{'s' if known != 1 else ''}{without}", level="nice"))
-        if len(findings) == found and len(said) == 2 and sum(said.values()) > rows:  # the unknown row counted twice
+        if len(findings) == found and len(said) == 2 and sum(said.values()) != rows:
             findings.append(Finding(
                 "counts", str(path), f"{said['open']} open and {said['closed']} closed questions but {rows} QUES rows", level="nice"))
     return findings

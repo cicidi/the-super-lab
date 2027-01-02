@@ -151,7 +151,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 `counts` 把每个「all N questions」里的数和 QUES 的行数相比（SDD 的 ARD-BB）。
 按状态的数量只从一种固定写法里读：一句话以 `All N questions:` 开头，后面只有数和状态词，如 `All 2 questions: 1 open, 1 closed.`；或者是 `All 2 questions are open.`。
 别的句子、这句后面的句子和问句都不读。
-没有状态的行可能是任一种，所以只报怎么算都对不上的数。
+没有状态的行可能是任一种，所以只报怎么算都对不上的数。同一句同时声明两种状态时，两者合计必须等于问题的行数。
 
 `marks` 检查 impl-plan 里任务的状态一行和 test-plan 里用例的结果（PRD-V）。它只查已经写了的标记，没写标记的旧任务和旧用例不报。
 
@@ -337,3 +337,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.17.0 | 2026-12-28 | DSGN-D：划掉的决定没有写被哪条取代时，decision_log 报问题。SDD 的 TST-F 里模型划掉过仍有效的决定 |
 | 0.17.1 | 2026-12-28 | DSGN-E：研究类的规则写在 `SPEC-STANDARD.md` 里，也进 MUST 清单；`registry_provenance` 只放过 Sub-problem ownership 一节（SDD 的 IMPL-BP） |
 | 0.18.0 | 2027-01-02 | DSGN-D：问题一节的状态怎样读；表格里两样都不是的答案没有状态；counts 按状态比数量，只读固定写法（#158） |
+| 0.19.0 | 2027-01-02 | DSGN-D：同时声明 open 和 closed 时，两项合计须等于问题行数（#188） |
