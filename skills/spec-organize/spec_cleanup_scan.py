@@ -168,12 +168,12 @@ class Checkout:
         if self._committed is None:
             self._committed, when = {}, 0
             wanted = [r for r in self.files if r in self.tracked]
-            for line in git(self.root, "log", "--no-show-signature", "--format=%x01%ct", "--name-only", "-z", "--", *wanted).split("\0"):
-                for piece in line.split("\n"):
-                    if piece.startswith("\x01"):
-                        when = int(piece[1:])
-                    elif piece:
-                        self._committed.setdefault(piece, when)
+            for field in git(self.root, "log", "--no-show-signature", "--format=%x01%ct", "--name-only", "-z", "--", *wanted).split("\0"):
+                if field.startswith("\x01"):
+                    when = int(field[1:])
+                elif field:
+                    # Git prefixes the first path after the timestamp with a newline.
+                    self._committed.setdefault(field.removeprefix("\n"), when)
         return float(self._committed.get(rel, self.files[rel].stat().st_mtime))
 
     def site_of(self, rel: str) -> str | None:
