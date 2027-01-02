@@ -96,6 +96,23 @@ def test_markdown_named_directory_does_not_interrupt_spec_checks(repo, with_word
     assert (after.returncode, after.stdout, after.stderr) == (before.returncode, before.stdout, before.stderr)
 
 
+@pytest.mark.parametrize("text", ["无效", "nonetheless", "not none", ""])
+def test_invalid_dependency_text_is_reported(repo, text):
+    _log(repo, [("ARD-A", f"**Depends on:** {text}")])
+
+    (message,) = _messages(repo)
+    assert message == (
+        "demo/ARD-A (title ARD-A): the dependency line names no decision and does not say none"
+    )
+
+
+@pytest.mark.parametrize("text", ["无", "none", "  NONE  ", "[ARD-B](#ard-b)"])
+def test_valid_dependency_declaration_has_no_reminder(repo, text):
+    _log(repo, [("ARD-A", f"**Depends on:** {text}"), ("ARD-B", "**依赖：** 无")])
+
+    assert _messages(repo) == []
+
+
 def test_a_struck_decision_names_direct_and_indirect_dependents(repo):
     _log(repo, [("ARD-D", "**依赖：** 无"), C, B, (*A, "2026-12-27", "ARD-D")])
     direct, indirect = _messages(repo)
