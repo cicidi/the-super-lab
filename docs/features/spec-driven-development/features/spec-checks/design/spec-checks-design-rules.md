@@ -143,6 +143,15 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 `resolved_refs` 核对正文里紧挨着问题编号写的「未决」或「已定」，和问题清单说的是不是一样（SDD 的 ARD-BC）。
 它认三种写法：`QUES-A 已定`、`还没定（QUES-A）`、`还没有定，见 design 的 QUES-A`，英文同理。
 换一种说法的矛盾它查不出来。
+问题清单里 `### QUES-X` 一节的状态，看它的 Status 一行，没有就看答案一行（Answer、Answer so far、答案）。
+这一行以 decided、已定这类已决的词开头才算已决，前面可以有日期、记号和 still、目前 这类词；其余都算未决。
+两行都没有时看整节，但问题本身的文字不算。
+表格形式的清单看编号和「Answer so far」一格：编号划掉或答案以已决的词开头算已决，答案以未决的词开头或写着「留着：」算未决，都不是时这一行没有状态。
+
+`counts` 把每个「all N questions」里的数和 QUES 的行数相比（SDD 的 ARD-BB）。
+按状态的数量只从一种固定写法里读：一句话以 `All N questions:` 开头，后面只有数和状态词，如 `All 2 questions: 1 open, 1 closed.`；或者是 `All 2 questions are open.`。
+别的句子、这句后面的句子和问句都不读。
+没有状态的行可能是任一种，所以只报怎么算都对不上的数。
 
 `marks` 检查 impl-plan 里任务的状态一行和 test-plan 里用例的结果（PRD-V）。它只查已经写了的标记，没写标记的旧任务和旧用例不报。
 
@@ -327,3 +336,4 @@ SDD 的 test-plan 里的 TST-G 要的比这个工具做的多：它还要拿 spe
 | 0.16.1 | 2026-12-28 | 改掉读起来别扭或指代不清的句子，意思没有变 |
 | 0.17.0 | 2026-12-28 | DSGN-D：划掉的决定没有写被哪条取代时，decision_log 报问题。SDD 的 TST-F 里模型划掉过仍有效的决定 |
 | 0.17.1 | 2026-12-28 | DSGN-E：研究类的规则写在 `SPEC-STANDARD.md` 里，也进 MUST 清单；`registry_provenance` 只放过 Sub-problem ownership 一节（SDD 的 IMPL-BP） |
+| 0.18.0 | 2027-01-02 | DSGN-D：问题一节的状态怎样读；表格里两样都不是的答案没有状态；counts 按状态比数量，只读固定写法（#158） |
