@@ -487,6 +487,63 @@ def test_tracker_count_in_prose_is_compared_with_the_table_rows():
     assert check_counts(Path("x.md"), text + "\nall 3 questions are open.\n")
 
 
+_OQ_ROLE = """---
+feature: demo
+type: design
+role: open-questions
+---
+
+## Open Questions
+
+{declared}
+
+### QUES-A
+
+Status: closed.
+
+### QUES-B
+
+Status: open.
+"""
+
+
+@pytest.mark.parametrize(
+    "declared, found",
+    [
+        ("all 2 questions: 2 closed.", ["2 closed questions but 1 closed QUES row"]),  # total right, one status wrong
+        ("all 2 questions are open.", ["2 open questions but 1 open QUES row"]),
+        ("all 3 questions: 1 open, 1 closed.", ["all 3 questions but 2 QUES rows"]),  # total wrong
+        ("all 2 questions: 1 open, 1 closed.", []),
+        ("all 2 questions: 1 个未决, 1 个已决.", []),
+        ("all 2 questions.", []),  # no count per status: nothing to compare
+    ],
+)
+def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
+    """ARD-BB: the count per status is checked like the total, at the same `nice` level (#158)."""
+    from checks.counts import check_counts
+
+    findings = check_counts(Path("x.md"), _OQ_ROLE.format(declared=declared))
+    assert [f.message for f in findings] == found
+    assert all(f.level == "nice" for f in findings)
+
+
+def test_tracker_count_per_status_in_a_table_is_compared_with_the_answers():
+    from checks.counts import check_counts
+
+    text = _OQ.format(rows="| QUES-A | a | decided: yes | c | no |\n| QUES-B | a | open, waiting on Ada | c | no |")
+    assert not check_counts(Path("x.md"), text + "\nall 2 questions: 1 open, 1 decided.\n")
+    assert [f.message for f in check_counts(Path("x.md"), text + "\nall 2 questions: 2 open.\n")] == [
+        "2 open questions but 1 open QUES row"
+    ]
+
+
+def test_tracker_count_per_status_is_not_checked_when_a_row_has_no_plain_status():
+    from checks.counts import check_counts
+
+    text = _OQ.format(rows="| QUES-A | a | decided: yes | c | no |\n| QUES-B | a | b | c | no |")
+    assert not check_counts(Path("x.md"), text + "\nall 2 questions: 2 closed.\n")
+
+
 _LOG = """---
 feature: demo
 type: decision-history
