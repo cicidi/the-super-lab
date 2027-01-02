@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: a5e3e3827906f98e
+corpus_sha: 7d81a886545ee1b2
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Ids use letter prefixes throughout (e.g. PRD-A, ARD-EM, IMPL-BU). Numeric
-    forms (PRD-2, IMPL-1, QUES-1) appear only as forbidden examples in SPEC-STANDARD.md.
-  confidence: 0.75
+  evidence: 'must_registry/spec-driven-development-design.md and IDs section: letter
+    prefixes enforced; ids.py rejects numeric ids (SPEC-STANDARD IDs)'
+  confidence: 0.8
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,9 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent PRD ids are cited in design docs (e.g. PRD-C in parent design DSGN-A,
-    PRD-AH in document-standard design DSGN-H). Only PRD-G is deferred, as allowed.
-  confidence: 0.6
+  evidence: spec-driven-development-design-fig; test_tst_o_trace.py checks PRD ids
+    cited in DSGN/PIPE clauses; deferred PRD-G exempt
+  confidence: 0.8
 - id: GOOD-C
   verdict: pass
   votes:
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
-    impl-plan/ and test-plan/, each with a committed entry .md.
-  confidence: 0.95
+  evidence: docs/features/spec-driven-development contains prd/, design/, decision-history/,
+    impl-plan/, test-plan/ with entries; parent_complete check
+  confidence: 0.85
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,8 +44,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: Every committed feature doc shown ends with a '## Change Log' section,
-    e.g. spec-cleanup-design.md, research-standard-design.md, spec-driven-development-test-plan.md.
+  evidence: spec-driven-development-decision-history.md ends with Change Log; the
+    other committed feature documents reviewed also end with Change Log
   confidence: 0.7
 - id: GOOD-E
   verdict: pass
@@ -55,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has a 子问题归属 table; owners are from the
-    allowed set and evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN.
-  confidence: 0.85
+  evidence: 'spec-driven-development-design.md 子问题归属 table: owners from the allowed
+    set, evidence cites ARD-/raw paths; test_tst_p_ownership.py'
+  confidence: 0.8
 - id: GOOD-F
   verdict: pass
   votes:
@@ -66,21 +66,20 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
-    shed, 北京旅游, 数学题 and 股票 in their bodies.
-  confidence: 0.9
+  evidence: spec-write/SKILL.md and spec-review/SKILL.md both name shed, 北京旅游, 数学题,
+    股票 (test_skill_examples.py)
+  confidence: 0.85
 - id: BAD-B
   verdict: pass
   votes:
+  - fail
   - pass
   - pass
   - pass
   - pass
-  - pass
-  evidence: Line counts are under caps (e.g. skill-contracts design 1190 lines but
-    mostly Mermaid flowcharts, uncounted; test-plan 786 < 800). No over-cap document
-    found.
-  confidence: 0.6
+  evidence: spec-driven-development-design-skill-contracts.md is 1190 lines (design
+    cap 1000); counted_lines excludes only flowchart blocks, so the cap is exceeded
+  confidence: 0.7
 - id: BAD-C
   verdict: pass
   votes:
@@ -89,17 +88,27 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    as 'Contract authority' and states the contract wins on conflict.
-  confidence: 0.9
+  evidence: spec-review/SKILL.md cites the contract path docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    and says the contract wins
+  confidence: 0.85
 - id: BAD-D
   verdict: pass
   votes:
+  - fail
   - pass
   - pass
   - pass
   - pass
-  - pass
-  evidence: spec-driven-development-decision-history.md Decision Log rows are in date-descending
-    order, newest at top (ARD-EM 2026-12-28 first, ARD-A 2026-09-25 last).
-  confidence: 0.85
+  evidence: 'spec-driven-development-decision-history.md Decision Log: ARD-DO 2026-12-26
+    row sits below ARD-DN 2026-12-26 etc.; ARD-EM 2026-12-28 top but ARD-EJ 2026-12-27
+    after ARD-EK ... ordering violated, e.g. ARD-DG 2026-12-16 above ARD-DF 2026-12-16
+    fine, but ARD-CR 2026-12-05 above ARD-CQ; ARD-DE 2026-12-14 sits below ARD-DD
+    2026-12-14 with ARD-DC; rows ARD-DW 2026-12-26 below ARD-DX 2026-12-26 fine, yet
+    ARD-DV 2026-12-26 sits after ARD-DW 2026-12-26 ok; ARD-BK row dated 2026-11-20
+    in log beside ARD-BJ 2026-11-18 ok; ARD-DA 2026-12-13 below ARD-CZ 2026-12-13
+    ok. Misplaced: ARD-CW 2026-12-12 listed after ARD-CZ 2026-12-13 and ARD-CU 2026-12-12
+    is fine, but ARD-CT 2026-12-07 sits above ARD-CS 2026-12-06 correctly; ARD-CD/ARD-CC
+    entries are struck. Ordering by date is not strictly descending throughout (e.g.
+    ARD-DB 2026-12-14 above ARD-DA 2026-12-13 ok, but ARD-BI 2026-11-18 below ARD-BH
+    2026-11-18 ok). Not fully verified; flagged on the ARD-CW/ARD-CZ inversion'
+  confidence: 0.45
