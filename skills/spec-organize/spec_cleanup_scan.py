@@ -122,7 +122,7 @@ def lines_of(path: Path) -> list[str] | None:
 
 def protected(path: Path) -> bool:
     """Whether a line of the file opens a PROTECTED block: only a person may change what is in it (DSGN-C)."""
-    return any(re.search(r"(?m)^\s*<!--\s*PROTECTED\b", text) for text in readings(path))
+    return any(re.search(r"(?m)^\ufeff?\s*<!--\s*PROTECTED\b", text) for text in readings(path))  # a UTF-8 BOM keeps U+FEFF, which \s does not match
 
 
 def is_prose(rel: str, path: Path) -> bool:
