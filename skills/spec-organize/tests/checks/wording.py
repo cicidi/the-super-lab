@@ -22,7 +22,7 @@ def check_wording(repo_root: Path) -> list[Finding]:
     findings: list[Finding] = []
     for tree in _TREES:
         for path in sorted((repo_root / tree).rglob("*.md")):
-            if _SKIP & set(path.relative_to(repo_root).parts) or path.name.startswith("._"):
+            if not path.is_file() or _SKIP & set(path.relative_to(repo_root).parts) or path.name.startswith("._"):
                 continue
             for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
                 if _WORD in line:

@@ -167,7 +167,7 @@ class Checkout:
         if self._committed is None:
             self._committed, when = {}, 0
             wanted = [r for r in self.files if r in self.tracked]
-            for line in git(self.root, "log", "--format=%x01%ct", "--name-only", "-z", "--", *wanted).split("\0"):
+            for line in git(self.root, "log", "--no-show-signature", "--format=%x01%ct", "--name-only", "-z", "--", *wanted).split("\0"):
                 for piece in line.split("\n"):
                     if piece.startswith("\x01"):
                         when = int(piece[1:])
@@ -376,7 +376,7 @@ def citing_texts(checkouts: list[Checkout]) -> dict[str, list[tuple[str, str]]]:
                 if key not in seen:
                     seen.add(key)
                     texts.setdefault(rel, []).append((str(PurePosixPath(rel).parent), text))
-    for entry in git(checkouts[0].root, "log", "--all", "--format=%h%x00%B%x01").split("\x01"):
+    for entry in git(checkouts[0].root, "log", "--no-show-signature", "--all", "--format=%h%x00%B%x01").split("\x01"):
         commit, _, message = entry.strip().partition("\0")
         if commit:
             texts.setdefault(f"提交 {commit}", []).append((".", message))

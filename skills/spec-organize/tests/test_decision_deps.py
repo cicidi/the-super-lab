@@ -68,8 +68,13 @@ def test_nothing_to_report_when_nothing_changed(repo):
     assert _messages(repo) == []
 
 
-def test_markdown_named_directory_does_not_interrupt_spec_checks(repo):
+@pytest.mark.parametrize("with_wording_check", [False, True])
+def test_markdown_named_directory_does_not_interrupt_spec_checks(repo, with_wording_check):
     _log(repo, [("ARD-A", "**Depends on:** ARD-B")])
+    if with_wording_check:
+        standard = repo / "skills/spec-organize/SPEC-STANDARD.md"
+        standard.parent.mkdir(parents=True)
+        standard.write_text("# Spec standard\n", encoding="utf-8")
     _commit(repo)
     command = [sys.executable, str(ROOT / "tools/run_spec_checks.py"), "docs/features/demo"]
     before = subprocess.run(command, cwd=repo, capture_output=True, text=True)
