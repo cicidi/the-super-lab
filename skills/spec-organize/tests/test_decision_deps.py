@@ -56,6 +56,16 @@ def _named(repo: Path) -> list[str]:
 A, B, C = ("ARD-A", "**依赖：** 无"), ("ARD-B", "**依赖：** ARD-A"), ("ARD-C", "Depends on: [ARD-B](#ard-b)")
 
 
+@pytest.mark.parametrize("heading", ["### ", "###\t", "### \t", "##\t", "#\t"])
+def test_entry_body_ends_at_same_or_higher_heading(heading):
+    body = "First decision.\n####\tRationale\nKeep this subsection.\n"
+    entries = decision_deps._entries(f"### ARD-A\n{body}{heading}ARD-B\n**Depends on:** ARD-C\n")
+
+    assert entries["ARD-A"][1].strip() == body.strip()
+    if heading.startswith("##"):
+        assert entries["ARD-B"][1].strip() == "**Depends on:** ARD-C"
+
+
 @pytest.fixture
 def repo(tmp_path):
     _git(tmp_path, "init", "-q")
@@ -66,6 +76,24 @@ def test_nothing_to_report_when_nothing_changed(repo):
     _log(repo, [C, B, A])
     _commit(repo)
     assert _messages(repo) == []
+
+
+@pytest.mark.parametrize("with_wording_check", [False, True])
+def test_markdown_named_directory_does_not_interrupt_spec_checks(repo, with_wording_check):
+    _log(repo, [("ARD-A", "**Depends on:** ARD-B")])
+    if with_wording_check:
+        standard = repo / "skills/spec-organize/SPEC-STANDARD.md"
+        standard.parent.mkdir(parents=True)
+        standard.write_text("# Spec standard\n", encoding="utf-8")
+    _commit(repo)
+    command = [sys.executable, str(ROOT / "tools/run_spec_checks.py"), "docs/features/demo"]
+    before = subprocess.run(command, cwd=repo, capture_output=True, text=True)
+    assert "depends on ARD-B, which is in no Decision Log" in before.stdout
+
+    (repo / "docs/features/demo/decision-history/example.md").mkdir()
+    assert _named(repo) == ["demo/ARD-A"]
+    after = subprocess.run(command, cwd=repo, capture_output=True, text=True)
+    assert (after.returncode, after.stdout, after.stderr) == (before.returncode, before.stdout, before.stderr)
 
 
 def test_a_struck_decision_names_direct_and_indirect_dependents(repo):

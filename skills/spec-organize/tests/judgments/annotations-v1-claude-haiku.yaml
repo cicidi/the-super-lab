@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 4d42b3892aa06222
+corpus_sha: 241e587b2f76fa97
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,10 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md and impl-plan/test-plan use
-    letter ids (ARD-A..ARD-EM, IMPL-A..IMPL-BU, TST-A..TST-BU); numeric forms appear
-    only as banned examples.
-  confidence: 0.8
+  evidence: Spec docs use letter ids (PRD-A, ARD-EM, TST-V); numeric forms appear
+    only as named forbidden examples in SPEC-STANDARD.md.
+  confidence: 0.6
 - id: GOOD-B
   verdict: pass
   votes:
@@ -23,10 +22,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Each PRD-A..PRD-AJ is cited in a design: e.g. parent design DSGN-C cites
-    PRD-H, DSGN-A cites PRD-I, document-standard design DSGN-E cites PRD-AA..PRD-AI;
-    PRD-G is deferred.'
-  confidence: 0.6
+  evidence: Parent PRD ids PRD-A..PRD-AJ are each named in a design clause (e.g. DSGN-A
+    cites PRD-C, PIPE-D cites PRD-U); PRD-G is deferred.
+  confidence: 0.7
 - id: GOOD-C
   verdict: pass
   votes:
@@ -35,20 +33,20 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent feature has prd/, design/, decision-history/, impl-plan/ and test-plan/
-    directories, each with a committed .md entry.
+  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
+    impl-plan/ and test-plan/, each with a committed entry .md.
   confidence: 0.95
 - id: GOOD-D
   verdict: pass
   votes:
   - pass
   - pass
+  - fail
   - pass
   - pass
-  - pass
-  evidence: 'Feature .md documents end with ## Change Log; SPEC-STANDARD.md has none
-    but is an untyped supporting file, which the standard exempts.'
-  confidence: 0.55
+  evidence: Committed feature docs reviewed end with a Change Log section; SPEC-STANDARD.md
+    is a supporting file without a Change Log.
+  confidence: 0.6
 - id: GOOD-E
   verdict: pass
   votes:
@@ -57,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has 子问题归属 table; rows use 人决定 / AI 查完人决定
-    and cite ARD-CK, ARD-CJ, ARD-BL, ARD-BN.
-  confidence: 0.9
+  evidence: parent design has 子问题归属 table; owners are 人决定/AI 查完人决定 and evidence cites
+    ARD-CK, ARD-T, ARD-BL, ARD-CJ.
+  confidence: 0.85
 - id: GOOD-F
   verdict: pass
   votes:
@@ -68,9 +66,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name 盖
-    shed, 北京旅游, 数学题 and 股票 as examples.
-  confidence: 0.95
+  evidence: spec-write/SKILL.md and spec-review/SKILL.md both name shed, 北京旅游, 数学题
+    and 股票 in their Example Domains / Examples sections.
+  confidence: 0.9
 - id: BAD-B
   verdict: pass
   votes:
@@ -79,10 +77,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'No typed feature doc exceeds its cap: longest non-exempt are test-plan
-    786 lines (cap 800) and impl-plan 897 lines (cap 1000); design files are under
-    1000.'
-  confidence: 0.8
+  evidence: Longest docs (skill-contracts 1190, spec-write design 881) exceed raw
+    line count but Mermaid flowchart blocks are excluded; counted lines stay under
+    caps.
+  confidence: 0.6
 - id: BAD-C
   verdict: pass
   votes:
@@ -91,8 +89,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    as Contract authority and says the contract wins on conflict.
+  evidence: spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    and states 'the contract wins' on conflict.
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -102,6 +100,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log rows are in date-descending
-    order, newest first (ARD-EM 2026-12-28 at top); no inversion found.
-  confidence: 0.75
+  evidence: spec-driven-development-decision-history.md Decision Log rows are ordered
+    by date descending, newest at top (ARD-EM 12-28 first).
+  confidence: 0.7
