@@ -533,6 +533,17 @@ Status: open.
         ("all 2 questions. 3 open and unrelated issues.", []),
         ("all 2 questions\nare open", ["2 open questions but 1 open QUES row"]),
         ("all 2 questions: 1 open,\n1 closed", []),
+        # counts stand in the sentence of `all N questions` or in the sentences right after that begin with one
+        ("We checked all 2 questions. Of the tickets, 3 are open.", []),
+        ("all 2 questions. Separately, 5 are closed.", []),
+        ("all 2 questions. 1 open. Of the tickets, 3 are closed.", []),
+        ("Of the 9 tickets 3 are open; all 2 questions: 1 open, 1 closed.", []),
+        ("all 2 questions, see [x](a.md). 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
+        ("all 2 questions (see v1.2 notes). 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
+        ("all 2 questions. 1 open. 1 closed.", []),
+        ("all 2 questions：1 个未决；1 个已决。", []),
+        ("all 2 questions；2 个已决。", ["2 closed questions but 1 closed QUES row"]),
+        ("all 2 questions。另有 3 个已决。", []),
     ],
 )
 def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
@@ -553,6 +564,7 @@ def test_tracker_count_per_status_in_a_table_is_compared_with_the_answers():
         "2 open questions but 1 open QUES row"
     ]
     assert not check_counts(Path("x.md"), text + "\nWe checked all 2 questions. There are 3 open issues.\n")
+    assert not check_counts(Path("x.md"), text + "\nWe checked all 2 questions. Of the tickets, 3 are open.\n")
 
 
 def test_tracker_count_per_status_is_not_checked_when_a_row_has_no_plain_status():

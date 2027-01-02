@@ -1,5 +1,6 @@
-"""Tracker counts match the rows (ARD-BB): the total, and each count per status the paragraph
-of `all N questions` declares (`1 open, 1 closed`, `2 个已决`). A status is what the tracker plainly
+"""Tracker counts match the rows (ARD-BB): the total, and each count per status declared in the
+sentence of `all N questions` or in the sentences right after it that begin with one (`1 open,
+1 closed.`, `2 个已决。`). A status is what the tracker plainly
 says (`resolved_refs`); when a row says neither, the counts per status are not checked."""
 
 from __future__ import annotations
@@ -21,6 +22,8 @@ _STATUS = re.compile(
     r"(?=\s*(?:questions?(?![a-z])|问题)?\s*(?:\Z|[,.;:)|，。；：）、]|(?:and|or|和|或)\s*\d))",
     re.I,
 )
+# A sentence ends at `.` `?` `!` before white space, or at 。；;？！: not at the dot of `a.md` or `1.2`.
+_END = re.compile(r"(?<=[.?!])\s+|(?<=[。；;？！])")
 
 
 def check_counts(path: Path, text: str | None = None) -> list[Finding]:
@@ -44,15 +47,17 @@ def check_counts(path: Path, text: str | None = None) -> list[Finding]:
     if None in statuses:
         return findings
     for para in re.split(r"\n\s*\n", raw):
-        if not _ALL.search(para):
-            continue
-        declared: dict[str, int] = {}
-        for n, open_word in _STATUS.findall(para):
-            status = "open" if open_word else "closed"
-            declared[status] = declared.get(status, 0) + int(n)
-        for status, n in declared.items():
-            actual = statuses.count(status)
-            if n != actual:
-                findings.append(Finding(
-                    "counts", str(path), f"{n} {status} questions but {actual} {status} QUES row{'s' if actual != 1 else ''}", level="nice"))
+        for total in _ALL.finditer(para):
+            declared: dict[str, int] = {}
+            for i, sentence in enumerate(_END.split(para[total.start():])):
+                if i and not _STATUS.match(sentence.lstrip()):
+                    break  # the first sentence that does not begin with a count ends the declaration
+                for n, open_word in _STATUS.findall(sentence):
+                    status = "open" if open_word else "closed"
+                    declared[status] = declared.get(status, 0) + int(n)
+            for status, n in declared.items():
+                actual = statuses.count(status)
+                if n != actual:
+                    findings.append(Finding(
+                        "counts", str(path), f"{n} {status} questions but {actual} {status} QUES row{'s' if actual != 1 else ''}", level="nice"))
     return findings
