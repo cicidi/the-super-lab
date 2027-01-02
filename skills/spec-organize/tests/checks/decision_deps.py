@@ -51,7 +51,7 @@ def _entries(text: str) -> dict[str, tuple[str, str]]:
     """id -> (title, body) of each appendix entry."""
     out = {}
     for m in _HEAD.finditer(text):
-        body = re.split(rf"(?m)^#{{1,{len(m.group(1))}}} ", text[m.end():], maxsplit=1)[0]
+        body = re.split(rf"(?m)^#{{1,{len(m.group(1))}}}[ \t]+", text[m.end():], maxsplit=1)[0]
         out.setdefault(m.group(2), (m.group(3).strip(), body))
     return out
 
@@ -232,7 +232,7 @@ def check_decision_deps(repo_root: Path) -> list[Finding]:
     texts = {
         str(p): p.read_text(encoding="utf-8", errors="replace")
         for p in sorted((repo_root / FEATURES).rglob("decision-history/*.md"))
-        if "raw" not in p.relative_to(repo_root).parts and not p.name.startswith("._")
+        if "raw" not in p.relative_to(repo_root).parts and not p.name.startswith("._") and p.is_file()
     }
     return _compared_with_head(repo_root, read_decisions(texts))
 

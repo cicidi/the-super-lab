@@ -305,6 +305,16 @@ def test_a_decision_gets_its_row_and_its_entry(repo, history):
     assert history.read_text() == text
 
 
+def test_decide_ignores_directories_named_like_history_files(repo, history):
+    (repo / "docs/features/other/decision-history/example.md").mkdir(parents=True)
+    (history.parent / "demo-decision-history-extra.md").mkdir()
+
+    spec(repo, "decide", "demo", *GIVEN, "ARD-B")
+
+    assert f"| ARD-C | {TODAY} | three |" in history.read_text()
+    assert "**Depends on:** ARD-B" in history.read_text().split("### ARD-C — three", 1)[1]
+
+
 def test_a_superseded_decision_is_struck_and_what_rests_on_it_is_named(repo, history):
     design = doc(repo, "design", "\nAs [ARD-A](../decision-history/demo-decision-history.md#ard-a) says.\n")
     said = spec(repo, "decide", "demo", *GIVEN, "none", "--supersedes", "ARD-A")
@@ -321,6 +331,21 @@ def test_a_decision_changed_in_part_keeps_its_row_and_gets_a_last_line(repo, his
     assert "| ARD-A | 2026-12-26 | one |" in history.read_text()
     assert "**Depends on:** none\n\n**后来的修改。** [ARD-C](#ard-c): three\n\n## Change Log" in history.read_text()
     assert "demo/ARD-B" in said and "UNKNOWN" in said
+
+
+@pytest.mark.parametrize("first_separator", [" ", "\t"])
+def test_decision_update_stays_above_the_next_tab_heading(repo, history, first_separator):
+    history.write_text(
+        history.read_text().replace("### ARD-B", f"###{first_separator}ARD-B").replace("### ARD-A", "###\tARD-A")
+    )
+
+    spec(repo, "decide", "demo", *GIVEN, "none", "--changes", "ARD-B")
+
+    text = history.read_text()
+    before_next, after_next = text.split("###\tARD-A", 1)
+    update = "**后来的修改。** [ARD-C](#ard-c): three"
+    assert update in before_next.split(f"###{first_separator}ARD-B", 1)[1]
+    assert update not in after_next
 
 
 def test_a_decision_of_another_feature_can_be_superseded(repo, history):
