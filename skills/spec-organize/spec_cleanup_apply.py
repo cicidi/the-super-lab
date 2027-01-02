@@ -23,6 +23,7 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+sys.dont_write_bytecode = True  # the repository may be the one this script lies in, and a dry run adds nothing to it
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import spec_cleanup_scan as scan  # noqa: E402
 
@@ -343,13 +344,16 @@ def main() -> int:
         return 2
     where = args.repo or (args.list.resolve().parent if args.list else Path.cwd())
     root = Path(scan.git(where, "rev-parse", "--show-toplevel").strip())
-    (root / scan.STATE).mkdir(parents=True, exist_ok=True)
-    lock = os.open(root / scan.STATE, os.O_RDONLY)  # held until the process ends
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except OSError:
-        print("拒绝：另一个窗口里正在运行同一个脚本。", file=sys.stderr)
-        return 2
+    state = root / scan.STATE
+    if not args.dry_run:
+        state.mkdir(parents=True, exist_ok=True)
+    if state.is_dir():  # missing only in a dry run, and then no real run is going on
+        lock = os.open(state, os.O_RDONLY)  # held until the process ends
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError:
+            print("拒绝：另一个窗口里正在运行同一个脚本。", file=sys.stderr)
+            return 2
     try:
         if args.list:
             apply_list(root, args.list, args.dry_run, args.issues)

@@ -955,6 +955,42 @@ def test_wrong_number_and_dry_run_change_nothing(repo):
     assert "raw/a.md" in out and "输入" not in out and sums(repo) == before  # TST-V
 
 
+def tree(repo):
+    """Every file with its content and every folder, `.git` left out."""
+    return sums(repo), {p.relative_to(repo).as_posix() for p in repo.rglob("*") if p.is_dir() and ".git" not in p.relative_to(repo).parts}
+
+
+@pytest.mark.parametrize("state", [False, True])
+@pytest.mark.parametrize("with_list", [False, True])
+def test_a_dry_run_leaves_every_file_and_folder_alone(repo, with_list, state):
+    target = None
+    if with_list:  # the list lies outside, so that the state folder can be missing
+        made = scan(repo)
+        confirm(made, "raw/a.md")
+        target = Path(shutil.move(made, repo.parent / "list.md"))
+        shutil.rmtree(repo / "docs/state")
+    if state:
+        put(repo, "docs/state/spec-cleanup/log.md", "- old\n")
+        put(repo, f"docs/state/spec-cleanup/trash/2020-01-01-120000/{F}/raw/z.md", "z\n")
+    before = tree(repo)
+    out = apply(repo, target, flags=["--repo", str(repo), "--dry-run"])
+    assert ("raw/a.md" in out) == with_list and ("z.md" in out) == state and "Traceback" not in out, out
+    assert tree(repo) == before  # issue #157
+    apply(repo, None, "")
+    assert (repo / "docs/state/spec-cleanup").is_dir()  # a real run still makes it
+
+
+def test_a_dry_run_of_the_script_in_its_own_repository_leaves_no_bytecode(repo):
+    for file in (SCAN, APPLY):
+        put(repo, f"skills/{file.name}", file.read_bytes())
+    target = scan(repo)
+    confirm(target, "raw/a.md")
+    before = tree(repo)
+    run = subprocess.run([sys.executable, str(repo / "skills" / APPLY.name), str(target), "--dry-run", "--issues", str(repo.parent / "issues.json")],
+                         capture_output=True, text=True, env={**os.environ, "PYTHONDONTWRITEBYTECODE": ""})
+    assert "只是演练" in run.stdout and tree(repo) == before, run.stderr
+
+
 def test_a_damaged_list_reaches_nothing_outside(repo):
     target = scan(repo)
     text = target.read_text(encoding="utf-8")
@@ -1012,6 +1048,13 @@ def test_only_one_run_at_a_time(repo):
     confirm(target, "raw/a.md")
     late(repo, target, lambda: second.append(apply(repo, target, 1)))
     assert "正在运行" in second[0] and not here(repo, "raw/a.md")
+
+
+def test_a_dry_run_is_refused_while_another_run_is_going(repo):
+    target, second = scan(repo), []
+    confirm(target, "raw/a.md")
+    late(repo, target, lambda: second.append(apply(repo, target, flags=["--dry-run"])))
+    assert "正在运行" in second[0] and "只是演练" not in second[0]
 
 
 def test_a_changed_reference_stops_it(repo):
