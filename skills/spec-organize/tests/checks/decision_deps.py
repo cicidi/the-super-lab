@@ -232,7 +232,7 @@ def check_decision_deps(repo_root: Path) -> list[Finding]:
     texts = {
         str(p): p.read_text(encoding="utf-8", errors="replace")
         for p in sorted((repo_root / FEATURES).rglob("decision-history/*.md"))
-        if "raw" not in p.relative_to(repo_root).parts and not p.name.startswith("._")
+        if "raw" not in p.relative_to(repo_root).parts and not p.name.startswith("._") and p.is_file()
     }
     return _compared_with_head(repo_root, read_decisions(texts))
 

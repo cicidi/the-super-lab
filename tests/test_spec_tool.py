@@ -305,6 +305,16 @@ def test_a_decision_gets_its_row_and_its_entry(repo, history):
     assert history.read_text() == text
 
 
+def test_decide_ignores_directories_named_like_history_files(repo, history):
+    (repo / "docs/features/other/decision-history/example.md").mkdir(parents=True)
+    (history.parent / "demo-decision-history-extra.md").mkdir()
+
+    spec(repo, "decide", "demo", *GIVEN, "ARD-B")
+
+    assert f"| ARD-C | {TODAY} | three |" in history.read_text()
+    assert "**Depends on:** ARD-B" in history.read_text().split("### ARD-C — three", 1)[1]
+
+
 def test_a_superseded_decision_is_struck_and_what_rests_on_it_is_named(repo, history):
     design = doc(repo, "design", "\nAs [ARD-A](../decision-history/demo-decision-history.md#ard-a) says.\n")
     said = spec(repo, "decide", "demo", *GIVEN, "none", "--supersedes", "ARD-A")
