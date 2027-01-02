@@ -870,6 +870,10 @@ def _rows(closed: int, open_: int, unknown: int) -> str:
         ]),
         ("All 12 questions: 4 open, 8 closed.", []),  # possible: the unknown row may be open
         ("All 12 questions: 3 open, 9 closed.", []),
+        # both statuses in one sentence: their sum may not pass the rows (#165 review, point 16)
+        ("All 12 questions: 4 open, 9 closed.", ["4 open and 9 closed questions but 12 QUES rows"]),
+        ("All 12 questions: 3 open, 8 closed.", []),  # under the rows: the unknown row may be either
+        ("All 12 questions: 5 open, 9 closed.", ["5 open questions but 3 open QUES rows and 1 without a status"]),  # once
         ("All 12 questions: 2 open, 10 closed.", [
             "2 open questions but 3 open QUES rows and 1 without a status",
             "10 closed questions but 8 closed QUES rows and 1 without a status",
@@ -881,6 +885,41 @@ def test_a_row_without_a_status_leaves_the_possible_counts(declared, found):
 
     text = _OQ.format(rows=_rows(8, 3, 1)) + f"\n{declared}\n"
     assert [f.message for f in check_counts(Path("x.md"), text)] == found
+
+
+@pytest.mark.parametrize(
+    "declared, read",
+    [
+        # the form starts only where a sentence starts (#165 review, point 18)
+        ("The owner has not yet confirmed whether\nall 2 questions are closed.", False),  # a soft wrap is no start
+        ("The owner has not yet confirmed whether all 2 questions are closed.", False),
+        ("We looked at\nAll 2 questions: 2 closed.", False),
+        ("All 2 questions: 2 closed.", True),  # after an empty line
+        ("#### Notes\nAll 2 questions: 2 closed.", True),  # after a heading
+        ("| a | b |\nAll 2 questions: 2 closed.", True),  # after a table row
+        ("```\ncode\n```\nAll 2 questions: 2 closed.", True),  # after a fence
+        ("- All 2 questions: 2 closed.", True),  # a list item
+        ("Checked today. All 2 questions: 2 closed.", True),  # after a sentence mark and a space
+        ("Checked today.\nAll 2 questions: 2 closed.", True),  # after a sentence mark and a line break
+        ("检查过了。\nAll 2 questions: 2 closed.", True),
+        ("All 2 questions:\n1 open, 2 closed.", True),  # the declaration may wrap
+        ("All 2 questions: 1 open,\n2 closed.", True),
+        ("All 2 questions:\n\n1 open, 2 closed.", False),  # nor across a blank line
+        ("All 2 questions: 2 closed\nand more text.", False),  # the end may not wrap into other words
+    ],
+)
+def test_the_form_starts_where_a_sentence_starts(declared, read):
+    from checks.counts import check_counts
+
+    found = [f.message for f in check_counts(Path("x.md"), _OQ_ROLE.format(declared=declared))]
+    assert found == (["2 closed questions but 1 closed QUES row"] if read else [])
+
+
+def test_the_form_at_the_start_of_the_text():
+    from checks.counts import check_counts
+
+    body = _OQ.split("---\n", 2)[2].format(rows="| QUES-A | a | decided: yes | c | no |\n| QUES-B | a | open, waiting | c | no |")
+    assert [f.message for f in check_counts(Path("x.md"), "All 2 questions: 2 open.\n" + body)] == ["2 open questions but 1 open QUES row"]
 
 
 def test_tracker_count_per_status_with_a_row_without_a_plain_status():
