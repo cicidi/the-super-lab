@@ -32,21 +32,21 @@ judgment, hardware and external accounts are outside these fixture results.
 | bug | S | none | git, local traces | Limited to manual recording | Route to hook check |
 | devil-advocate | S | roles in session | git, optional web | Route to local evidence | Route to local evidence |
 | github-issue-reporter | S | bug | gh or offline draft | Route to draft | Route to draft |
-| research | S | method files | local files, optional search | Route to lookup | Route to lookup |
-| skill-builder | S | none | Python, YAML, GitHub for updates | Fixture checker | Fixture checker |
+| research | S | method files, domain-modeling, spec-write | local files, optional search | Route to lookup | Route to lookup |
+| skill-builder | S | spec-write | Python, YAML, GitHub for updates | Fixture checker | Fixture checker |
 | spec-ingest | S | spec-write | git, Python, text input | Fixture ignored table | Fixture ignored table |
 | spec-organize | S | reference | Python, YAML | Fixture checks | Fixture checks |
 | spec-pipeline | S | spec-write, spec-review, wayfinder, spec-ticket | references | Route to standards | Route to standards |
 | spec-publish | S | none | git, Python, ww dashboard, curl | Limited without dashboard | Limited without dashboard |
-| spec-review | S | reviewers or sequential passes | Python, YAML, optional search | Fixture report | Fixture report |
+| spec-review | S | spec-organize, reviewers or sequential passes | Python, YAML, optional search | Fixture report | Fixture report |
 | spec-ticket | S | none | Python, local tracker or gh or Jira | Fixture offline refusal | Fixture offline refusal |
-| spec-write | S | spec-ingest, humanizer, humanizer-zh, spec-review, wayfinder, spec-ticket, research | Python, git, optional ww | Fixture PRD | Fixture PRD |
-| domain-modeling | M | none | chat, local glossary | Route to file structure | Route to file structure |
+| spec-write | S | spec-organize, spec-ingest, humanizer, humanizer-zh, spec-review, wayfinder, spec-ticket, research | Python, git, optional ww | Fixture PRD | Fixture PRD |
+| domain-modeling | M | spec-write | chat, local glossary | Fixture confirmed glossary | Route to file structure |
 | humanizer | H | none | text | Route to reader | Route to reader |
 | humanizer-zh | Z | none | text, chat | Route to 编辑约束 | Route to 编辑约束 |
-| implement | M | spec-ticket, review provider | git, project tests | Limited without reviewer | Route to review fallback |
+| implement | M | spec-ticket, auto-tdd, spec-write, spec-organize, review provider | git, project tests | Limited without reviewer | Route to review fallback |
 | prototype | M | none | browser or project runtime | Route to LOGIC.md | Route to LOGIC.md |
-| wayfinder | M | research, spec-ticket, spec-ingest, spec-publish, review provider | tracker, authorized agents | Limited without delegation | Limited without delegation |
+| wayfinder | M | research, domain-modeling, prototype, spec-ticket, spec-ingest, spec-write, spec-review, spec-publish, implement, review provider | tracker, authorized agents | Limited without delegation | Limited without delegation |
 | create-video-workflow | P | transcribe-audio, spec-write, audience agent | external video scripts, encoder, upload account | Limited without video project | Limited without video project |
 | doc-protect | P | none | local editor | Route to protected blocks | Route to protected blocks |
 | import-media | P | none | Python, card or gio, Drive OAuth for Takeout | Fixture missing program | Fixture missing program |
@@ -83,6 +83,13 @@ tracker. That session also invoked pic-to-txt, listed 2.png before 10.png
 and saved both pages in that order after scripted confirmation. The bundled
 script decoded real PNGs. A local EasyOCR substitute returned each image's
 width so a page mix-up would change the output. No weights were downloaded.
+
+The domain-modeling fixture starts with an ambiguous use of Export.
+The first Codex run reads the existing glossary and asks for clarification
+without editing it. A second run receives the confirmed term, reads the
+installed format and adds Export File while retaining the original definition.
+The model scripts both responses. For an accepted architectural decision in
+an SDD project, domain-modeling hands off to spec-write.
 
 In Claude Code 2.1.349
 the plugin denied the synthetic WebSearch

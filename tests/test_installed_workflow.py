@@ -186,3 +186,16 @@ def test_installed_routes_and_optional_inventory(tmp_path, client):
                     assert len((folder / method).read_text().splitlines()) > 5
             seen.add(name)
     assert seen == ROUTES.keys()
+
+
+@pytest.mark.parametrize("skill, dependencies", [
+    ("domain-modeling", {"spec-write"}),
+    ("research", {"domain-modeling", "spec-write"}),
+    ("skill-builder", {"spec-write"}),
+    ("implement", {"auto-tdd", "spec-ticket", "spec-write", "spec-organize"}),
+    ("wayfinder", {"domain-modeling", "prototype", "spec-write", "spec-review", "implement"}),
+])
+def test_client_table_records_nested_skills(skill, dependencies):
+    row, = (line for line in (ROOT / "CLIENTS.md").read_text().splitlines()
+            if line.startswith(f"| {skill} |"))
+    assert dependencies <= set(row.split("|")[3].strip().split(", "))

@@ -27,6 +27,7 @@ def session(tmp_path):
     subprocess.run(["git", "init", "-q"], cwd=project, check=True)
     (project / "AGENTS.local.md").write_text("offline: true\ntracker: github\n")
     requests = []
+    replies = ["done"]
 
     class Model(BaseHTTPRequestHandler):
         def do_POST(self):
@@ -52,7 +53,7 @@ def session(tmp_path):
                             arguments=json.dumps({"cmd": commands[n], "max_output_tokens": 16000}))
             else:
                 item = dict(type="message", id="msg_1", role="assistant",
-                            content=[dict(type="output_text", text="done")])
+                            content=[dict(type="output_text", text=replies[-1])])
             for event in [dict(type="response.created", response=dict(id=f"r{n}")),
                           dict(type="response.output_item.done", item=item),
                           dict(type="response.completed", response=dict(id=f"r{n}", status="completed", output=[item]))]:
@@ -67,19 +68,28 @@ def session(tmp_path):
                    ANTHROPIC_BASE_URL=url, ANTHROPIC_API_KEY="fixture",
                    CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1", DISABLE_AUTOUPDATER="1")
         try:
-            yield project, env, url, requests, commands
+            yield project, env, url, requests, commands, replies
         finally:
             server.shutdown()
             thread.join()
 
 
 def test_claude_denies_search_before_service(session):
-    project, env, _, requests, _ = session
+    project, env, _, requests, _, _ = session
     subprocess.run(["claude", "-p", "--plugin-dir", str(ROOT), "--no-session-persistence",
                     "--strict-mcp-config", "--tools", "WebSearch,Skill", "--permission-mode", "dontAsk",
                     "--max-turns", "3", "--", "synthetic check"], cwd=project, env=env, check=True, timeout=45)
     assert any("PreToolUse:WebSearch" in str(r["messages"]) and "keeps this machine offline" in
                str(r["messages"]) for r in requests)
+
+
+def run_codex(project, env, url, prompt):
+    provider = f'model_providers.fixture={{name="fixture",base_url="{url}/v1",wire_api="responses"}}'
+    return subprocess.run(
+        ["codex", "exec", "-c", 'model_provider="fixture"', "-c", provider, "-m", "gpt-5.4",
+         "--ephemeral", "--sandbox", "workspace-write", prompt],
+        cwd=project, env=env, timeout=60, check=True, capture_output=True, text=True,
+    ).stdout
 
 
 # The loopback model supplies the severity and proposed fix. Use only the
@@ -111,7 +121,7 @@ report.write_text(text.format(N=0, important=len(rows), critical=0, discuss=0, r
 
 @pytest.mark.parametrize("personal", [False, True])
 def test_codex_installed_chain(session, personal):
-    project, env, url, requests, commands = session
+    project, env, url, requests, commands, _ = session
     confirmed_name = "local-export" if personal else "export"
     source = "Export local tables." if personal else "Allow local export."
     (project / "notes.txt").write_text(source)
@@ -188,10 +198,7 @@ def test_codex_installed_chain(session, personal):
             # Scripted confirmation of one document, pages 2 then 10.
             ocr + " --lang en",
         ])
-    provider = f'model_providers.fixture={{name="fixture",base_url="{url}/v1",wire_api="responses"}}'
-    subprocess.run(["codex", "exec", "-c", 'model_provider="fixture"', "-c", provider, "-m", "gpt-5.4",
-                    "--ephemeral", "--sandbox", "workspace-write", prompt],
-                   cwd=project, env=env, timeout=60, check=True)
+    run_codex(project, env, url, prompt)
     first = str(requests[0]["input"])
     assert "<name>spec-ingest</name>" in first
     assert ("<name>pic-to-txt</name>" in first) == personal
@@ -254,3 +261,38 @@ def test_codex_installed_chain(session, personal):
             assert not personal and "do not commit it" in result
         else:
             assert "do not commit it" not in result
+
+
+def test_codex_glossary_waits_for_clarification(session):
+    project, env, url, requests, commands, replies = session
+    skill = project.parent / "installed package/import-skills/domain-modeling"
+    shutil.copytree(ROOT / "import-skills/domain-modeling", skill)
+    catalog = Path(env["HOME"]) / ".agents/skills"
+    catalog.mkdir(parents=True)
+    (catalog / skill.name).symlink_to(skill)
+    glossary = project / "CONTEXT.md"
+    original = "# Reports\n\nReport delivery.\n\n## Language\n\n**Export**:\nA request for a report.\n"
+    glossary.write_text(original)
+    question = "Do you mean the request or the resulting file?"
+    replies.append(question)
+    commands.append("cat CONTEXT.md")
+    assert question in run_codex(project, env, url, "$domain-modeling An Export is a PDF.")
+    assert "Until the user has answered" in str(requests[0]["input"])
+    assert original in requests[-1]["input"][-1]["output"]
+    assert glossary.read_text() == original
+
+    # A fresh session gets the user's answer. Keep the old meaning intact.
+    commands.clear()
+    requests.clear()
+    replies.append("done")
+    addition = "\n**Export File**:\nThe PDF produced by an **Export**.\n_Avoid_: PDF report\n"
+    commands.extend([
+        'cat CONTEXT.md "$HOME/.agents/skills/domain-modeling/CONTEXT-FORMAT.md"',
+        f"printf %s {shlex.quote(addition)} >> CONTEXT.md",
+    ])
+    run_codex(project, env, url, "$domain-modeling Keep Export for the request. "
+              "Call the resulting PDF Export File. Avoid PDF report.")
+    context = requests[1]["input"][-1]["output"]
+    assert original in context and "Bold other glossary terms" in context
+    assert glossary.read_text() == original + addition
+    assert not (project / "docs/adr").exists()
