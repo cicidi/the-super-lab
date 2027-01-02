@@ -27,8 +27,8 @@ def _slug(title: str) -> str:
     return re.sub(r"[^\w\- ]", "", text).replace(" ", "-")
 
 
-def _prose(raw: str, keep_lines: bool = False) -> str:
-    """The text without code and comments. `keep_lines` leaves every line break, so that line numbers stay right."""
+def _prose(raw: str, keep_lines: bool = False, *, keep_inline_code: bool = False) -> str:
+    """Remove code and comments, optionally preserving line numbers or inline heading titles."""
     kept, in_list, code, after_blank = [], False, False, True
     for line in without_fences(raw, blank=keep_lines).splitlines():
         blank = not line.strip()
@@ -41,7 +41,8 @@ def _prose(raw: str, keep_lines: bool = False) -> str:
         kept.append("" if code else line)
         after_blank = blank
     gone = (lambda m: "\n" * m.group(0).count("\n")) if keep_lines else ""
-    return _CODE.sub(gone, _COMMENT.sub(gone, "\n".join(kept)))
+    text = _COMMENT.sub(gone, "\n".join(kept))
+    return text if keep_inline_code else _CODE.sub(gone, text)
 
 
 def _exists(dest: Path) -> bool:
@@ -52,7 +53,7 @@ def _exists(dest: Path) -> bool:
 
 
 def _ids(text: str) -> set[str]:
-    text = without_fences(text)
+    text = _prose(text, keep_inline_code=True)
     found: set[str] = {"top"}
     for m in _H.finditer(text):
         base = slug = _slug(m.group(1) or m.group(2))
@@ -61,7 +62,7 @@ def _ids(text: str) -> set[str]:
             n += 1
             slug = f"{base}-{n}"
         found.add(slug)
-    found.update(_AID.findall(text))
+    found.update(_AID.findall(_CODE.sub("", text)))
     return found
 
 
