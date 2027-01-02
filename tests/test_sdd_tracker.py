@@ -1,8 +1,12 @@
 """tools/sdd_tracker.py claim, done, add and next, on GitHub and in the local folder."""
 
+import fcntl
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event, local
+from types import SimpleNamespace
 
 import pytest
 from test_sdd_tracker_fakes import ROOT, ago, run, world  # noqa: F401
@@ -430,7 +434,7 @@ def test_the_same_in_local_files(world, run):
     assert code == 0 and said.index("TICKET-01") < said.index("Wait:") < said.index("TICKET-02")
     assert run("claim", "TICKET-02")[0] == 1
     assert run("claim", "TICKET-01")[0] == 0 and "Tracker: local:~/.ww/tracker/demo/issues/TICKET-01-" in run("claim", "TICKET-01-small-thing")[1]
-    assert re.search(rf"\n\nStatus: claimed\nClaimed-by: {ME} \S+Z\nParent: _feature\n\n", first.read_text())
+    assert re.search(rf"\n\nStatus: claimed\nClaimed-by: {ME} \S+Z\nParent: _feature\nClaimed-after: 0\n\n", first.read_text())
     world.git("commit", "-q", "--allow-empty", "-m", "the work")  # after the claim: done compares the two times, in seconds
     assert run("done", "TICKET-01")[0] == 0
     assert "Status: done\n" in first.read_text() and first.read_text().rstrip().splitlines()[-1].startswith("done: code@")
@@ -450,6 +454,57 @@ def test_a_local_claim_of_another_session(world, run):
     assert file.read_text().count("Claimed-by:") == 1
     file.write_text(text.format(ago(25)))
     assert run("claim", "TICKET-01")[0] == 0
+
+
+def test_two_local_claims_cannot_both_succeed(world, monkeypatch):
+    import sdd_tracker
+    import sdd_tracker_store as store
+
+    world.use_local()
+    tracker = store.open_tracker("demo")
+    ticket = tracker.create("ticket", "[demo] Race", "Verify: ok")
+    session = local()
+    first_at_write, second_at_lock_or_write, first_finished = Event(), Event(), Event()
+    lock, mark = fcntl.flock, tracker._mark
+
+    def alias():
+        return session.alias
+
+    def observe_lock(fd, operation):
+        if alias() == "second" and operation == fcntl.LOCK_EX:
+            second_at_lock_or_write.set()
+        return lock(fd, operation)
+
+    def pause_before_write(*args):
+        if alias() == "first":
+            first_at_write.set()
+            assert second_at_lock_or_write.wait(5)
+        else:
+            second_at_lock_or_write.set()
+            assert first_finished.wait(5)
+        mark(*args)
+
+    def attempt(name):
+        session.alias = name
+        try:
+            sdd_tracker.claim(tracker, SimpleNamespace(issue=ticket))
+        except SystemExit as error:
+            return str(error)
+        finally:
+            if name == "first":
+                first_finished.set()
+        return "success"
+
+    monkeypatch.setattr(sdd_tracker, "session_alias", alias)
+    monkeypatch.setattr(store, "session_alias", alias)
+    monkeypatch.setattr(fcntl, "flock", observe_lock)
+    monkeypatch.setattr(tracker, "_mark", pause_before_write)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(attempt, "first")
+        assert first_at_write.wait(5)
+        second = pool.submit(attempt, "second")
+        assert first.result(timeout=6) == "success"
+        assert "held by another session: first" in second.result(timeout=6)
 
 
 def test_a_local_map_keeps_its_handoffs_and_gets_the_gists(world, run):

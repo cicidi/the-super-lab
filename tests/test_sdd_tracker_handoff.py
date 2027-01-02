@@ -406,3 +406,19 @@ def test_codex_sessions_in_one_checkout(world, run, form, monkeypatch, local):
     assert run("claim", ticket)[0] == 0
     monkeypatch.setenv("CODEX_THREAD_ID", "private-thread-a")
     assert "Not released" in run("handoff", "--file", form(listed))[1]
+
+
+def test_local_session_can_reclaim_in_the_same_second(world, run, form, monkeypatch):
+    world.use_local()
+    now = ago(0)
+    monkeypatch.setattr("sdd_tracker.now", lambda: now)
+    monkeypatch.setattr("sdd_tracker_handoff.now", lambda: now)
+    body = world.file("b.md", "Do.\n\nVerify: ok\n")
+    ticket = "TICKET-01-x"
+    assert run("add", "x", "--type", "ticket", "--body-file", str(body))[0] == 0
+    assert run("claim", ticket)[0] == 0
+    assert "Released for" in run("handoff", "--file", form(ticket))[1]
+    assert run("claim", ticket)[0] == 0
+    assert "holds it already" in run("claim", ticket)[1]
+    assert "Released for" in run("handoff", "--file", form(ticket))[1]
+    assert run("claim", ticket)[0] == 0

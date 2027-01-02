@@ -52,6 +52,11 @@ def _workable(tracker, said: str) -> dict:
 
 
 def claim(tracker, args) -> None:
+    with tracker.mutation(args.issue):
+        _claim(tracker, args)
+
+
+def _claim(tracker, args) -> None:
     issue = _workable(tracker, args.issue)
     if not issue["open"]:
         sys.exit(f"{named(issue)} is closed. Tell the user; reopening it is the user's call.")
@@ -102,6 +107,11 @@ def _into_section(body: str, heading: str, line: str) -> str:
 
 
 def done(tracker, args) -> None:
+    with tracker.mutation(args.issue):
+        _done(tracker, args)
+
+
+def _done(tracker, args) -> None:
     issue = _workable(tracker, args.issue)
     if (held := holds(issue)) and not owns(held):
         sys.exit(f"Cannot finish {named(issue)}: held by another session: {held}.")

@@ -131,12 +131,16 @@ def handoff(tracker, args) -> None:
     main, me = main_issue(tracker, create=tracker.private), who()
     seen = _send(tracker, args.file, text, main)
     for one in (i for i in listed if i["open"]):
-        held = holds(tracker.issue(one["id"]))
-        if held and not owns(held):
-            print(f"Not released, another session holds it: {named(one)} — {held}")
-        else:
-            tracker.comment(one["id"], f"handed-off: {session_alias() or 'unclaimed'} {me} {now()} — see {seen}")
-            print(f"Released for the next session: {named(one)}")
+        with tracker.mutation(one["id"]):
+            current = tracker.issue(one["id"])
+            if not current["open"]:
+                continue
+            held = holds(current)
+            if held and not owns(held):
+                print(f"Not released, another session holds it: {named(one)} — {held}")
+            else:
+                tracker.comment(one["id"], f"handed-off: {session_alias() or 'unclaimed'} {me} {now()} — see {seen}")
+                print(f"Released for the next session: {named(one)}")
     if main and _phase(main):
         # On a public tracker no line of the handoff is shown, as its text is not.
         first = re.sub(r"^[-*\s]+", "", values["本次做了"].splitlines()[0]) if tracker.private else "handoff kept off this public tracker"
