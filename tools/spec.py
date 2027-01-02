@@ -164,12 +164,13 @@ def tables(prose: list[str], title: str = ""):
 
 
 def heading(prose: list[str], ident: str) -> int | None:
-    form = re.compile(rf"#{{2,4}} [*~]*{ident}(?![-A-Za-z0-9])")
+    form = re.compile(rf"#{{2,4}}[ \t]+[*~]*{ident}(?![-A-Za-z0-9])")
     return next((n for n, line in enumerate(prose) if form.match(line)), None)
 
 
 def next_heading(prose: list[str], at: int, depth: int) -> int:
-    return next((n for n in range(at + 1, len(prose)) if re.match(rf"#{{1,{depth}}} ", prose[n])), len(prose))
+    form = re.compile(rf"#{{1,{depth}}}[ \t]+")
+    return next((n for n in range(at + 1, len(prose)) if form.match(prose[n])), len(prose))
 
 
 def above(lines: list[str], at: int) -> int:
@@ -337,7 +338,7 @@ def add_to_entry(lines: list[str], ident: str, line: str) -> bool:
     at = heading(prose, ident)
     if at is None:
         return False
-    end = next_heading(prose, at, len(prose[at].split(" ")[0]))
+    end = next_heading(prose, at, len(prose[at].split()[0]))
     if line not in prose[at:end]:
         end = above(lines, end)
         lines[end:end] = ["", line]

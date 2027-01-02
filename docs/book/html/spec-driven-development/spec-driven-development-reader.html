@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git cb4ec41b -->
+<!-- SDD reader · source .md · git 573d0946 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -3263,7 +3263,7 @@ flowchart TD
 <a id="impl-ai--检查脚本认真实文档的写法"></a><h3 id="IMPL-AI">IMPL-AI — 检查脚本认真实文档的写法</h3>
 <p><strong>状态：</strong> 已完成 2026-12-05（47425e9）</p>
 <p><strong>目标：</strong> 未决问题清单和 Decision Log 的三个检查，原来在真实文档上从不报错：<code>open_questions.py</code>、<code>counts.py</code> 只认带 <code>role: open-questions</code> 的文件，<code>decision_log.py</code> 只查表头。现在未决问题检查读 <code>## Open Questions</code> 下的五列表格（编号、五格、是否阻塞）；Decision Log 和 Judgment Log 多查两条：新的在上，每条没划掉的记录在附录里有一节。附录那一节写得好不好，仍由 spec-review 判断。<code>resolved_refs.py</code> 同样不报错，是 IMPL-AJ。</p>
-<p><strong>还查不到的：</strong> <code>counts.py</code> 现在会数表格的行，但只比对英文的「all N questions」；真实文档没有这句话，所以它仍然不会报。</p>
+<p><strong>还查不到的：</strong> 当时 <code>counts.py</code> 只比对英文的「all N questions」和行数；后来也比按状态的数量，见 <a href="features/spec-checks/design/spec-checks-design-rules.html#dsgn-d--哪些检查对哪个目标运行">spec-checks/DSGN-D</a>。真实文档没有这种句子，所以它在真实文档上仍然不报。</p>
 <p><strong>标准没写明、脚本这样处理的两点：</strong> 表格必须正好五列；「是否阻塞」以 yes、no、是、否开头，后面可以写原因。每格都不能空。要不要写进标准，等人决定。</p>
 <p><strong>Decision Log 的行：</strong> 编号不是纯编号（带链接、加粗）或 Date 一格没有日期的行会报，因为顺序和附录在这种行上查不了。代码块里的例子不算。</p>
 <p><strong>登记表：</strong> 附录检查只看有没有 <code>### 编号</code> 一节，报在 <code>decision_log</code> 名下。「每条都有一节说明」仍标为由 spec-review 判断：理由写得好不好，脚本不看。</p>
@@ -3939,6 +3939,11 @@ flowchart TD
 <td>0.15.5</td>
 <td>2026-12-28</td>
 <td>IMPL-BJ 完成：范例已认可</td>
+</tr>
+<tr>
+<td>0.15.6</td>
+<td>2027-01-02</td>
+<td>IMPL-AI：counts.py 后来也比按状态的数量，改正一句（#158）</td>
 </tr>
 </tbody></table>
 </div>
