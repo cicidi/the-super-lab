@@ -27,7 +27,7 @@ def check_section_refs(path: Path, text: str | None = None) -> list[Finding]:
     section_links = _SEC.findall(prose)
     if not section_links:
         return findings
-    numbers = set(_NUMBERED_HEADING.findall(prose))
+    numbers = set(_NUMBERED_HEADING.findall(_prose(raw, keep_inline_code=True)))
     anchors = _ids(raw)
     for num, frag in section_links:
         if num not in numbers and unquote(frag) not in anchors:
