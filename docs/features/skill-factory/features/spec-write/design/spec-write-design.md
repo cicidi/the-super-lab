@@ -76,19 +76,19 @@ spec 文档由不同的会话、不同的模型来写。没有统一的写法时
 
 **DSGN-G 起点。** 做 spec 的事从这个 skill 开始，用户不用先知道别的 SDD skill（PRD-H，[SDD 的 ARD-EI](../../../../spec-driven-development/decision-history/spec-driven-development-decision-history.md#ard-ei)）。第 0 步先弄清现在在哪一步，看三处：检出的 `AGENTS.local.md`（旧名字见 skill-factory 的 [DSGN-BV](../../../design/skill-factory-design.md)）里有没有 feature；`docs/features/<f>/` 下有哪些文档；用户这次带来了什么。然后用最多三行告诉用户：现在在哪一步，这次做什么，做完以后是什么。说完接着往下做，不等用户回话；这三处看得出来的事不问用户。
 
-下表用到四个词。检出是仓库的主目录，或者它的一个 worktree。hook 是 walter-worker 装的脚本，Claude Code 改文件之前自动运行它，检出没有 feature 时它拒绝修改。Skill 工具是 agent 用来加载另一个 skill 的工具。分拣表是 spec-ingest 把材料拆成一条一条、标好各归哪种文档的表。
+下表用到四个词。检出是仓库的主目录，或者它的一个 worktree。hook 是 walter-worker 装的脚本，Claude Code 改文件之前自动运行它，检出没有 feature 时它拒绝修改。加载按 skill-factory 的 DSGN-BG：Claude Code 用 Skill 工具，Codex 读已安装的 SKILL.md，在原会话执行。分拣表是 spec-ingest 把材料拆成一条一条、标好各归哪种文档的表。
 
 | 现在的情况 | 怎么走 |
 |---|---|
 | 还没有 feature：检出的 `AGENTS.local.md` 里没有 feature，或者 feature 还没有目录 | 和用户定下这件事归哪个 feature；装了 walter-worker 时，用 `ww feature activate` 把它设进这个检出，hook 拒绝修改时给出的也是这条命令（SDD pipeline 的 [PIPE-H-J](../../../../spec-driven-development/features/pipeline/design/pipeline-design-feature-context.md#pipe-h-j--没有-feature-时怎么补)）。先设好再用脚本写文件，因为 hook 不一定认得出脚本写的文件。然后从第 1 步做起。目录等人确认名字和拆分以后才建（第 3 步） |
-| 手里有材料、还没有文档：结论已经在对话里，或者在本地的 md、pdf、txt 文件里，spec-ingest 还没有分拣过 | 用 Skill 工具调用 spec-ingest；它把分拣表交回来，再从第 1 步做起。带着分拣表回来时不再调用它 |
+| 手里有材料、还没有文档：结论已经在对话里，或者在本地的 md、pdf、txt 文件里，spec-ingest 还没有分拣过 | 加载 spec-ingest；它把分拣表交回来，再从第 1 步做起。带着分拣表回来时不再调用它 |
 | 有草稿要写完 | 从第 1 步做起 |
 | 要改已有的文档 | 从第 1 步做起 |
 | 写完了等审查 | 从第 14 步做起 |
 
 做完以后是什么：前四种情况是审查（第 14 步），审查以后是提交。impl-plan 审查并提交以后是 spec-ticket 开工单；这一步只告诉用户，不自己运行。
 
-审查这一步（第 14 步）：提交前先问要不要跑 spec-review；哪种提交不用问、用户说不跑怎么记，见 SDD pipeline 的 [PIPE-A-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-a--流程必须做到的事)。用户说要，就用 Skill 工具调用 spec-review，在同一个会话里；报告写完以后回到第 14 步。用户在别的时候要求审查，直接调用，不再问。spec-review 仍然可以单独叫。
+审查这一步（第 14 步）：提交前先问要不要跑 spec-review；哪种提交不用问、用户说不跑怎么记，见 SDD pipeline 的 [PIPE-A-D](../../../../spec-driven-development/features/pipeline/design/pipeline-design.md#pipe-a--流程必须做到的事)。用户说要，就加载 spec-review，在同一个会话里；报告写完以后回到第 14 步。用户在别的时候要求审查，直接调用，不再问。spec-review 仍然可以单独叫。
 
 ## Flow
 
@@ -108,7 +108,7 @@ flowchart TD
   tell["用最多三行告诉用户：现在在哪一步、<br/>这次做什么、做完以后是什么；<br/>说完接着做，不等回话"]
   where{"是哪一种情况？"}
   nofeat["还没有 feature：和用户定下这件事归哪个 feature；<br/>装了 walter-worker 时，先用 ww feature activate 设好；<br/>目录等人确认名字和拆分以后才建（第 3 步）"]
-  ingest[["手里有材料、还没有文档，spec-ingest 还没有<br/>分拣过：用 Skill 工具调用 spec-ingest，<br/>它把分拣表交回来"]]
+  ingest[["手里有材料、还没有文档，spec-ingest 还没有<br/>分拣过：加载 spec-ingest，<br/>它把分拣表交回来"]]
   toP(["转到：Process：第 1 到 5 步"])
   toRev(["转到：提交之前"])
   start --> s0
@@ -396,13 +396,13 @@ flowchart TD
 flowchart TD
   start(["开始：提交之前（第 1、14、15 步）"])
   asked(["开始：用户在别的时候要求审查"])
-  revNow[["14. 不再问，直接用 Skill 工具<br/>调用 spec-review"]]
+  revNow[["14. 不再问，直接加载 spec-review"]]
   back(["结束：回到原来做到的那一步"])
   only{"14. 这次提交只改了任务状态<br/>和测试结果吗？"}
   skipQ["既不用问那个问题，<br/>也不用写 Spec-Review 行"]
   ask[/"14. 问要不要运行 spec-review"/]
   ans{"用户怎么回答？"}
-  rev[["用 Skill 工具调用 spec-review，在同一个会话里；<br/>报告写完后回到这里"]]
+  rev[["加载 spec-review，在同一个会话里；<br/>报告写完后回到这里"]]
   path["commit message 里的 Spec-Review 行：<br/>审查报告的路径"]
   skipped["commit message 里的 Spec-Review 行：<br/>skipped by user（用户没有这样说，<br/>就绝不这样写）"]
   trk["再加一行 Tracker：写明第 1 步的<br/>map issue 或 ticket；第 15、16 步做完才提交"]

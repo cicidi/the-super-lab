@@ -31,7 +31,7 @@ last_verified: 2026-12-28
 
 ## Design
 
-**DSGN-A 契约。** 下表原来是 SDD 的 skill 契约里的一行，规定这个 skill 的边界（PRD-A 到 PRD-F）。
+**DSGN-A 契约。** 从 spec-write 进入时，按 skill-factory 的 DSGN-BG 接收变更文档，完成后把报告路径交回原步骤。下表原来是 SDD 的 skill 契约里的一行，规定这个 skill 的边界（PRD-A 到 PRD-F）。
 
 | 项 | 内容 |
 |---|---|
@@ -80,7 +80,7 @@ Full Adversarial Review 要两个互不相见的 reviewer。启动不了子 agen
 ```mermaid
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
-  start(["开始：skill 被调用"])
+  start(["开始：独立调用或接收 spec-write 的变更文档"])
   which{"要做哪一种审查？"}
   s0["审查之前的准备<br/>（图在「审查之前」一节）"]
   toA(["转到：设计审查"])

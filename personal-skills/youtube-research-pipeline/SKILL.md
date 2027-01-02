@@ -41,6 +41,10 @@ Spec: `docs/features/skill-factory/features/youtube-research/design/youtube-rese
 
 **What leaves this machine.** Search words and page requests of the research agents and of the picture search. Give the agents no private names, figures or text from the user's material to search for; when the material is confidential, ask the user before Phase 1. The finished page stays here.
 
+In Codex resolve symlinks on the installed SKILL.md. Read local files beside it and substitute the parent of its skill folder for `${CLAUDE_PLUGIN_ROOT}` in commands. For nested calls read the named installed SKILL.md in this session with the same inputs and return with its result.
+
+Before outbound work (including downloads, connectors and delegated searches), check separately and wait. Read the first `offline:` line in order from the project root’s `AGENTS.local.md`, `CLAUDE.local.md`, then `~/.claude/CLAUDE.md`. Match case-insensitively. No line or a trimmed value of false permits online work. Otherwise use local resources only. Pass that limit to delegates and report skipped steps. Use available web search and image tools. Stop before Phase 1 without three authorized parallel agents. Never substitute serial work. Use the documented fallback for missing tools or services, otherwise stop at the affected step and report the dependency.
+
 ## When to Use
 
 - You have a topic and want a complete YouTube video package from scratch
@@ -120,7 +124,7 @@ and the text of the others was saved. Tell the user every `[failed]`,
 
 `${CLAUDE_PLUGIN_ROOT}` is the folder that holds this plugin's skill folders (the-super-lab's
 `personal-skills/`); Claude Code fills it in. Where it is left as written (a copied install),
-use the folder the skills were copied into, such as `~/.claude/skills/`.
+use the installed personal package root.
 
 If text already exists (research doc, notes), skip this phase entirely.
 If the user gives only a topic, skip it too and start the research from the topic.

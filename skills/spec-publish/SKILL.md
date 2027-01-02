@@ -5,7 +5,7 @@ description: |
   refreshed, or asks where the spec website on localhost is. The target is the
   walter-worker dashboard's website on localhost:8099, not GitHub Pages.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - publish spec
@@ -22,7 +22,7 @@ metadata:
 
 Spec sites are deployed to this machine, on the website of the walter-worker dashboard: `http://localhost:8099/specs/` lists every project and `http://localhost:8099/specs/<project>/` shows one. "Deploy", "publish" and "release" a spec site always mean this address. The website links to each project's own `docs/book/html`; nothing is copied. It may be reachable from other machines. That is intended: the dashboard password protects it, and without a password the dashboard refuses to listen beyond this machine.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/design/spec-publish-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-publish/design/spec-publish-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## When to Use
 

@@ -26,6 +26,10 @@ Spec: `docs/features/skill-factory/features/luma-event-scout/design/luma-event-s
 
 **What leaves this machine.** Requests to Luma, and the names of speakers to the sites `maigret` searches. Registering sends the user's name, email and answers to Luma, and accepts the event's terms and consent boxes: say this when you ask which events to register for. Nothing is submitted without that approval.
 
+In Codex resolve symlinks on the installed SKILL.md. Read local files beside it and substitute the parent of its skill folder for `${CLAUDE_PLUGIN_ROOT}` in commands.
+
+Before outbound work (including downloads, connectors and delegated searches), check separately and wait. Read the first `offline:` line in order from the project root’s `AGENTS.local.md`, `CLAUDE.local.md`, then `~/.claude/CLAUDE.md`. Match case-insensitively. No line or a trimmed value of false permits online work. Otherwise use local resources only. Pass that limit to delegates and report skipped steps. Stop before ranking if the Luma API is unavailable. Use the documented fallback for missing tools or services, otherwise stop at the affected step and report the dependency.
+
 ## Skill Dependencies
 
 - `maigret`: used for speaker background checks — searches across social media, GitHub, and forums for username presence. Install: `pip install maigret`. Reference: https://github.com/soxoj/maigret

@@ -11,7 +11,7 @@ description: |
   blocking edges, and on rerun adds only new IMPLs. It owns claim, done,
   handoff and resume, and one ticket for clear small work (SDD ARD-CT).
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - spec ticket
@@ -42,7 +42,7 @@ metadata:
 
 # spec-ticket
 
-`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from.
+`${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 The tracker holds the tickets, the progress and the handoff of a feature, so that every branch, worktree and session sees them. A script does the fixed steps there. You decide what to do and write the texts. The tracker never writes back into spec docs.
 If this file and the design disagree, the design wins.

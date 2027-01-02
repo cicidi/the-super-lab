@@ -27,6 +27,10 @@ Spec: `docs/features/skill-factory/features/create-video-workflow/design/create-
 
 **What leaves this machine.** Phase 1 fetches the links given as sources. Making pictures and clips sends the prompts, and any reference picture, to the cloud service hvg is set to, which costs money. Phase 7 uploads the finished work. Everything else stays here. When the material must not leave the machine, say so in Phase 0: make no cloud pictures or clips, and end Phase 7 with export-ready files.
 
+In Codex resolve symlinks on the installed SKILL.md. Read local files beside it and substitute the parent of its skill folder for `${CLAUDE_PLUGIN_ROOT}` in commands. For nested calls read the named installed SKILL.md in this session with the same inputs and return with its result.
+
+Before outbound work (including downloads, connectors and delegated searches), check separately and wait. Read the first `offline:` line in order from the project root’s `AGENTS.local.md`, `CLAUDE.local.md`, then `~/.claude/CLAUDE.md`. Match case-insensitively. No line or a trimmed value of false permits online work. Otherwise use local resources only. Pass that limit to delegates and report skipped steps. Stop before audience review if an independent agent cannot inspect the output. Use the documented fallback for missing tools or services, otherwise stop at the affected step and report the dependency.
+
 ## When to Use
 
 - The user has research docs, notes, papers, or reference materials

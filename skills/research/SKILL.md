@@ -11,7 +11,7 @@ description: |
   interview me, stress-test a plan, "what am I missing", brainstorm, compare
   approaches, which option, design doc, quiz me.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - research
@@ -48,7 +48,7 @@ metadata:
 The one entry for finding things out. Work out what the user wants, read the
 one method file for it, and do the work. The user does not pick a method.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/research/design/research-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/research/design/research-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## When to Use
 

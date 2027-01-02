@@ -6,7 +6,7 @@ description: |
   spec-review to review one. This file only says where the notes on the phases
   Create, Map, Converge and Downstream are now.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   spec_bundle_version: "1.0.102"
   spec_built_at: "2026-12-28"
@@ -20,7 +20,7 @@ metadata:
 
 **Not an entry skill (ARD-AJ).** Start any spec work with **spec-write**. This file only says where each part of the pipeline is.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it is the checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/features/pipeline/design/pipeline-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 | You need | Go to |
 |---|---|

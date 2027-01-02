@@ -9,7 +9,7 @@ description: |
   run a command, also when the issue looks small. Not for a fix or a feature
   that is to be built now, and not for tickets from an impl-plan (`spec-ticket`).
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - file issue
@@ -27,7 +27,7 @@ asking: look for duplicates, talk it through, draft the requirements and the
 implementation, and file it after the user's yes. The issue is the end of the work. Never
 write code, make a branch or open a pull request here.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/github-issue-reporter/design/github-issue-reporter-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/github-issue-reporter/design/github-issue-reporter-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## When to Use
 

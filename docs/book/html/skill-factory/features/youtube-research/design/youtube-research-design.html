@@ -47,7 +47,7 @@
 <h3 id="design">Design</h3>
 <p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 五个阶段。</strong> 顺序是：Phase 0 图片转文字、Phase 1 三路调研、Phase 1b 汇总、Phase 2 反方辩论、Phase 3+4 写 HTML、Phase 5 整理文件（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-A">PRD-A</a>）。 题目不限；同一套流程用于任何题目（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-J">ARD-J</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Phase 0：图片转文字。</strong> 只有用户给了图片文件夹时才跑；已有文字，或者只有一个题目，就跳过（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-H">PRD-H</a>）。 命令是 <code>python3 &quot;${CLAUDE_PLUGIN_ROOT}/pic-to-txt/ocr.py&quot; &lt;folder&gt; --lang auto</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>）。 有图片读不了时，这个脚本怎么退出、留下什么，见 pic-to-txt 的 <a href="../../pic-to-txt/design/pic-to-txt-design.html">DSGN-E</a>。读不了、不完整、没认出文字或不收的图，每一张都要告诉用户。 <code>${CLAUDE_PLUGIN_ROOT}</code> 是个人包的根；它没有被填上时（复制安装），改用 skill 被复制到的文件夹，例如 <code>~/.claude/skills/</code>，运行那里的 <code>pic-to-txt/ocr.py</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-B">ARD-B</a>、skill-factory 的 <a class="id-ref" href="../../../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）。</p>
-<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 1：三路调研。</strong> 同时派出三个子 agent，题目和已有材料相同，方向不同（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字也一并交给它们，作为调研的基础（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-L">PRD-L</a>）。 SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换题目时改用同类的来源（<a class="id-ref" href="#QUES-C">QUES-C</a>）。 每个数据都要附 URL 出处，而且要打开过那一页、看到那个数；只在搜索摘要里见过的不算（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-M">ARD-M</a>）。关键图表用 Playwright 截图存到 <code>screenshots/</code>（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。漏截的图，派回对应的 agent 补截一次；还是截不到，就留下链接，并写明没有截图。 三个 agent 的原始结果分别写到 <code>raw/agent-*-output.md</code>。</p>
+<p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Phase 1：三路调研。</strong> 没有授权或并行能力时停下说明，否则同时派出三个子 agent，题目和已有材料相同，方向不同（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-C">PRD-C</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-I">ARD-I</a>）。 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字也一并交给它们，作为调研的基础（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-L">PRD-L</a>）。 SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换题目时改用同类的来源（<a class="id-ref" href="#QUES-C">QUES-C</a>）。 每个数据都要附 URL 出处，而且要打开过那一页、看到那个数；只在搜索摘要里见过的不算（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-M">ARD-M</a>）。关键图表用 Playwright 截图存到 <code>screenshots/</code>（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。漏截的图，派回对应的 agent 补截一次；还是截不到，就留下链接，并写明没有截图。 三个 agent 的原始结果分别写到 <code>raw/agent-*-output.md</code>。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Phase 1b：汇总。</strong> 三个都做完后，第四个 agent 合并结果、去重、交叉核对出处，并标出互相矛盾的地方（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-B">PRD-B</a>）。 产出两个文件：<code>research/</code> 下的调研文档，和列出全部出处的 <code>.evidence.md</code>。 没有出处的数据再找一次；还是没有，就不写进调研文档，只在 <code>.evidence.md</code> 里记成没有出处。</p>
 <p><strong id="DSGN-E"><a id="dsgn-e"></a><a class="id-ref" href="#DSGN-E">DSGN-E</a> Phase 2：反方辩论。</strong> 另派一个 agent 扮演反方，逐条反驳主要结论（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-D">PRD-D</a>）。 它要问：数据是不是挑过的、方法有没有问题、怀疑者会怎么说，并上网找反例。反例的数字和调研的数字遵守同一条规则：打开过出处才算（<a class="id-ref" href="#DSGN-C">DSGN-C</a>）。 哪个论断找不到外部反例，就按数据的局限写一条反方意见，并写明没有找到外部证据。 记录写到 <code>raw/advocate-discussion/</code>（<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。</p>
 <p><strong id="DSGN-F"><a id="dsgn-f"></a><a class="id-ref" href="#DSGN-F">DSGN-F</a> Phase 3+4：文字稿。</strong> 一个 agent 把调研和辩论写成一个 HTML（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-F">PRD-F</a>、<a class="id-ref" href="../decision-history/youtube-research-decision-history.html#ARD-H">ARD-H</a>）。 语气像跟朋友聊天，长度约 2500 到 5000 词，读完 10 到 20 分钟（<a class="id-ref" href="../prd/youtube-research-prd.html#PRD-E">PRD-E</a>）。 结构是：开场钩子、背景、主要发现、反方观点、结论、出处；每个数字旁边都标出处。</p>
@@ -67,7 +67,7 @@ flowchart TD
   imgs{&quot;用户有没有给图片文件夹&lt;br/&gt;（截图、扫描的幻灯片）？&quot;}
   inst{&quot;CLAUDE_PLUGIN_ROOT 这个变量&lt;br/&gt;被 Claude Code 填上了吗？&quot;}
   ocrInst[[&quot;运行 CLAUDE_PLUGIN_ROOT 下&lt;br/&gt;pic-to-txt/ocr.py，&lt;br/&gt;对 FOLDER 加 --lang auto&quot;]]
-  ocrRepo[[&quot;用 skill 被复制到的文件夹&lt;br/&gt;（例如 ~/.claude/skills/）下的&lt;br/&gt;pic-to-txt/ocr.py&quot;]]
+  ocrRepo[[&quot;用安装路径解析出的个人包根下的&lt;br/&gt;pic-to-txt/ocr.py&quot;]]
   first[&quot;Phase 0 必须（MUST）在 Phase 1 之前完成&quot;]
   txt{&quot;是否已经有文字&lt;br/&gt;（调研文档、笔记）？&quot;}
   skip[&quot;整个 Phase 0 跳过&quot;]
@@ -99,7 +99,9 @@ flowchart TD
   shots{&quot;关键的数据图表是否都截了图，&lt;br/&gt;而不只是给了链接？&quot;}
   toP1b([&quot;转到：Phase 1b&quot;])
   retake[&quot;派回对应的 agent 补截一次；&lt;br/&gt;还是截不到，就留链接，&lt;br/&gt;并写明没有截图&quot;]
-  start --&gt; launch
+  start --&gt; ready{&quot;有授权和所需的派工能力吗？&quot;}
+  ready --&gt;|否| halt([&quot;停下说明&quot;])
+  ready --&gt;|是| launch
   launch --&gt; rules
   rules --&gt; agA
   rules --&gt; agB
@@ -153,7 +155,9 @@ flowchart TD
   d4[&quot;4. 写 raw/advocate-discussion/&lt;br/&gt;DATE-advocate-debate.md&quot;]
   toP34([&quot;转到：Phase 3+4&quot;])
   limit[&quot;给缺的论断按数据的局限&lt;br/&gt;写一条反方意见，并写明&lt;br/&gt;没有找到外部证据&quot;]
-  start --&gt; launch
+  start --&gt; ready{&quot;有授权和所需的派工能力吗？&quot;}
+  ready --&gt;|否| halt([&quot;停下说明&quot;])
+  ready --&gt;|是| launch
   launch --&gt; d1
   d1 --&gt; d2
   d2 --&gt; d3
@@ -176,7 +180,9 @@ flowchart TD
   cite[&quot;每个数据都有看得见的出处标注&lt;br/&gt;（小字或上标）&quot;]
   inHtml[&quot;文字稿就放在 HTML 里面：不要另外&lt;br/&gt;生成分开的 HTML 文件和文字稿文件&quot;]
   toImg([&quot;转到：Phase 3+4 找配图&quot;])
-  start --&gt; launch
+  start --&gt; ready{&quot;有授权和所需的派工能力吗？&quot;}
+  ready --&gt;|否| halt([&quot;停下说明&quot;])
+  ready --&gt;|是| launch
   launch --&gt; tone
   tone --&gt; len
   len --&gt; struct
@@ -231,7 +237,9 @@ flowchart TD
   left{&quot;还有没搜满 3 次的段落吗？&quot;}
   toFind([&quot;转到：Phase 3+4 找配图&lt;br/&gt;（只找这些段落）&quot;])
   tell[&quot;用现有的图继续；交付时告诉用户&lt;br/&gt;哪些段落没有图、全文有几张&quot;]
-  start --&gt; launch
+  start --&gt; ready{&quot;有授权和所需的派工能力吗？&quot;}
+  ready --&gt;|否| halt([&quot;停下说明&quot;])
+  ready --&gt;|是| launch
   launch --&gt; r1
   r1 --&gt; r2
   r2 --&gt; generic

@@ -147,6 +147,14 @@ def test_readme_and_the_folders_must_agree(tmp_path, capsys, monkeypatch):
     # A skill written here also names its spec (skill-factory ARD-J).
     (tmp_path / "demo-design.md").write_text("# demo\n\n## Flow\n", encoding="utf-8")
     (d / "SKILL.md").write_text(SKILL + "\nSpec: `demo-design.md` in this repository.\n", encoding="utf-8")
+    assert check_skills.main([]) == 1
+    assert "expected demo in S" in capsys.readouterr().out
+    (tmp_path / "CLIENTS.md").write_text("| demo | S | none | git | Listed | Listed |\n")
+    path = d / "SKILL.md"
+    path.write_text(path.read_text() + "Client workflow and Offline. Call the Skill tool with demo.\n")
+    assert check_skills.main([]) == 1
+    assert "portable loading" in capsys.readouterr().out
+    path.write_text(path.read_text().replace("Call the Skill tool with", "Load"))
     assert check_skills.main([]) == 0
 
 

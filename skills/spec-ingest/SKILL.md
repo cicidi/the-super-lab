@@ -8,7 +8,7 @@ description: |
   confirmation, then hands the sort table to spec-write. Never writes
   committed spec docs itself.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - spec ingest
@@ -37,7 +37,7 @@ metadata:
 
 This skill reads information that is already there and sorts it into spec document types. It never writes a committed spec document: **spec-write** is the only writer, and it gets the sort table. Do not interview the user for new content; sort only what the input says.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-ingest/design/spec-ingest-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## 1. Check the input (DSGN-A)
 
@@ -107,7 +107,7 @@ Show the table and ask one question: are the sorting and the feature name right?
 
 ## 7. Hand off to spec-write (DSGN-F)
 
-Call the Skill tool with **spec-write**, and give it the path of the sort table, the confirmed feature or name, the list of inputs, and the `UNKNOWN` list.
+Load `spec-write` in this session and give it the path of the sort table, the confirmed feature or name, the list of inputs, and the `UNKNOWN` list.
 
 ## 8. Report (DSGN-I)
 

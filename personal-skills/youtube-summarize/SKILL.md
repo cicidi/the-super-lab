@@ -40,6 +40,10 @@ Spec: `docs/features/skill-factory/features/youtube-summarize/design/youtube-sum
 
 **What leaves this machine.** Requests to YouTube for the one video. Whisper and OCR run here. For a recording that is already on this machine, use `transcribe-audio`: it sends nothing.
 
+In Codex resolve symlinks on the installed SKILL.md. Read local files beside it and substitute the parent of its skill folder for `${CLAUDE_PLUGIN_ROOT}` in commands. For nested calls read the named installed SKILL.md in this session with the same inputs and return with its result.
+
+Before outbound work (including downloads, connectors and delegated searches), check separately and wait. Read the first `offline:` line in order from the project root’s `AGENTS.local.md`, `CLAUDE.local.md`, then `~/.claude/CLAUDE.md`. Match case-insensitively. No line or a trimmed value of false permits online work. Otherwise use local resources only. Pass that limit to delegates and report skipped steps. Use the documented fallback for missing tools or services, otherwise stop at the affected step and report the dependency.
+
 ## When to Use
 
 - User provides a YouTube URL and asks "what is this video about?"

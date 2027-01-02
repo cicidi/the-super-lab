@@ -9,7 +9,7 @@ description: |
   failing test, just enough code. Two modes: basic red-green-refactor and a
   full multi-agent loop that corrects itself.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - tdd
@@ -28,7 +28,7 @@ Two-mode test-driven development. Basic mode is classic red-green-refactor
 through public interfaces. Auto mode is a continuous multi-agent TDD loop
 with arbitration judge and quality judge — never stops until the Completion Criteria are met.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/auto-tdd/design/auto-tdd-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/auto-tdd/design/auto-tdd-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## When to Use
 
