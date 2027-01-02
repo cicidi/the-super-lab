@@ -19,9 +19,11 @@ import fcntl
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
+from contextlib import suppress
 from datetime import datetime
 from pathlib import Path
 
@@ -324,21 +326,68 @@ def apply_list(root: Path, list_file: Path, dry: bool, issues_file: Path | None)
         print(f"  {row['路径']}  {'跳过：' + problem if problem else said[0] + (f'；一共 {len(said)} 个文件' if len(said) > 1 else '')}")
 
 
+def trash_file_stamp(info: os.stat_result) -> tuple[int, ...]:
+    return info.st_dev, info.st_ino, info.st_mode, info.st_size, info.st_mtime_ns
+
+
+def purge_trash_batch(batch: Path, files: dict[Path, tuple[int, ...]], directories: set[Path]) -> dict[Path, str]:
+    """Map each confirmed path to its skip reason, or an empty string if unlinked."""
+    result = dict.fromkeys(files, "文件已经不在原处")
+    try:
+        for directory, subdirs, names, fd in os.fwalk(batch, topdown=False, follow_symlinks=False):
+            for name in names + subdirs:  # A symlink to a directory is listed under subdirs.
+                path = Path(directory) / name
+                if path not in files:
+                    continue
+                try:
+                    info = os.stat(name, dir_fd=fd, follow_symlinks=False)
+                    if trash_file_stamp(info) != files[path]:
+                        result[path] = "确认期间文件发生变化"
+                        continue
+                    os.unlink(name, dir_fd=fd)
+                except OSError as error:
+                    result[path] = error.strerror or str(error)
+                else:
+                    result[path] = ""
+            for name in subdirs:
+                if Path(directory) / name in directories:
+                    with suppress(OSError):
+                        os.rmdir(name, dir_fd=fd)
+    except OSError as error:
+        for path, problem in result.items():
+            if problem:
+                result[path] = error.strerror or str(error)
+    with suppress(OSError):
+        batch.rmdir()
+    return result
+
+
 def empty_trash(root: Path, dry: bool) -> None:
     trash = root / scan.STATE / "trash"
-    if trash.is_symlink() or not trash.is_dir():
+    if not trash.is_dir() or trash.resolve() != trash:
         return
     due = []
     for batch in sorted(trash.iterdir()):
         match = BATCH.fullmatch(batch.name)
         if match and batch.is_dir() and not batch.is_symlink() \
                 and (datetime.now().date() - datetime.strptime(match[1], "%Y-%m-%d").date()).days >= TRASH_DAYS:
-            due.append((batch, sorted(p for p in batch.rglob("*") if p.is_symlink() or not p.is_dir())))
-    count = sum(len(files) for _, files in due)
+            files, directories = {}, set()
+            for path in sorted(batch.rglob("*")):
+                try:
+                    info = path.lstat()
+                except FileNotFoundError:
+                    continue
+                if stat.S_ISDIR(info.st_mode):
+                    directories.add(path)
+                else:
+                    files[path] = trash_file_stamp(info)
+            if files:
+                due.append((batch, files, directories))
+    count = sum(len(files) for _, files, _ in due)
     if not count:
         return
     print(f"\n回收目录里有 {count} 个文件放满了 {TRASH_DAYS} 天。删了就找不回来：")
-    for batch, files in due:
+    for _, files, _ in due:
         for file in files:
             print(f"  {file.relative_to(trash)}")
     if dry:
@@ -346,11 +395,19 @@ def empty_trash(root: Path, dry: bool) -> None:
     if not ask(f"确定彻底删除的话，输入文件数（{count}）：", count):
         print("输入的数不对，回收目录没有动。")
         return
-    for batch, files in due:
-        shutil.rmtree(batch)
-        for file in files:
-            log(root, f"彻底删除 `{file.relative_to(root)}`：在回收目录放满了 {TRASH_DAYS} 天")
-    print(f"彻底删除了 {count} 个文件。")
+    if not trash.is_dir() or trash.resolve() != trash:
+        print("回收目录的位置发生变化，什么都没有动。")
+        return
+    removed = 0
+    for batch, files, directories in due:
+        for file, problem in purge_trash_batch(batch, files, directories).items():
+            if problem:
+                print(f"  跳过 {file.relative_to(trash)}：{problem}")
+                log(root, f"跳过 `{file.relative_to(root)}`：{problem}")
+            else:
+                removed += 1
+                log(root, f"彻底删除 `{file.relative_to(root)}`：在回收目录放满了 {TRASH_DAYS} 天")
+    print(f"彻底删除了 {removed} 个文件。")
 
 
 def dry_git(cwd: Path, *args: str, git=scan.git) -> str:

@@ -87,7 +87,8 @@ or picture that an old page uses comes onto the list only after that page has go
 
 - Ignored by git: they move to `docs/state/spec-cleanup/trash/<time>/<old path>`.
   To get one back, move it to its old path. After 30 days the second script lists
-  them and asks once more before it deletes them for good.
+  them and asks once more before it deletes them for good. It leaves files added
+  during confirmation for the next run and reports which listed files it skipped.
 - Committed: `git rm`, not committed. The commit follows the repository's rules.
 - `docs/state/spec-cleanup/log.md` has a line for every file that went and for every
   row that was skipped.
