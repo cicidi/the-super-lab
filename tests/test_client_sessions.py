@@ -346,3 +346,14 @@ fi
     assert "May be taken" in listing and ticket.name in listing and "Write CSV" in listing
     assert ticket.read_bytes() == before
     assert not (project / "outbound").exists()
+
+    for attempt in range(2):
+        requests.clear()
+        commands[:] = [offline, tracker + "claim TICKET-01 --feature export"]
+        run_codex(project, env, url, "$spec-ticket Claim ticket 01 for export.")
+        result = requests[-1]["input"][-1]["output"]
+        if attempt == 0:
+            assert "Claimed:" in result and "codex-" in ticket.read_text()
+        else:
+            assert "held by another session" in result and "Claimed:" not in result
+    assert not (project / "outbound").exists()

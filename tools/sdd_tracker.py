@@ -29,9 +29,9 @@ import sys
 from pathlib import Path
 
 import cli_help
-from sdd_tracker_store import BRIEFS, checkout, code_repo, git, now, open_tracker, who, written  # first: it finds the checks
+from sdd_tracker_store import BRIEFS, checkout, code_repo, git, now, open_tracker, owns, session_alias, who, written  # first: it finds the checks
 from sdd_tracker_handoff import handoff, resume
-from sdd_tracker_issues import (HOURS, active_feature, holds, is_brief, is_main, live_claims, main_issue, must_be_open, named, need_feature,
+from sdd_tracker_issues import (HOURS, active_feature, holds, is_brief, is_main, main_issue, must_be_open, named, need_feature,
                                 record, tracker_line, waits_for)
 from sdd_tracker_open import open_plan
 
@@ -52,24 +52,34 @@ def _workable(tracker, said: str) -> dict:
 
 
 def claim(tracker, args) -> None:
-    issue, me = _workable(tracker, args.issue), who()
+    with tracker.mutation(args.issue):
+        _claim(tracker, args)
+
+
+def _claim(tracker, args) -> None:
+    issue = _workable(tracker, args.issue)
     if not issue["open"]:
         sys.exit(f"{named(issue)} is closed. Tell the user; reopening it is the user's call.")
     if issue["waits"]:
         sys.exit(f"{named(issue)} {waits_for(issue)}. Do not start it; `next` lists what may be taken.")
+    if not session_alias():
+        sys.exit("No session identity. Set a unique SDD_SESSION_ID for this session before claiming.")
+    me = f"{session_alias()} {who()}"
     held = holds(issue)
-    if held and not held.startswith(f"{me} "):
+    if held and not owns(held):
         sys.exit(f"{named(issue)} is held by another session: {held}. Do not work on it; `next` lists what may be taken. "
                  f"The claim ends when that session hands off, or {HOURS} hours after it was made.")
     if held:
-        print(f"This checkout holds it already: {held}")
+        print(f"This session holds it already: {held}")
     else:
         if "claimed" in issue["labels"]:
             print(f"Taken over: the earlier claim was handed off or is older than {HOURS} hours. Say so in the report.")
         tracker.claim(issue["id"], f"{me} {now()}")
-        first = next(iter(live_claims(tracker.issue(issue["id"]))), f"{me} ")
-        if not first.startswith(f"{me} "):
+        first = holds(tracker.issue(issue["id"]))
+        if not owns(first):
             tracker.lost(issue["id"], me)
+            if not first:
+                sys.exit(f"Could not confirm the claim for {named(issue)}. Do not work on it yet; retry the claim.")
             sys.exit(f"Another session claimed {named(issue)} first: {first}. Do not work on it; `next` lists what may be taken.")
     print(f"Claimed: {named(issue)}\n{issue['url']}\n{tracker_line(tracker, issue)}\n\n{issue['body'].strip()}")
 
@@ -99,7 +109,14 @@ def _into_section(body: str, heading: str, line: str) -> str:
 
 
 def done(tracker, args) -> None:
+    with tracker.mutation(args.issue):
+        _done(tracker, args)
+
+
+def _done(tracker, args) -> None:
     issue = _workable(tracker, args.issue)
+    if (held := holds(issue)) and not owns(held):
+        sys.exit(f"Cannot finish {named(issue)}: held by another session: {held}.")
     if args.out_of_scope:
         text, how, gist = f"out-of-scope: {args.out_of_scope}", "out-of-scope", args.out_of_scope
     elif is_brief(issue):
@@ -117,8 +134,6 @@ def done(tracker, args) -> None:
         text, how, gist = f"done: {args.no_commit}" if args.no_commit else _commit(issue, args.commit), "done", ""
     if not issue["open"] and issue["dropped"] != (how == "out-of-scope"):
         sys.exit(f"{named(issue)} was closed already, as {'not planned' if issue['dropped'] else 'completed'}. Reopening it is the user's call; ask.")
-    if (held := holds(issue)) and not held.startswith(f"{who()} "):
-        print(f"Note: another session held it: {held}. Say so in the report.")
     tracker.close(issue, text, how)
     print(f"Closed: {named(issue)}\n{issue['url']}")
     if is_brief(issue) and issue["parent"]:
