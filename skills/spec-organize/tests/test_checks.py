@@ -510,52 +510,38 @@ Status: open.
 @pytest.mark.parametrize(
     "declared, found",
     [
-        ("all 2 questions: 2 closed.", ["2 closed questions but 1 closed QUES row"]),  # total right, one status wrong
-        ("all 2 questions are open.", ["2 open questions but 1 open QUES row"]),
-        ("all 3 questions: 1 open, 1 closed.", ["all 3 questions but 2 QUES rows"]),  # total wrong
-        ("all 2 questions: 1 open, 1 closed.", []),
+        # the form, read and right
+        ("All 2 questions: 1 open, 1 closed.", []),
         ("all 2 questions: 1 个未决, 1 个已决.", []),
-        ("all 2 questions.", []),  # no count per status: nothing to compare
-        # another noun after the status word counts something else, not questions (#165 review)
-        ("We checked all 2 questions. There are 3 open issues.", []),
-        ("all 2 questions. 2 closed tickets remain.", []),
-        ("all 2 questions: 3 个未决工单.", []),
-        ("all 2 questions are open, and 5 open pull requests wait.", ["2 open questions but 1 open QUES row"]),
-        # a later sentence of the same paragraph, `questions` after the word, `and` between counts
-        ("We checked all 2 questions. 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
-        ("all 2 questions: 2 open questions.", ["2 open questions but 1 open QUES row"]),
-        ("all 2 questions: 1 open and 1 closed.", []),
-        ("all 2 questions: 2 个未决问题.", ["2 open questions but 1 open QUES row"]),
-        # the noun after a line break, in bold or code, or after `and` without a count (#165 review)
-        ("We checked all 2 questions. There are 3 open\nissues.", []),
-        ("all 2 questions. There are 3 open **issues**.", []),
-        ("all 2 questions. There are 3 open `PR`s.", []),
-        ("all 2 questions. 3 open and unrelated issues.", []),
-        ("all 2 questions\nare open", ["2 open questions but 1 open QUES row"]),
-        ("all 2 questions: 1 open,\n1 closed", []),
-        # counts stand in the sentence of `all N questions` or in the sentences right after that begin with one
-        ("We checked all 2 questions. Of the tickets, 3 are open.", []),
-        ("all 2 questions. Separately, 5 are closed.", []),
-        ("all 2 questions. 1 open. Of the tickets, 3 are closed.", []),
-        ("Of the 9 tickets 3 are open; all 2 questions: 1 open, 1 closed.", []),
-        ("all 2 questions, see [x](a.md). 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
-        ("all 2 questions (see v1.2 notes). 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
-        ("all 2 questions. 1 open. 1 closed.", []),
-        ("all 2 questions：1 个未决；1 个已决。", []),
-        ("all 2 questions；2 个已决。", ["2 closed questions but 1 closed QUES row"]),
-        ("all 2 questions。另有 3 个已决。", []),
-        # in that sentence a count follows the phrase, or the count before, with only linking words between
-        ("all 2 questions are listed here, unlike the tickets: 3 open.", []),
-        ("all 2 questions in the tracker, and the board shows 3 open.", []),
-        ("all 2 questions，工单里 3 个已决。", []),
-        ("all 2 questions: 1 open, then the tickets, 3 closed.", []),
-        ("all 2 questions, of which 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
-        ("all 2 questions, namely 1 open and 1 closed.", []),
-        ("all 2 questions，其中 2 个已决。", ["2 closed questions but 1 closed QUES row"]),
-        # a count said again, or part of it named, in a later sentence is not added up (#165 review)
-        ("All 2 questions: 1 open, 1 closed. 1 question is closed.", []),
-        ("all 2 questions: 1 open, 1 closed. 5 are closed.", ["5 closed questions but 1 closed QUES row"]),
-        ("all 2 questions: 0 closed.", ["0 closed questions but 1 closed QUES row"]),
+        ("All 2 questions: 1 open and 1 closed.", []),
+        ("All 2 questions：1 个未决；1 个已决。", []),
+        ("All 2 questions: 1 open,\n  1 closed", []),  # a list wraps to the next line
+        ("All 2 questions: 1 open question, 1 closed question.", []),
+        ("- All 2 questions (1 open, 1 closed)", []),
+        ("Checked today. All 2 questions: 1 open, 1 closed.", []),
+        # the form, read and wrong (#158)
+        ("All 2 questions: 2 closed.", ["2 closed questions but 1 closed QUES row"]),
+        ("All 2 questions are open.", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions\nare open", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions: 2 open questions.", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions: 2 个未决问题.", ["2 open questions but 1 open QUES row"]),
+        ("All 2 questions: 1 open question, 2 closed questions.", ["2 closed questions but 1 closed QUES row"]),
+        ("All 2 questions: 0 closed.", ["0 closed questions but 1 closed QUES row"]),
+        ("All 3 questions: 1 open, 1 closed.", ["all 3 questions but 2 QUES rows"]),  # the total, as before
+        ("All 3 questions are open.", ["all 3 questions but 2 QUES rows", "3 open questions but 1 open QUES row"]),
+        # not the form: no count per status is read (#165 review)
+        ("all 2 questions.", []),
+        ("We checked all 2 questions. 2 are closed.", []),
+        ("We checked all 2 questions. 3 open and 4 closed tickets remain.", []),
+        ("If all 2 questions are closed, we can proceed.", []),
+        ("Of the 9 tickets 3 are open; all 2 questions: 2 closed.", []),
+        ("All 2 questions: 3 open issues.", []),
+        ("All 2 questions: 3 个未决工单.", []),
+        ("All 2 questions: 2 open **issues**.", []),
+        ("All 2 questions are open, and 5 open pull requests wait.", []),
+        ("All 2 questions: 1 open, then the tickets, 3 closed.", []),
+        ("All 2 questions, of which 2 are closed.", []),
+        ("All 2 questions: 1 open. 5 are closed.", []),  # a later sentence is never read
     ],
 )
 def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
@@ -570,24 +556,16 @@ def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
 @pytest.mark.parametrize(
     "status, declared, found",
     [
-        ("closed", "all 2 questions: 2 closed. 1 is answered.", []),  # a part named after the total
-        ("closed", "all 2 questions. 1 is decided. 1 is answered.", []),  # split over two sentences
-        ("closed", "all 2 questions: 1 decided, 1 answered.", []),  # split over two words
-        ("closed", "all 2 questions: 1 decided, 1 answered. 2 are closed.", []),
-        ("closed", "all 2 questions: 2 closed. 3 are answered.", ["3 closed questions but 2 closed QUES rows"]),
-        ("closed", "all 2 questions. 1 is decided.", ["1 closed questions but 2 closed QUES rows"]),
-        # the same word said again is a repeat, compared and not added (#165 review)
+        ("closed", "All 2 questions: 1 decided, 1 answered.", []),  # counts of one status are added
+        ("closed", "All 2 questions: 2 closed, 1 answered.", ["3 closed questions but 2 closed QUES rows"]),
         ("closed", "All 2 questions: 1 is closed. 1 is closed.", ["1 closed questions but 2 closed QUES rows"]),
-        ("closed", "all 2 questions: 1 closed. 2 are closed.", ["1 closed questions but 2 closed QUES rows"]),
-        ("closed", "all 2 questions，其中 1 个已决。1 个已决。", ["1 closed questions but 2 closed QUES rows"]),
-        ("closed", "all 2 questions，其中 1 个已决。1 个已解决。", []),
-        ("open", "all 2 questions: 1 is open. 1 is open.", ["1 open questions but 2 open QUES rows"]),
-        ("open", "all 2 questions: 1 is open. 1 is undecided.", []),
-        ("open", "all 2 questions：1 个未决。1 个待定。", []),
+        ("closed", "All 2 questions：1 个已决。1 个已决。", ["1 closed questions but 2 closed QUES rows"]),
+        ("closed", "All 2 questions: 2 closed. 1 is answered.", []),
+        ("open", "All 2 questions: 1 is open. 1 is open.", ["1 open questions but 2 open QUES rows"]),
+        ("open", "All 2 questions：1 个未决，1 个待定。", []),
     ],
 )
-def test_tracker_count_per_status_over_several_sentences(status, declared, found):
-    """Per status: a word keeps its number, no sentence says more than the rows, the words together say enough."""
+def test_tracker_count_per_status_with_rows_of_one_status(status, declared, found):
     from checks.counts import check_counts
 
     text = _OQ_ROLE.format(declared=declared).replace("Status: open.", f"Status: {status}.").replace("Status: closed.", f"Status: {status}.")
@@ -598,12 +576,29 @@ def test_tracker_count_per_status_in_a_table_is_compared_with_the_answers():
     from checks.counts import check_counts
 
     text = _OQ.format(rows="| QUES-A | a | decided: yes | c | no |\n| QUES-B | a | open, waiting on Ada | c | no |")
-    assert not check_counts(Path("x.md"), text + "\nall 2 questions: 1 open, 1 decided.\n")
-    assert [f.message for f in check_counts(Path("x.md"), text + "\nall 2 questions: 2 open.\n")] == [
+    assert not check_counts(Path("x.md"), text + "\nAll 2 questions: 1 open, 1 decided.\n")
+    assert [f.message for f in check_counts(Path("x.md"), text + "\nAll 2 questions: 2 open.\n")] == [
         "2 open questions but 1 open QUES row"
     ]
     assert not check_counts(Path("x.md"), text + "\nWe checked all 2 questions. There are 3 open issues.\n")
-    assert not check_counts(Path("x.md"), text + "\nWe checked all 2 questions. Of the tickets, 3 are open.\n")
+
+
+def test_tracker_count_per_status_reads_no_status_past_the_last_entry():
+    """The last `### QUES` entry ends at the next heading: `## Summary` is not part of it (#165 review)."""
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 2 closed.").replace("Status: open.", "Status: closed.")
+    assert not check_counts(Path("x.md"), text + "\n## Summary\n\nThe board still has open tickets.\n")
+
+
+def test_tracker_status_of_an_entry_ends_at_the_next_heading():
+    from checks.resolved_refs import _tracker_status
+
+    raw = "### QUES-A\n\nStatus: closed.\n\n## Summary\n\nThe board still has open tickets.\n"
+    assert _tracker_status(raw, "QUES-A") == "closed"
+    assert _tracker_status("### QUES-A\n\n# Notes\n\nstill open\n", "QUES-A") is None
+    # a heading inside a code fence is an example, not the end of the entry
+    assert _tracker_status("### QUES-A\n\n```\n# example\n```\n\nStatus: closed.\n", "QUES-A") == "closed"
 
 
 def test_tracker_count_per_status_is_not_checked_when_a_row_has_no_plain_status():

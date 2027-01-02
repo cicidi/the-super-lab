@@ -50,7 +50,8 @@ def _tracker_status(raw: str, ident: str) -> str | None:
             if cells[0].startswith("~~") or _CLOSED_ANSWER.match(answer):
                 return "closed"
             return "open" if _OPEN_ANSWER.match(answer) else None
-    entry = re.search(rf"(?ms)^###\s+{ident}\b.*?(?=^###\s+|\Z)", raw)
+    # An entry ends at the next heading of level 1 to 3; a heading in a code fence is an example.
+    entry = re.search(rf"(?ms)^###\s+{ident}\b.*?(?=^#{{1,3}}\s|\Z)", without_fences(raw))
     if not entry:
         return None
     return "open" if _OPEN.search(entry[0]) else "closed" if _CLOSED.search(entry[0]) else None
