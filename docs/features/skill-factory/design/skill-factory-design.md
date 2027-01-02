@@ -148,7 +148,8 @@ README 把导入的 skill 列在单独一张表里，[导入清单](../../../boo
 **DSGN-BU 离线开关（PRD-Y、[ARD-T](../decision-history/skill-factory-decision-history.md#ard-t)）。**
 开关是一行 `offline: true`，写在项目的私有文件（DSGN-BV），或者全局的 `~/.claude/CLAUDE.md`；两处都有时项目的算。除了 `false`，写什么值都算打开，写错字也不会悄悄上网。
 规则和查开关的命令只写在 `CONVENTIONS.md` 的 Offline 一节。会自己上网或往外发内容的五个 skill 引用它：`research`、`devil-advocate`、`spec-review`、`skill-builder` 不上网搜，`github-issue-reporter` 把 issue 写成本地文件。能在本机做的部分照做，回复里写明跳过了哪几步。
-在 Claude Code 里，插件的 hook `hooks/offline.sh` 会在整个会话里拒绝 `WebSearch` 和 `WebFetch`。别的命令（`gh`、`curl`、脚本），以及 OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，`tracker: local` 才让它留在本机。
+在 Claude Code 里，插件的 hook `hooks/offline.sh` 会在整个会话里拒绝 `WebSearch` 和 `WebFetch`。别的命令（`gh`、`curl`、脚本），以及 Codex、OpenCode 和 Cursor，只靠这条规则，没有东西硬挡；对话本身仍然发给模型的提供商。tracker 是另一个设置，`tracker: local` 才让它留在本机。
+Codex 在调用搜索、连接器、远端服务或派工前单独查开关并等结果，子任务沿用限制。其他包读不到主包的约定，联网入口自带这条规则。
 只有 `sdd_tracker.py` 是例外，它自己会挡：离线开关不会把 tracker 换成本地的，所以 tracker 在 GitHub 上时它停下，不运行 `gh`（[spec-ticket](../features/spec-ticket/design/spec-ticket-design.md) 的 DSGN-C）。
 
 **DSGN-BV 项目的两个文件（PRD-Z）。**

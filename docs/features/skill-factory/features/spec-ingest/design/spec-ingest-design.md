@@ -80,7 +80,7 @@ agent 自己推出来、输入里没有明说的内容，不算条目，不进�
 新建还是改旧、哪份是权威文档、冲突怎么办，都由 spec-write 按它的第 3、4 步决定（PRD-B）。
 所以 spec-write 的 SKILL.md 不用改。
 
-**DSGN-F 交给 spec-write 的内容。** 交接物就是分拣表，每行一个条目，列为：
+**DSGN-F 交给 spec-write 的内容。** 按 skill-factory 的 DSGN-BG 在原会话加载目标。交接物就是分拣表，每行一个条目，列为：
 条目编号（I-1、I-2 这样的临时号，不是永久 ID）、原文、出处、文档类型、目标 feature。没有目标文件和动作列（ARD-I）。
 同一天已经有一张表时，命令给新表的文件名加 `-2`、`-3`，不盖掉旧的。
 另附三项：目标 feature 名（或暂定名）、输入清单、本次的 UNKNOWN 清单。
@@ -276,7 +276,7 @@ flowchart TD
   ok{"用户确认了吗？"}
   apply["按用户的改动来改：某一行的类型<br/>或 feature、删掉的行、<br/>定下来的未定行；用户给了别的名字<br/>就用那个名字"]
   stop(["停止：不写任何 spec 文档；分拣表<br/>作为本地草稿留着"])
-  s7[["7. 调用 spec-write，带上分拣表的路径、<br/>目标 feature 或已确认的名字、<br/>输入清单和 UNKNOWN 清单"]]
+  s7[["7. 原会话加载 spec-write，带上分拣表的路径、<br/>目标 feature 或已确认的名字、<br/>输入清单和 UNKNOWN 清单"]]
   s8["8. 报告：每种文档类型有几个条目、spec-write<br/>新建或改了哪些文档、UNKNOWN 清单、新的 QUES、<br/>被拒绝的输入和原因；<br/>不开 tracker issue"]
   tick{"需要 ticket 吗？"}
   runTicket[["运行 spec-ticket"]]

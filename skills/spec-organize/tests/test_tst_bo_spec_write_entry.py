@@ -66,7 +66,7 @@ def test_step_0_names_the_five_cases_and_the_skills_it_calls_or_names():
     ]
     assert [c for c in cases if c not in step] == []
     assert [step.index(c) for c in cases] == sorted(step.index(c) for c in cases)
-    assert "call the Skill tool with `spec-ingest`" in step
+    assert "load `spec-ingest`" in step
     # spec-ingest hands its table back by invoking this skill: step 0 must not send it there again
     assert "that spec-ingest has not sorted yet" in step
     assert "do not call it again for that table" in step
@@ -80,14 +80,14 @@ def test_step_14_asks_first_and_then_calls_spec_review_itself():
     step = _step(14)
     for needed in (
         "Before commit, ask whether to run spec-review (PIPE-A-D).",
-        "When the user says yes, run it yourself: call the Skill tool with `spec-review`",
+        "When the user says yes, run it yourself: load `spec-review`",
         "When the user asks for a review at any other moment, do not ask again",
         "spec-review can still be called on its own",
         "Never write `skipped by user` unless the user said so",
         "needs neither the question nor the `Spec-Review:` line",
     ):
         assert needed in step, f"spec-write step 14 must say {needed!r}"
-    assert step.index("ask whether to run spec-review") < step.index("call the Skill tool with `spec-review`")
+    assert step.index("ask whether to run spec-review") < step.index("load `spec-review`")
 
 
 def test_the_numbered_steps_kept_their_numbers():
@@ -156,7 +156,7 @@ def test_the_spec_says_the_same():
     assert "**DSGN-G 起点。**" in design
     assert "### 起点：第 0 步" in design
     assert design.index("### 起点：第 0 步") < design.index("### Process：第 1 到 5 步")
-    for needed in ("最多三行", "不等用户回话", "用 Skill 工具调用 spec-ingest", "带着分拣表回来时不再调用它", "用 Skill 工具调用 spec-review", "spec-review 仍然可以单独叫"):
+    for needed in ("最多三行", "不等用户回话", "加载 spec-ingest", "带着分拣表回来时不再调用它", "加载 spec-review", "spec-review 仍然可以单独叫"):
         assert needed in design, needed
     pipeline = PIPELINE.read_text(encoding="utf-8")
     assert "PIPE-A-D 由 spec-write 执行" in pipeline

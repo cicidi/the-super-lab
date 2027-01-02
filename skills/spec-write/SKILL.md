@@ -14,7 +14,7 @@ description: |
   on yes, runs spec-review itself. HTML is one site: a directory of features,
   and inside a feature the left column is that feature's directory.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - write spec
@@ -38,7 +38,7 @@ metadata:
 
 This skill writes and edits the committed spec documents under `docs/features/`. All spec work starts here.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-write/design/spec-write-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-write/design/spec-write-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 Contract: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/spec-write/design/spec-write-design.md` (DSGN-A) — if this body and the contract disagree, the contract wins.
 
@@ -72,7 +72,7 @@ What the other SDD skills do: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`
 
 0. **Start here (ARD-EI).** Find where the work stands from three places: the checkout's `AGENTS.local.md` or `CLAUDE.local.md` (does it name a feature; `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Project Files), the documents under `docs/features/<f>/`, and what the user brought (conclusions in this chat, local files, a draft). Tell the user in at most three lines: where the work stands, what this run does, and what comes after it. Then go on without waiting for an answer; ask only for what those three places do not say. Go by the first case that fits:
    - **No feature yet** (that file names none, or the feature has no directory): settle with the user which feature the work belongs to. Where walter-worker is installed, set it with `ww feature activate <f> -p <checkout>` (a new name: add `--create`) before a script writes a file. Then step 1. Make no feature directory before the human has confirmed its name and split.
-   - **Material at hand but no document** (conclusions in this chat, or in local md, pdf or txt files, that spec-ingest has not sorted yet): call the Skill tool with `spec-ingest`. It hands its sort table back to this skill; then step 1, and do not call it again for that table.
+   - **Material at hand but no document** (conclusions in this chat, or in local md, pdf or txt files, that spec-ingest has not sorted yet): load `spec-ingest`. It hands its sort table back to this skill; then step 1, and do not call it again for that table.
    - **A draft to finish:** step 1.
    - **A committed document to change:** step 1.
    - **Written and waiting for review:** step 14.
@@ -102,10 +102,10 @@ What the other SDD skills do: `${CLAUDE_PLUGIN_ROOT}/skills/SDD-DELIVERABLES.md`
     - **Words to explain.** Go through each document you wrote or changed, one at a time, and list two kinds of words in what you wrote: names you coined (a short name for a rule, a group of things, a source, a step or a test), and words copied from the input that only the user or people of that trade know. Say what each means at its first use **in that document**, as `night list (the numbers that may be called after 10 pm)`. When the first use is in a table, a list or a diagram, put a line of prose before it that explains them. A word in the parent design's glossary needs no second explanation. That any other document explains it does not count, because the reader has only this one (ARD-DZ).
     - Then rewrite every keyword list and arrow chain as sentences, and explain or link every other term at its first use. Add missing terms to the glossary; a feature with no parent explains them in place, or in a glossary of its own design.
     - **Concise pass.** Apply §Concise to what you wrote, and cut nothing that it protects.
-    - **Wording pass.** On the body sentences you wrote or changed in this work, never on the rest of the document, call the Skill tool with `humanizer-zh` for Chinese and with `humanizer` for English. Leave headings, ids, links, table headers, fixed values, code, Mermaid, quotations and an author's own words as they are. Add no fact, number or example, and drop no reason, source, `UNKNOWN`, condition or explained term. The standard files win over its advice. Compare each sentence with the one before, and undo every change of meaning. When a skill is not installed, skip it and tell the user.
+    - **Wording pass.** On the body sentences you wrote or changed in this work, never on the rest of the document, load `humanizer-zh` for Chinese and `humanizer` for English. Leave headings, ids, links, table headers, fixed values, code, Mermaid, quotations and an author's own words as they are. Add no fact, number or example, and drop no reason, source, `UNKNOWN`, condition or explained term. The standard files win over its advice. Compare each sentence with the one before, and undo every change of meaning. When a skill is not installed, skip it and tell the user.
 
     Tell the user which optional sections you left out.
-14. Before commit, ask whether to run spec-review (PIPE-A-D). When the user says yes, run it yourself: call the Skill tool with `spec-review` on the changed documents, in this session, and come back here when its report is written (ARD-EI). When the user asks for a review at any other moment, do not ask again: call it the same way, then go on where you were. spec-review can still be called on its own.
+14. Before commit, ask whether to run spec-review (PIPE-A-D). When the user says yes, run it yourself: load `spec-review` on the changed documents, in this session, and come back here when its report is written (ARD-EI). When the user asks for a review at any other moment, do not ask again: call it the same way, then go on where you were. spec-review can still be called on its own.
 
     The commit message of a spec change has two lines. `Tracker:` comes from step 1. `Spec-Review:` is the path of the report, or `skipped by user` when the user declines. Never write `skipped by user` unless the user said so. A commit that changes nothing but task status and test results needs neither the question nor the `Spec-Review:` line (ARD-DE). When a git hook stops the commit, add the missing line, or ask the user first when it is `Spec-Review:`; use `--no-verify` only when the user says so. The commit itself comes after steps 15 and 16. To get these hooks in another repository, the user runs `bash "${CLAUDE_PLUGIN_ROOT}/tools/enable_commit_hook.sh"` there: name the command, never run it yourself.
 15. After a markdown edit, run `python3 "${CLAUDE_PLUGIN_ROOT}/tools/build_sdd_site.py" --check`. When it names pages, tell the user and ask whether to rebuild now, with the same command without `--check`. Before any commit, rebuild, and commit the pages of the features you changed, not those that others changed (ARD-CF).

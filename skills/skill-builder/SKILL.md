@@ -9,7 +9,7 @@ description: |
   the skills of the-super-lab, and to see whether imported ones changed at
   their source.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - skill-builder
@@ -28,7 +28,7 @@ Manage skills in the-super-lab. Create self-contained SKILL.md files from
 workflows, edit existing skills, import from external sources, and list what's
 available.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/skill-builder/design/skill-builder-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/skill-builder/design/skill-builder-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## When to Use
 

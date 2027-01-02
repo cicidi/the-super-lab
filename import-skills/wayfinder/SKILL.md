@@ -41,6 +41,10 @@ Spec: `docs/features/skill-factory/features/wayfinder/design/wayfinder-design.md
 
 The destination varies per effort, and naming it is the first act of charting — it shapes every brief. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic — engineering work, course content, whatever fits the shape.
 
+In Codex, for nested calls read the named installed SKILL.md in this session with the same inputs and return with its result.
+
+Before outbound work (including downloads, connectors and delegated searches), check separately and wait. Read the first `offline:` line in order from the project root’s `AGENTS.local.md`, `CLAUDE.local.md`, then `~/.claude/CLAUDE.md`. Match case-insensitively. No line or a trimmed value of false permits online work. Otherwise use local resources only. Pass that limit to delegates and report skipped steps. Leave research briefs pending if authorized parallel agents are unavailable. Resolve slash commands through the client. If the required review has no available equivalent, stop before commit. Use the documented fallback for missing tools or services, otherwise stop at the affected step and report the dependency.
+
 ## When to Use
 
 - The work is too big for one session, and the path to the destination is not visible

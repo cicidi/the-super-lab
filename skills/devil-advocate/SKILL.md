@@ -7,7 +7,7 @@ description: |
   "唱反调", "对立审查", "advocate 讨论". Use when a research result needs to be
   challenged, not only checked for format.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - devil advocate
@@ -26,7 +26,7 @@ Find out whether a conclusion holds by having it argued. Three fresh agents
 take a role each: con attacks, pro defends, a judge rules on the evidence. At
 most five rounds, then a vote.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/devil-advocate/design/devil-advocate-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/devil-advocate/design/devil-advocate-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## When to Use
 

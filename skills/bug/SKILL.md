@@ -9,7 +9,7 @@ description: |
   issue (`github-issue-reporter`) and not for the root cause of an error
   (`research`).
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - bug
@@ -27,7 +27,7 @@ mistake.
 Two former branches have their own skills: `research` finds the root cause of
 an error (Hunt), and `github-issue-reporter` files a GitHub issue (Report).
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/bug/design/bug-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/bug/design/bug-design.md` (flow diagrams: its `Flow` section). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## When to Use
 
@@ -48,6 +48,8 @@ Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/skill-factory/features/bug/design/bug
 Record corrections and generate prevention rules.
 
 ### Phase C0: Check the Hook
+
+In Codex report manual logging only. Neither check below verifies a Codex hook.
 
 Automatic logging depends on a global `UserPromptSubmit` hook. Check it,
 do not assume it is active:

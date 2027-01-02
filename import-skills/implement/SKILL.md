@@ -29,6 +29,10 @@ When the user passes a ticket reference, fetch the ticket, and its spec if it na
 
 Spec: `docs/features/skill-factory/features/implement/design/implement-design.md` in the the-super-lab repository (flow diagrams: its `Flow` section). To change this skill, change the spec there first, then this file.
 
+In Codex, for nested calls read the named installed SKILL.md in this session with the same inputs and return with its result.
+
+Before outbound work (including downloads, connectors and delegated searches), check separately and wait. Read the first `offline:` line in order from the project root’s `AGENTS.local.md`, `CLAUDE.local.md`, then `~/.claude/CLAUDE.md`. Match case-insensitively. No line or a trimmed value of false permits online work. Otherwise use local resources only. Pass that limit to delegates and report skipped steps. Resolve slash commands through the client. If the required review has no available equivalent, stop before commit. Use the documented fallback for missing tools or services, otherwise stop at the affected step and report the dependency.
+
 ## When to Use
 
 - A spec and its tickets are ready to be built

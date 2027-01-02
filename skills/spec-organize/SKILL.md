@@ -5,7 +5,7 @@ description: |
   SPEC-PRESENTATION.md. Use spec-write to create or edit a spec. Use
   spec-review to review one. This file keeps organize modes as reference.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   spec_bundle_version: "1.0.102"
   spec_built_at: "2026-12-28"
@@ -19,7 +19,7 @@ metadata:
 
 This skill holds the documentation standard, [SPEC-STANDARD.md](SPEC-STANDARD.md), and four modes that keep a docs tree in line with it. It is **not an entry skill (ARD-AJ)**: to write or edit a spec, start with **spec-write**; to judge whether a design is sound, use **spec-review**.
 
-Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` (flow diagrams: its `Flow` section, under `spec-organize`). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; in a copied install it means the the-super-lab checkout the skill was copied from.
+Spec: `${CLAUDE_PLUGIN_ROOT}/docs/features/spec-driven-development/design/spec-driven-development-design-skill-contracts.md` (flow diagrams: its `Flow` section, under `spec-organize`). To change this skill, change the spec first, then this file. `${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting.
 
 ## When to Use
 

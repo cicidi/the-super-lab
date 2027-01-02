@@ -6,7 +6,7 @@ description: |
   acceptance criteria). Use when the user asks for a spec review, sign-off, or
   acceptance verification.
 license: MIT
-compatibility: claude-code,opencode
+compatibility: claude-code,opencode,codex
 metadata:
   triggers:
     - review
@@ -29,7 +29,7 @@ metadata:
 
 # spec-review
 
-`${CLAUDE_PLUGIN_ROOT}` is the root of the-super-lab, the plugin this skill comes from; Claude Code fills it in. Where it is left as written (the skill was copied instead of installed as a plugin), it means the the-super-lab checkout the skill was copied from. Run the scripts below from the repository you work on; in a the-super-lab checkout, run its own `tools/`.
+`${CLAUDE_PLUGIN_ROOT}` is the package root supplied by Claude Code. In Codex, resolve this installed SKILL.md through symlinks and use the parent of its `skills` directory in every command. For a loose copy use the matching source checkout. Read `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`, Client workflow and Offline, before starting. Run the scripts below from the repository you work on; in a the-super-lab checkout, run its own `tools/`.
 
 This skill reports and never edits the spec or the code. The design review stress-tests a spec, design or proposal before implementation; the work completion review checks finished work against its acceptance criteria. Only findings of severity 3 and higher are discussed, so that small preferences do not lead to over-engineering.
 

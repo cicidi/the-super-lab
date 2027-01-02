@@ -45,7 +45,7 @@ HTML 是唯一交付物，里面有口语化的文字稿、会动的图表和配
 有图片读不了时，这个脚本怎么退出、留下什么，见 pic-to-txt 的 [DSGN-E](../../pic-to-txt/design/pic-to-txt-design.md)。读不了、不完整、没认出文字或不收的图，每一张都要告诉用户。
 `${CLAUDE_PLUGIN_ROOT}` 是个人包的根；它没有被填上时（复制安装），改用 skill 被复制到的文件夹，例如 `~/.claude/skills/`，运行那里的 `pic-to-txt/ocr.py`（ARD-B、skill-factory 的 PRD-W）。
 
-**DSGN-C Phase 1：三路调研。** 同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
+**DSGN-C Phase 1：三路调研。** 没有授权或并行能力时停下说明，否则同时派出三个子 agent，题目和已有材料相同，方向不同（PRD-C、ARD-I）。
 A 查学术论文，B 查行业和市场数据，C 查新闻、政策和趋势；已有的调研文字也一并交给它们，作为调研的基础（PRD-L）。
 SKILL.md 里点名的数据源和配图搜索词是房价题目的例子，换题目时改用同类的来源（QUES-C）。
 每个数据都要附 URL 出处，而且要打开过那一页、看到那个数；只在搜索摘要里见过的不算（ARD-M）。关键图表用 Playwright 截图存到 `screenshots/`（PRD-B）。漏截的图，派回对应的 agent 补截一次；还是截不到，就留下链接，并写明没有截图。
@@ -105,7 +105,7 @@ flowchart TD
   imgs{"用户有没有给图片文件夹<br/>（截图、扫描的幻灯片）？"}
   inst{"CLAUDE_PLUGIN_ROOT 这个变量<br/>被 Claude Code 填上了吗？"}
   ocrInst[["运行 CLAUDE_PLUGIN_ROOT 下<br/>pic-to-txt/ocr.py，<br/>对 FOLDER 加 --lang auto"]]
-  ocrRepo[["用 skill 被复制到的文件夹<br/>（例如 ~/.claude/skills/）下的<br/>pic-to-txt/ocr.py"]]
+  ocrRepo[["用安装路径解析出的个人包根下的<br/>pic-to-txt/ocr.py"]]
   first["Phase 0 必须（MUST）在 Phase 1 之前完成"]
   txt{"是否已经有文字<br/>（调研文档、笔记）？"}
   skip["整个 Phase 0 跳过"]
@@ -141,7 +141,9 @@ flowchart TD
   shots{"关键的数据图表是否都截了图，<br/>而不只是给了链接？"}
   toP1b(["转到：Phase 1b"])
   retake["派回对应的 agent 补截一次；<br/>还是截不到，就留链接，<br/>并写明没有截图"]
-  start --> launch
+  start --> ready{"有授权和所需的派工能力吗？"}
+  ready -->|否| halt(["停下说明"])
+  ready -->|是| launch
   launch --> rules
   rules --> agA
   rules --> agB
@@ -203,7 +205,9 @@ flowchart TD
   d4["4. 写 raw/advocate-discussion/<br/>DATE-advocate-debate.md"]
   toP34(["转到：Phase 3+4"])
   limit["给缺的论断按数据的局限<br/>写一条反方意见，并写明<br/>没有找到外部证据"]
-  start --> launch
+  start --> ready{"有授权和所需的派工能力吗？"}
+  ready -->|否| halt(["停下说明"])
+  ready -->|是| launch
   launch --> d1
   d1 --> d2
   d2 --> d3
@@ -230,7 +234,9 @@ flowchart TD
   cite["每个数据都有看得见的出处标注<br/>（小字或上标）"]
   inHtml["文字稿就放在 HTML 里面：不要另外<br/>生成分开的 HTML 文件和文字稿文件"]
   toImg(["转到：Phase 3+4 找配图"])
-  start --> launch
+  start --> ready{"有授权和所需的派工能力吗？"}
+  ready -->|否| halt(["停下说明"])
+  ready -->|是| launch
   launch --> tone
   tone --> len
   len --> struct
@@ -293,7 +299,9 @@ flowchart TD
   left{"还有没搜满 3 次的段落吗？"}
   toFind(["转到：Phase 3+4 找配图<br/>（只找这些段落）"])
   tell["用现有的图继续；交付时告诉用户<br/>哪些段落没有图、全文有几张"]
-  start --> launch
+  start --> ready{"有授权和所需的派工能力吗？"}
+  ready -->|否| halt(["停下说明"])
+  ready -->|是| launch
   launch --> r1
   r1 --> r2
   r2 --> generic

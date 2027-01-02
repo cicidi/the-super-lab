@@ -46,7 +46,7 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>全部写在一份 SKILL.md 里，没有脚本，也不调用子 agent。 Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看时，本机已经没有 <code>~/.claude/hooks/on-self-heal.sh</code>；walter-worker 的 <code>on-correction.py</code> 也会记录纠正，但写到别的位置（<a href="../../../design/skill-factory-design-skill-catalog.html">skill-factory 的 DSGN-AM</a>）。Heal 每次先检查，并告诉用户（<a class="id-ref" href="../decision-history/bug-decision-history.html#ARD-M">ARD-M</a>）。 <code>~/project</code> 下也找不到任何 <code>.self-healing/</code> 目录（2026-11-24 查看），所以 Heal 目前没有积累数据。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 只有一条分支。</strong> 一开始就是 Heal，不再问用户选哪条分支（<a class="id-ref" href="../prd/bug-prd.html#PRD-A">PRD-A</a>）。要找根因用 research（<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>），要提 issue 用 github-issue-reporter（<a class="id-ref" href="../prd/bug-prd.html#PRD-N">PRD-N</a>）。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 只有一条分支。</strong> Codex 只能手动记录，不从其他客户端的配置推断自动记录。开始就是 Heal，不再问用户选哪条分支（<a class="id-ref" href="../prd/bug-prd.html#PRD-A">PRD-A</a>）。要找根因用 research（<a class="id-ref" href="../prd/bug-prd.html#PRD-K">PRD-K</a>），要提 issue 用 github-issue-reporter（<a class="id-ref" href="../prd/bug-prd.html#PRD-N">PRD-N</a>）。</p>
 <p><strong id="DSGN-B"><a id="dsgn-b"></a><a class="id-ref" href="#DSGN-B">DSGN-B</a> Hunt 收集证据。</strong> 已搬到 research：见 research design 的 <a href="../../research/design/research-design.html">DSGN-Q</a>。</p>
 <p><strong id="DSGN-C"><a id="dsgn-c"></a><a class="id-ref" href="#DSGN-C">DSGN-C</a> Hunt 假设与验证（<a class="id-ref" href="../prd/bug-prd.html#PRD-B">PRD-B</a>）。</strong> 已搬到 research：见 research design 的 <a href="../../research/design/research-design.html">DSGN-Q</a>。</p>
 <p><strong id="DSGN-D"><a id="dsgn-d"></a><a class="id-ref" href="#DSGN-D">DSGN-D</a> Hunt 修复与记录。</strong> 已搬到 research：见 research design 的 <a href="../../research/design/research-design.html">DSGN-Q</a>。快速调试现在只在被要求时提交（research 的 <a class="id-ref" href="../../research/decision-history/research-decision-history.html#ARD-W">ARD-W</a>）。</p>
@@ -64,7 +64,7 @@
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
   start([&quot;开始：Heal&quot;])
-  c0[[&quot;Phase C0：检查 hook，不要假定它已经生效：&lt;br/&gt;对 Claude Code 和 OpenCode 各查一次，&lt;br/&gt;on-self-heal.sh 存在吗，注册了吗？&lt;br/&gt;再数 walter-worker 自动记下的疑似纠正&quot;]]
+  c0[[&quot;Phase C0：说明 Codex 仅手动记录，检查其他客户端的 hook，不要假定它已经生效：&lt;br/&gt;对 Claude Code 和 OpenCode 各查一次，&lt;br/&gt;on-self-heal.sh 存在吗，注册了吗？&lt;br/&gt;再数 walter-worker 自动记下的疑似纠正&quot;]]
   miss{&quot;有脚本不存在或没有注册吗？&quot;}
   ww{&quot;walter-worker 记下过&lt;br/&gt;疑似纠正吗？&quot;}
   tellWw[&quot;告诉用户有几条、最新的是哪个文件，&lt;br/&gt;并说明 Heal 不读它们&quot;]

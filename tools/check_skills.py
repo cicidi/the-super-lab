@@ -26,6 +26,7 @@ these need no frontmatter), for:
   retired      no name of a skill that no longer exists, outside history sections
   spec         every skill has a `Spec:` line that names an existing design
   readme       README.md lists every skill and nothing else (only when no SKILL_DIR is given)
+  client       inventory matches the installed packages and handoffs use portable loading
   duplicate    no two skill folders have the same name (they install to one place)
 Exit 0 when nothing is found.
 """
@@ -224,6 +225,31 @@ def check_body(path, text, known, retired_re):
     return out
 
 
+def check_clients(files, table):
+    """A package determines how a client finds sibling files and calls another skill."""
+    rows = {}
+    out = []
+    for line in table.splitlines():
+        if not line.startswith("| ") or line.startswith("| Skill |"):
+            continue
+        cells = [c.strip() for c in line.strip("|").split("|")]
+        if len(cells) != 6 or not all(cells) or cells[0] in rows:
+            out.append(f"CLIENTS.md:1 client: incomplete or duplicate row {line}")
+            continue
+        rows[cells[0]] = cells[1]
+    for path in files:
+        name = path.parent.name
+        package = {"skills": "S", "personal-skills": "P"}.get(
+            path.parent.parent.name, {"humanizer": "H", "humanizer-zh": "Z"}.get(name, "M"))
+        if rows.pop(name, None) != package:
+            out.append(f"CLIENTS.md:1 client: expected {name} in {package}")
+        if package == "S":
+            body = path.read_text(encoding="utf-8")
+            if "Client workflow and Offline" not in body or "call the skill tool" in body.lower():
+                out.append(f"{path}:1 client: use portable loading and cite Client workflow and Offline")
+    return out + [f"CLIENTS.md:1 client: unknown skill {name}" for name in sorted(rows)]
+
+
 def main(argv):
     known = skill_names()
     retired = retired_names(known)
@@ -241,6 +267,8 @@ def main(argv):
             if name in seen:
                 findings.append(f"{f.relative_to(ROOT)}:1 duplicate: {name} is also in {seen[name]}/")
             seen[name] = f.parent.parent.name
+        clients = ROOT / "CLIENTS.md"
+        findings += check_clients(files, clients.read_text(encoding="utf-8") if clients.is_file() else "")
         readme = ROOT / "README.md"
         listed = set(README_ROW.findall(readme.read_text(encoding="utf-8"))) if readme.is_file() else set()
         real = {f.parent.relative_to(ROOT).as_posix() for f in files}

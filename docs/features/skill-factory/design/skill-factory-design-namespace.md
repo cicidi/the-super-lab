@@ -77,6 +77,7 @@ plugin 的根不能随便选。一个 plugin 如果以仓库根为根，就一�
 |---|---|---|
 | Claude Code | 每个包是一个 plugin，plugin 的名字就是包名 | `the-super-lab:spec-write`、`the-super-lab-personal:pic-to-txt`、`mattpocock-skills:wayfinder` |
 | OpenCode | 不体现，所有 skill 都在 `~/.config/opencode/skills/<裸名>/`（[DSGN-AA](skill-factory-design-verify-upgrade.md)；入口文件的 QUES-H 已定） | 裸名 |
+| Codex | 按会话列出的安装路径读 SKILL.md，个人包单独选装 | 裸名或客户端列出的限定名 |
 | Cursor | 不体现，所有 skill 都在 `~/.cursor/skills/<裸名>/`（[DSGN-AA](skill-factory-design-verify-upgrade.md)） | 裸名 |
 
 在 Claude Code 里裸名仍然能用。只要没有别的命令用同一个名字，用户输入 `/spec-write`，或者模型用裸名调用，都会找到带前缀的那个 skill（研究记录的试验二和试验五）。
@@ -96,6 +97,8 @@ Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到
 所以一个 skill 不能用路径指向别的包里的文件。要用别的包里的内容时，写出那个 skill 的裸名和文件名，例如“`spec-organize` 的 `SPEC-STANDARD.md`”。
 同一个包里跨 skill 的路径写成 `${CLAUDE_PLUGIN_ROOT}/<从包的根算起的路径>`，这是本仓库 pull request 30 的做法（PRD-W）。`check_skills.py` 查这样的路径存不存在，也查相对链接有没有指到 skill 文件夹外面（[DSGN-W](skill-factory-design-verify-upgrade.md)）。
 `CONVENTIONS.md` 在仓库根，所以只有 `the-super-lab` 包带着它，这个包里的 skill 把它写成 `${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md`。另外四个包读不到它，要用的规则自己写一遍（[ARD-R](../decision-history/skill-factory-decision-history.md#ard-r)）。
+
+Codex 从 SKILL.md 的真实路径（先解析符号链接）找包根。自有 skill 从所在目录上两级，个人和导入 skill 上一级。保留项目工作目录，逐条命令代入绝对路径。调用另一个 skill 时，Claude Code 用 Skill 工具，Codex 在原会话读目标的安装文件并执行，保留输入、确认和返回位置。缺必要工具或授权且没有规定的替代办法时，在该步停下说明。各入口的依赖和验证范围见仓库的 CLIENTS.md。
 
 **DSGN-BH 加一个包要改三处。**
 

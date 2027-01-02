@@ -35,7 +35,7 @@ Heal 依赖的 hook 脚本不在本 skill 里。2026-12-13 查看时，本机已
 
 ## Design
 
-**DSGN-A 只有一条分支。** 一开始就是 Heal，不再问用户选哪条分支（PRD-A）。要找根因用 research（PRD-K），要提 issue 用 github-issue-reporter（PRD-N）。
+**DSGN-A 只有一条分支。** Codex 只能手动记录，不从其他客户端的配置推断自动记录。开始就是 Heal，不再问用户选哪条分支（PRD-A）。要找根因用 research（PRD-K），要提 issue 用 github-issue-reporter（PRD-N）。
 
 **DSGN-B Hunt 收集证据。** 已搬到 research：见 research design 的 [DSGN-Q](../../research/design/research-design.md)。
 
@@ -88,7 +88,7 @@ DSGN-E 里提 issue 这一步不跟着搬：深入调查只出报告，用户要
 %%{init: {"flowchart": {"wrappingWidth": 400}}}%%
 flowchart TD
   start(["开始：Heal"])
-  c0[["Phase C0：检查 hook，不要假定它已经生效：<br/>对 Claude Code 和 OpenCode 各查一次，<br/>on-self-heal.sh 存在吗，注册了吗？<br/>再数 walter-worker 自动记下的疑似纠正"]]
+  c0[["Phase C0：说明 Codex 仅手动记录，检查其他客户端的 hook，不要假定它已经生效：<br/>对 Claude Code 和 OpenCode 各查一次，<br/>on-self-heal.sh 存在吗，注册了吗？<br/>再数 walter-worker 自动记下的疑似纠正"]]
   miss{"有脚本不存在或没有注册吗？"}
   ww{"walter-worker 记下过<br/>疑似纠正吗？"}
   tellWw["告诉用户有几条、最新的是哪个文件，<br/>并说明 Heal 不读它们"]

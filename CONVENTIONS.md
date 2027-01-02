@@ -153,6 +153,24 @@ Claude Code copies each plugin into its cache on its own, so:
 Never create or edit skills directly in deployed copies — changes will be
 lost on next install/sync.
 
+## Client workflow
+
+Use the installed skill path shown by the client. In Codex resolve symlinks first.
+For a path ending in `skills/<name>/SKILL.md`, the directory containing `skills`
+is the package root. Substitute its quoted absolute path for `${CLAUDE_PLUGIN_ROOT}`
+in each command, keeping the target project as the working directory. A detached
+file without the package needs the matching source checkout. Never guess from
+the project directory. Claude Code supplies its plugin root.
+
+To **load** a skill, Claude Code uses the Skill tool. In Codex match the bare
+name to the installed entry (including its package prefix if shown), read its
+SKILL.md and follow it in this session. Recompute its root. Keep the caller's
+inputs, decisions, offline setting and return step. Resume there with the result.
+A slash name in instructions is a reference, never a shell command. Ask in chat
+when a question tool is unavailable. Use only authorized equivalents. If a required
+skill, service or permission is missing, use its documented fallback or stop
+at that step and name what is missing. See CLIENTS.md for the inventory.
+
 ## Citing
 
 A rule is written once, at its home. Every other place cites it. This section is
@@ -221,6 +239,9 @@ The user's file for all projects, `~/.claude/CLAUDE.md`, keeps its name.
 
 ## Offline
 
+Before any outbound operation, including a connector, remote git, a model or
+a delegated lookup, check separately and wait for the result. In Codex this
+also covers web search, MCP and shell commands. There is no Codex hook here.
 On some machines data may not leave. The user then writes the line `offline: true`
 into the private file that the project has, `AGENTS.local.md` or `CLAUDE.local.md` (Project
 Files), or into `~/.claude/CLAUDE.md` for every project (skill-factory ARD-T). Before a
@@ -251,7 +272,7 @@ one too. When it is on:
 The tracker is a setting of its own: `tracker: local` keeps the tickets on the machine.
 In Claude Code the plugin's hook `hooks/offline.sh` also refuses `WebSearch` and `WebFetch`
 in the whole session while the setting is on. Everything else, such as `gh`, `curl` or
-a script, is held back only by this rule, and so is every tool in OpenCode and Cursor; only
+a script, is held back only by this rule, and so is every tool in Codex, OpenCode and Cursor; only
 `tools/sdd_tracker.py` stops by itself, before its first `gh`, when the tracker is on GitHub.
 The conversation itself still goes to the model's provider.
 

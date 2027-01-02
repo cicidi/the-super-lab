@@ -42,7 +42,7 @@
 <h3 id="implementation-decisions">Implementation Decisions</h3>
 <p>行为写在 <code>SKILL.md</code> 里，规则写在标准文件里，决定写在 SDD 的 decision-history 里。<a href="../decision-history/spec-review-decision-history.html#别处定下的决定">decision-history</a> 有一张表，写明每件事记在哪一条。</p>
 <h3 id="design">Design</h3>
-<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 契约。</strong> 下表原来是 SDD 的 skill 契约里的一行，规定这个 skill 的边界（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-A">PRD-A</a> 到 <a class="id-ref" href="../prd/spec-review-prd.html#PRD-F">PRD-F</a>）。</p>
+<p><strong id="DSGN-A"><a id="dsgn-a"></a><a class="id-ref" href="#DSGN-A">DSGN-A</a> 契约。</strong> 从 spec-write 进入时，按 skill-factory 的 <a class="id-ref" href="../../../design/skill-factory-design-namespace.html#DSGN-BG">DSGN-BG</a> 接收变更文档，完成后把报告路径交回原步骤。下表原来是 SDD 的 skill 契约里的一行，规定这个 skill 的边界（<a class="id-ref" href="../prd/spec-review-prd.html#PRD-A">PRD-A</a> 到 <a class="id-ref" href="../prd/spec-review-prd.html#PRD-F">PRD-F</a>）。</p>
 <div class="table-wrap"><table><thead><tr>
 <th>项</th>
 <th>内容</th>
@@ -106,7 +106,7 @@
 <h4 id="spec-review分流">spec-review：分流</h4>
 <pre class="mermaid">%%{init: {&quot;flowchart&quot;: {&quot;wrappingWidth&quot;: 400}}}%%
 flowchart TD
-  start([&quot;开始：skill 被调用&quot;])
+  start([&quot;开始：独立调用或接收 spec-write 的变更文档&quot;])
   which{&quot;要做哪一种审查？&quot;}
   s0[&quot;审查之前的准备&lt;br/&gt;（图在「审查之前」一节）&quot;]
   toA([&quot;转到：设计审查&quot;])

@@ -6,7 +6,7 @@ A curated collection of AI agent skills (SKILL.md format), framework-agnostic, o
 
 ## What's a skill?
 
-A **skill** is a self-contained directory with a `SKILL.md` file. It packages "how to do X" in a way any SKILL.md-aware agent can execute. Copy it, fork it, move it between projects — it just works.
+A **skill** is a self-contained directory with a `SKILL.md` file. It packages "how to do X" in a way any SKILL.md-aware agent can execute. For Codex and Claude Code see [installed workflows](CLIENTS.md) for package layouts, dependencies, offline behavior and smoke results.
 
 ## Available Skills
 

@@ -118,6 +118,11 @@
 <td>裸名</td>
 </tr>
 <tr>
+<td>Codex</td>
+<td>按会话列出的安装路径读 SKILL.md，个人包单独选装</td>
+<td>裸名或客户端列出的限定名</td>
+</tr>
+<tr>
 <td>Cursor</td>
 <td>不体现，所有 skill 都在 <code>~/.cursor/skills/&lt;裸名&gt;/</code>（<a href="skill-factory-design-verify-upgrade.html">DSGN-AA</a>）</td>
 <td>裸名</td>
@@ -128,6 +133,7 @@
 <p>裸名在一台机器上必须只指向一个 skill。<code>check_skills.py</code> 的 <code>duplicate</code> 检查在查全部 skill 时保证三个目录里没有重名（提交前的钩子只查改到的 skill，不查这一项）。和 walter-worker 不重名这一点，由 test-plan 的 <a class="id-ref" href="../test-plan/skill-factory-test-plan.html#TST-Q">TST-Q</a> 检查。</p>
 <p><code>the-super-lab</code> 和 <code>mattpocock-skills</code> 两个包互相调用：<code>spec-write</code> 调用 <code>wayfinder</code>，<code>wayfinder</code> 又调用 <code>research</code> 和 <code>spec-ticket</code>。 所以这两个包必须同时装着，办法是把它们都作为 walter-worker 这个 plugin 的依赖，一起安装、一起卸载。个人包可以调用它们，它们不能调用个人包，因为个人包不一定装了。</p>
 <p>Claude Code 把每个 plugin 的根单独拷走，一个包里的文件读不到另一个包的文件。 所以一个 skill 不能用路径指向别的包里的文件。要用别的包里的内容时，写出那个 skill 的裸名和文件名，例如“<code>spec-organize</code> 的 <code>SPEC-STANDARD.md</code>”。 同一个包里跨 skill 的路径写成 <code>${CLAUDE_PLUGIN_ROOT}/&lt;从包的根算起的路径&gt;</code>，这是本仓库 pull request 30 的做法（<a class="id-ref" href="../prd/skill-factory-prd.html#PRD-W">PRD-W</a>）。<code>check_skills.py</code> 查这样的路径存不存在，也查相对链接有没有指到 skill 文件夹外面（<a href="skill-factory-design-verify-upgrade.html">DSGN-W</a>）。 <a href="../../../../../CONVENTIONS.md"><code>CONVENTIONS.md</code></a> 在仓库根，所以只有 <code>the-super-lab</code> 包带着它，这个包里的 skill 把它写成 <code>${CLAUDE_PLUGIN_ROOT}/CONVENTIONS.md</code>。另外四个包读不到它，要用的规则自己写一遍（<a href="../decision-history/skill-factory-decision-history.html#ard-r">ARD-R</a>）。</p>
+<p>Codex 从 SKILL.md 的真实路径（先解析符号链接）找包根。自有 skill 从所在目录上两级，个人和导入 skill 上一级。保留项目工作目录，逐条命令代入绝对路径。调用另一个 skill 时，Claude Code 用 Skill 工具，Codex 在原会话读目标的安装文件并执行，保留输入、确认和返回位置。缺必要工具或授权且没有规定的替代办法时，在该步停下说明。各入口的依赖和验证范围见仓库的 CLIENTS.md。</p>
 <p><strong id="DSGN-BH"><a id="dsgn-bh"></a><a class="id-ref" href="#DSGN-BH">DSGN-BH</a> 加一个包要改三处。</strong></p>
 <ol>
 <li>把 skill 放进本仓库。新来源的导入 skill 仍然放在 <code>import-skills/</code>，不为它另建顶层目录。</li>
