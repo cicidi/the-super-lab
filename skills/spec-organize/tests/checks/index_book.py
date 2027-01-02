@@ -8,7 +8,7 @@ from pathlib import Path
 
 from checks.paths import COMMITTED_TYPES, ENTRY_RE, is_local_report
 
-LINK_RE = re.compile(r"\]\((features/[^)#]+\.md)\)")
+LINK_RE = re.compile(r"\]\((features/[^)#]+\.md)(?:#[^)\s]*)?\)")
 
 
 @dataclass(frozen=True)

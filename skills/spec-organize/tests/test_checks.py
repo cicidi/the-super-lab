@@ -116,6 +116,29 @@ def test_pos_sdd_index_book():
     assert not check_index_book(repo)
 
 
+@pytest.mark.parametrize("fragment", ["", "#overview"])
+def test_index_target_file_with_optional_fragment(tmp_path, fragment):
+    repo = ROOT.parents[2]
+    target = Path("features/demo/prd/demo-prd.md")
+    docs = tmp_path / "docs"
+    (docs / target).parent.mkdir(parents=True)
+    (docs / "INDEX.md").write_text(f"[Demo]({target}{fragment})\n", encoding="utf-8")
+
+    def index_findings():
+        result = subprocess.run(
+            [sys.executable, str(repo / "tools/run_spec_checks.py"), "docs/features/demo"],
+            cwd=tmp_path,
+            capture_output=True,
+            text=True,
+        )
+        assert result.returncode in (0, 1), result.stderr
+        return [line for line in result.stdout.splitlines() if line.startswith("index_book\t")]
+
+    assert index_findings() == [f"index_book\tdocs/INDEX.md\tdead link: {target}"]
+    (docs / target).write_text("## Overview\n", encoding="utf-8")
+    assert index_findings() == []
+
+
 def test_must_registry_coverage_script():
     repo = ROOT.parents[2]
     r = subprocess.run(
