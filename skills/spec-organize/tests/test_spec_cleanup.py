@@ -253,6 +253,33 @@ def test_what_is_a_candidate(repo):
         assert name not in kinds, name  # TST-B, C, D, E, AA, AD, AG
 
 
+def test_commit_times_keep_newlines_in_tracked_paths(repo, monkeypatch):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    from spec_cleanup_scan import Checkout
+
+    plain = f"{F}/research/plain.md"
+    multiline = f"{F}/research/a\nb.md"
+    changed = f"{F}/research/changed.md"
+    untracked = f"{F}/research/untracked.md"
+    for rel in (plain, multiline, changed):
+        put(repo, rel, "first version\n")
+    git(repo, "add", "--", plain, multiline, changed)
+    git(repo, "commit", "-qm", "Add notes", days=OLD)
+    put(repo, multiline, "second version\n", NEW)
+    git(repo, "commit", "-qm", "Revise multiline note", "--", multiline, days=OLD - 1)
+    for rel in (plain, multiline):
+        os.utime(repo / rel, (1_700_000_000, 1_700_000_000))
+    put(repo, changed, "uncommitted revision\n", NEW)
+    put(repo, untracked, "new note\n", NEW)
+
+    checkout = Checkout(repo, main=True)
+    for rel in (plain, multiline):
+        expected = float(git(repo, "log", "-1", "--format=%ct", "--", rel).strip())
+        assert checkout.time(rel) == expected
+    for rel in (changed, untracked):
+        assert checkout.time(rel) == (repo / rel).stat().st_mtime
+
+
 def test_a_closed_issue_does_not_count(repo):
     issues(repo, state="closed")
     assert "raw/d.md" in rows(scan(repo))  # TST-D
