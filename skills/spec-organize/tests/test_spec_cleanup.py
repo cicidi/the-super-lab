@@ -10,8 +10,10 @@ import re
 import shutil
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from pathlib import Path
+from threading import Barrier
 
 import pytest
 
@@ -1562,14 +1564,67 @@ def test_a_row_for_a_protected_file_is_skipped(repo):
 
 
 def test_cutting_a_long_file_keeps_the_whole_one_in_the_trash(repo):
+    """TST-AJ, TST-AT."""
     target = scan(repo)
     old = (repo / F / "raw/long.md").read_text()
+    neighbor = put(repo, f"{F}/raw/long.md.spec-cleanup-part", "independent file\n")
     confirm(target, "raw/long.md")
     apply(repo, target, 1)
     text = (repo / F / "raw/long.md").read_text()
     assert text.startswith("> ") and "1-20, 31-300" in text.splitlines()[0]
     assert "## Part 3\n" in text and "Part 2\n" not in text and "Part 4" not in text
     assert next((repo / "docs/state/spec-cleanup/trash").glob(f"*/{F}/raw/long.md")).read_text() == old  # TST-AJ
+    assert neighbor.read_text() == "independent file\n"
+
+
+@pytest.fixture
+def cut_example(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    monkeypatch.setattr(sys, "dont_write_bytecode", True)
+    from spec_cleanup_apply import cut
+
+    path = put(tmp_path, "demo.md", "one\ntwo\nthree\n")
+    return path, lambda: cut(tmp_path, {"路径": path.name, "保留": "1-2"})
+
+
+def test_cut_uses_a_separate_temporary_file_for_each_call(cut_example, monkeypatch):
+    """TST-AT."""
+    path, cut = cut_example
+    replace = os.replace
+    waiting = Barrier(2, timeout=5)
+    parts = []
+
+    def meet_before_replace(source, target):
+        parts.append(Path(source))
+        waiting.wait()
+        assert len(set(parts)) == 2
+        replace(source, target)
+
+    monkeypatch.setattr(os, "replace", meet_before_replace)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        jobs = [pool.submit(cut) for _ in range(2)]
+        for job in jobs:
+            job.result()
+    assert {part.parent for part in parts} == {path.parent}
+    assert list(path.parent.iterdir()) == [path]
+    assert path.read_text().endswith("\none\ntwo\n")
+
+
+def test_cut_removes_its_temporary_file_when_replace_fails(cut_example, monkeypatch):
+    """TST-AT."""
+    path, cut = cut_example
+    neighbor = put(path.parent, "demo.md.spec-cleanup-part", "independent file\n")
+    original = path.read_bytes()
+
+    def fail_replace(source, target):
+        raise OSError("simulated replace failure")
+
+    monkeypatch.setattr(os, "replace", fail_replace)
+    with pytest.raises(OSError, match="simulated replace failure"):
+        cut()
+    assert path.read_bytes() == original
+    assert neighbor.read_text() == "independent file\n"
+    assert set(path.parent.iterdir()) == {path, neighbor}
 
 
 def test_the_trash_is_emptied_after_30_days_and_a_second_yes(repo):
