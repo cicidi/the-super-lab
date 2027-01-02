@@ -1698,6 +1698,47 @@ def test_the_trash_is_emptied_after_30_days_and_a_second_yes(repo):
     assert "z31.md" in (repo / "docs/state/spec-cleanup/log.md").read_text(encoding="utf-8")
 
 
+@pytest.mark.parametrize("change", ["add", "replace"])
+def test_empty_trash_only_deletes_confirmed_files(repo, monkeypatch, capsys, change):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    monkeypatch.setattr(sys, "dont_write_bytecode", sys.dont_write_bytecode)
+    import spec_cleanup_apply as cleanup
+
+    trash = Path("docs/state/spec-cleanup/trash")
+    due = (datetime.now() - timedelta(days=31)).strftime("%Y-%m-%d-120000")
+    another = put(repo, trash / (due + "-1") / "other.md", "other")
+    listed = put(repo, trash / due / "nested" / "listed.md", "listed")
+    added = listed.with_name("added.md")
+
+    def confirm_trash(question, count):
+        assert count == 2
+        if change == "replace":
+            listed.unlink()
+            listed.write_text("replacement")
+        else:
+            added.write_text("added during confirmation")
+        return True
+
+    monkeypatch.setattr(cleanup, "ask", confirm_trash)
+    cleanup.empty_trash(repo, False)
+
+    assert not another.parent.exists()
+    out = capsys.readouterr().out
+    log = (repo / trash.parent / "log.md").read_text()
+    removed = 2 if change == "add" else 1
+    assert f"彻底删除了 {removed} 个文件" in out
+    assert f"彻底删除 `{another.relative_to(repo)}`" in log
+    if change == "add":
+        assert added.read_text() == "added during confirmation"
+        assert not listed.exists()
+        assert f"彻底删除 `{listed.relative_to(repo)}`" in log
+        assert added.name not in log
+    else:
+        assert listed.read_text() == "replacement"
+        assert f"彻底删除 `{listed.relative_to(repo)}`" not in log
+        assert f"跳过 `{listed.relative_to(repo)}`" in log
+
+
 def test_no_option_skips_the_question():
     text = APPLY.read_text(encoding="utf-8")
     assert set(re.findall(r'add_argument\("(--[a-z-]+)"', text)) == {"--repo", "--dry-run", "--issues"}

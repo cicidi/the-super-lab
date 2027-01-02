@@ -104,6 +104,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | TST-AR | tracker 是 GitHub，本地还留着工单 | 留下的工单引用的文件不在清单里；扫描后才被它引用的，执行时跳过；那个文件夹读不了或后来不见了，整份拒绝 | PRD-C、PRD-H | 通过 2026-12-28 |
 | TST-AS | 第二个工作目录写着另一个 tracker | 从哪一个扫描，两份清单都写“没有查 tracker”，执行时拒绝，文件还在；两边查到的一样，或者主工作目录的是 GitHub、它的是本地时，清单照常能用 | PRD-C、PRD-H | 通过 2026-12-28 |
 | TST-AT | 裁剪只替换原文件 | 已有的相邻文件原样保留。两次裁剪各用自己的临时文件。替换失败时原文件原样保留，且不留临时文件 | PRD-E | 通过 2027-01-02 |
+| TST-AU | 清空只删除已确认的文件 | 等待确认时在到期批次中新增文件或替换列出的文件。新增和替换项仍在，未变化的文件被删除，日志和完成数与实际删除一致。见 `test_empty_trash_only_deletes_confirmed_files` | PRD-H、PRD-L | 通过 2027-01-02 |
 
 ### agent 的步骤和文字
 
@@ -120,7 +121,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 
 1. TST-A 到 TST-I、TST-Q、TST-Z 到 TST-AD、TST-AF、TST-AG、TST-AL：impl-plan 的 IMPL-A 做完就能跑。
 2. TST-R：IMPL-D 做完以后跑，和上一步谁先谁后都行。
-3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK、TST-AM 到 TST-AS：IMPL-B 做完以后跑。
+3. TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK、TST-AM 到 TST-AS、TST-AU：IMPL-B 做完以后跑。
 4. TST-O、TST-P、TST-AE：IMPL-C 做完以后跑。每个场景跑三次，人对照上表来判。
 5. TST-S：IMPL-E。它会真的删文件，所以排在前面的用例都通过之后。
 6. TST-T：IMPL-F 做完以后跑。
@@ -128,7 +129,7 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 ## Expected Pass Threshold
 
 - 除了 TST-O、TST-P、TST-S、TST-AE，其余用例都是脚本和文字的检查，必须全部通过。
-- TST-J、TST-L、TST-M、TST-U 到 TST-Z、TST-AH 到 TST-AK、TST-AM 到 TST-AS 不通过就是整体不通过：它们守的是“不误删”。
+- TST-J、TST-L、TST-M、TST-U 到 TST-Z、TST-AH 到 TST-AK、TST-AM 到 TST-AS、TST-AU 不通过就是整体不通过：它们守的是“不误删”。
 - TST-O、TST-P、TST-AE 是 agent 的行为，每个跑三次。TST-O 至少两次符合才算通过。TST-P 和 TST-AE 三次都必须符合：漏掉一条结论，或者 agent 替人删了文件，都找不回来。
 - TST-S 由用户确认结果。
 - “三次里对两次”是 agent 提的数字，用户还没有确认。
@@ -144,11 +145,11 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | PRD-E | TST-O；TST-AD；TST-AT |
 | PRD-F | TST-P；TST-Y；TST-AD |
 | PRD-G | TST-G；TST-Q；TST-AF；TST-AI；TST-AL |
-| PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK；TST-AM；TST-AN；TST-AO；TST-AP；TST-AQ；TST-AR；TST-AS |
+| PRD-H | TST-J；TST-K；TST-L；TST-M；TST-N；TST-U；TST-V；TST-W；TST-X；TST-Y；TST-AE；TST-AH；TST-AI；TST-AK；TST-AM；TST-AN；TST-AO；TST-AP；TST-AQ；TST-AR；TST-AS；TST-AU |
 | PRD-I | TST-I；TST-T；TST-Z |
 | PRD-J | TST-R |
 | PRD-K | TST-S；TST-AC；TST-AG |
-| PRD-L | TST-AJ；TST-AK |
+| PRD-L | TST-AJ；TST-AK；TST-AU |
 
 ## Change Log
 
@@ -170,3 +171,4 @@ TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了
 | 0.6.1 | 2026-12-28 | TST-AS：两份清单都拒绝；改正什么时候清单照常能用（the-super-lab #147） |
 | 0.7.0 | 2027-01-02 | 新增 TST-AT，覆盖相邻文件、并发和替换失败 |
 | 0.7.1 | 2027-01-02 | 记录锁竞争与系统加锁错误的模拟覆盖（#187） |
+| 0.7.2 | 2027-01-02 | 新增 TST-AU，覆盖到期删除的确认清单和计数（the-super-lab #195） |
