@@ -59,8 +59,6 @@ def check_struck_links(root: Path) -> list[Finding]:
     findings: list[Finding] = []
     for p in files:
         here = os.path.normpath(p.resolve())
-        if here in struck:
-            continue
         lines = p.read_text(encoding="utf-8", errors="replace").splitlines()
         cl = _change_log_start(lines)
         for n, line in enumerate(lines, 1):
@@ -70,7 +68,7 @@ def check_struck_links(root: Path) -> list[Finding]:
                 if not m.group(1):
                     continue
                 dest = os.path.normpath((p.parent / m.group(1)).resolve())
-                if m.group(2) in struck.get(dest, ()):
+                if dest != here and m.group(2) in struck.get(dest, ()):
                     findings.append(
                         Finding(
                             "struck_ard_link",
