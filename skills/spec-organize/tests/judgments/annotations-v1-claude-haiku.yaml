@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 72fb3aef3e7f716e
+corpus_sha: b011c8335aa71905
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'decision-history/spec-driven-development-decision-history.md: all ARD
-    ids are letter-form; numeric forms appear only as forbidden examples or in old-to-new
-    tables'
+  evidence: 'spec-driven-development-design-skill-contracts.md and SPEC-STANDARD.md
+    (IDs): IMPL-1, TST-3, PRD-2 appear only as forbidden examples; the ids defined
+    in the feature docs use letters.'
   confidence: 0.7
 - id: GOOD-B
   verdict: pass
@@ -23,8 +23,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: design/spec-driven-development-design.md and pipeline/design/pipeline-design.md
-    cite PRD-A..PRD-AJ via DSGN/PIPE clauses; PRD-G deferred (ARD-N)
+  evidence: PRD-K, PRD-L, PRD-U, PRD-AH, PRD-AI and PRD-AJ are cited in DSGN/PIPE
+    clauses of pipeline-design.md and document-standard-design.md; test-plan TST-O
+    logs pass 2026-12-14.
   confidence: 0.6
 - id: GOOD-C
   verdict: pass
@@ -34,20 +35,21 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development/{prd,design,decision-history,impl-plan,test-plan}/
-    each hold a committed spec-driven-development-*.md entry
-  confidence: 0.9
+  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
+    impl-plan/ and test-plan/, each with committed .md entries.
+  confidence: 0.95
 - id: GOOD-D
   verdict: pass
   votes:
+  - fail
   - pass
   - pass
   - pass
   - pass
-  - pass
-  evidence: 'Every committed feature doc shown ends with ## Change Log; SPEC-STANDARD.md
-    has no frontmatter and is a supporting file'
-  confidence: 0.6
+  evidence: features/document-standard/design/SPEC-STANDARD.md is committed with no
+    Change Log (ARD-EL says so); its last level-2 heading is 'NICE rules', not 'Change
+    Log'.
+  confidence: 0.55
 - id: GOOD-E
   verdict: pass
   votes:
@@ -56,9 +58,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'design/spec-driven-development-design.md ### 子问题归属 table: owners from
-    the set, evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN'
-  confidence: 0.85
+  evidence: spec-driven-development-design.md has 子问题归属 with owners 人决定 / AI 查完人决定
+    and evidence ARD-CK, ARD-T, ARD-BL, ARD-BN.
+  confidence: 0.9
 - id: GOOD-F
   verdict: pass
   votes:
@@ -67,8 +69,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name 盖
-    shed, 北京旅游, 数学题, 股票
+  evidence: skills/spec-write/SKILL.md 'Example Domains' and skills/spec-review/SKILL.md
+    'Examples' both name 盖 shed, 北京旅游, 数学题 and 股票.
   confidence: 0.95
 - id: BAD-B
   verdict: pass
@@ -78,9 +80,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Largest design/impl/test docs are under caps once Mermaid flowchart blocks
-    are excluded (skill-contracts design 1190 raw lines, mostly flowcharts; impl-plan
-    897; test-plan 786)
+  evidence: Counted lines are under every cap; skill-contracts.md (1190 lines) has
+    its Mermaid flowchart blocks excluded; decision-history is exempt. Parent test-plan
+    786 < 800.
   confidence: 0.7
 - id: BAD-C
   verdict: pass
@@ -90,8 +92,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md 'Contract authority' cites skill-factory/features/spec-review/design/spec-review-design.md
-    and states the contract wins
+  evidence: skills/spec-review/SKILL.md 'Contract authority' cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    and says the contract wins.
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -101,7 +103,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'decision-history/spec-driven-development-decision-history.md Decision
-    Log: ARD rows run from ARD-EM 2026-12-28 down to ARD-A 2026-09-25 in date-descending
-    order'
-  confidence: 0.65
+  evidence: spec-driven-development-decision-history.md Decision Log ARD rows run
+    by date descending (ARD-EM 12-28 at top down to ARD-A 09-25).
+  confidence: 0.8
