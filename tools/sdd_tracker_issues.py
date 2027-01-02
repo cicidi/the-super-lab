@@ -11,6 +11,7 @@ from sdd_tracker_docs import parent_body, web_base
 from sdd_tracker_store import NO_FEATURE, checkout, private_files, run
 
 HOURS = 24  # a claim ends after that
+SESSION_PREFIX = re.compile(r"(\S+) \S+ @ ")  # alias, then branch and checkout separator
 
 
 # ── what an issue is ────────────────────────────────────────────────────────
@@ -32,10 +33,12 @@ def live_claims(issue: dict) -> list[str]:
     """`<alias> <branch> @ <worktree> <time>` of each claim that still counts, the earliest first."""
     live = []
     for at, text in issue["comments"]:
-        if handoff := re.match(r"\s*handed-off:\s*(\S+)", text):
-            # A local file keeps only its newest claim. An older handoff can
-            # share its timestamp to the second, even after a takeover.
-            live = [c for c in live if c[1].partition(' ')[0] != handoff[1]]
+        if handoff := re.match(r"\s*handed-off:\s*(.*)", text):
+            if actor := SESSION_PREFIX.match(handoff[1]):
+                live = [c for c in live if not c[1].startswith(f"{actor[1]} ") or not SESSION_PREFIX.match(c[1])]
+            elif re.match(r"\S+ @ ", handoff[1]):
+                # Legacy handoffs could be recorded from a different branch.
+                live = [c for c in live if SESSION_PREFIX.match(c[1])]
         elif re.match(r"\s*done:", text):
             live = []
         elif gone := re.match(r"\s*released:\s*(.*)", text):

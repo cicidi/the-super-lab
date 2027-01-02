@@ -42,6 +42,9 @@ def test_claim_stops_at_a_closed_or_blocked_one(world, run):
     ([(ago(1), "claimed-by: 2026 /srv/x PST")], False),                                   # not in the written form
     ([(ago(25), "claimed-by: other @ tree x")], True),
     ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "handed-off: other @ tree x — see #1")], True),
+    ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "handed-off: work @ code x — see #1")], True),
+    ([(ago(3), "claimed-by: codex-aaaaaaaaaaaaaaaa work @ code x"),
+      (ago(2), "handed-off: codex-aaaaaaaaaaaaaaaa @ tree x — see #1")], False),
     ([(ago(3), "handed-off: other @ tree x"), (ago(2), "claimed-by: other @ tree x")], False),
     ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "claimed-by: third @ t x"), (ago(2), "released: third @ t")], False),
     ([], True),
@@ -449,7 +452,7 @@ def test_a_local_claim_of_another_session(world, run):
     text = "# [demo] x\n\nStatus: claimed\nClaimed-by: other @ tree {}\nParent: _feature\n\nx\n"
     file.write_text(text.format(ago(2)))
     assert run("claim", "TICKET-01")[0] == 1
-    file.write_text(text.format(ago(2)) + f"\nhanded-off: other @ tree {ago(1)} — see map\n")
+    file.write_text(text.format(ago(2)) + f"\nhanded-off: work @ code {ago(1)} — see map\n")
     assert run("claim", "TICKET-01")[0] == 0
     assert file.read_text().count("Claimed-by:") == 1
     file.write_text(text.format(ago(25)))
