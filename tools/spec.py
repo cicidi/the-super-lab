@@ -347,7 +347,11 @@ def add_to_entry(lines: list[str], ident: str, line: str) -> bool:
 # decide
 
 def histories() -> dict[str, str]:
-    return {str(p): p.read_text(encoding="utf-8") for p in sorted(FEATURES.rglob("decision-history/*.md")) if "raw" not in p.relative_to(FEATURES).parts}
+    return {
+        str(path): path.read_text(encoding="utf-8")
+        for path in sorted(FEATURES.rglob("decision-history/*.md"))
+        if path.is_file() and "raw" not in path.relative_to(FEATURES).parts
+    }
 
 
 def known_or_refuse(text: str, feature: str, known: dict) -> list[tuple[str, str]]:
@@ -369,8 +373,9 @@ def decide(args: argparse.Namespace) -> None:
         refuse(f"no {', '.join(missing)}. These come from the user or from a source: ask, and never fill them in yourself. A reason "
                "that nobody knows is UNKNOWN; --rejected and --depends-on can be none.")
     title, reason, rejected = short(args.title, args.reason, args.rejected)
-    files = sorted((folder / "decision-history").glob(f"{feature}-decision-history-*.md")) or [folder / f"decision-history/{feature}-decision-history.md"]
-    path = files[-1]  # the current part
+    directory = folder / "decision-history"
+    parts = sorted(path for path in directory.glob(f"{feature}-decision-history-*.md") if path.is_file())
+    path = parts[-1] if parts else directory / f"{feature}-decision-history.md"
     if not path.is_file():
         refuse(f"{feature} has no decision-history. Make it first: spec.py new {args.feature} decision-history")
     before = read_decisions(histories())
@@ -452,7 +457,7 @@ def after_decision(path: Path, before: dict, old: tuple[str, str] | None, struck
 def next_id(folder: Path, prefix: str) -> str:
     """One after the highest id that a document of the kind defines, now or in any commit of any branch."""
     homes = [folder / kind for kind in HOMES[prefix]]
-    text = "\n".join(p.read_text(encoding="utf-8") for home in homes for p in home.glob("*.md"))
+    text = "\n".join(p.read_text(encoding="utf-8") for home in homes for p in home.glob("*.md") if p.is_file())
     # --diff-merges: an id can enter in the resolution of a merge; **: the feature may have stood below another parent
     past = subprocess.run(["git", "log", "--all", "-p", "-U0", "--no-color", "--no-ext-diff", "--format=", "--diff-merges=first-parent", "--",
                            *(f":(glob)docs/features/**/{folder.name}/{home.name}/*.md" for home in homes)],
