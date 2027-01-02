@@ -42,12 +42,13 @@ _CONDITION = re.compile(rf"(?:{_IF}[^。；;，,|\n]*|在\s*{_OWNER})$", re.I)
 _THEN = re.compile(r"[ \t]*(?:之?前|之?后|以[前后]|才|时|的时候|的话|就|吗|[?？])")
 _ENDS = re.compile(r"\s*(?:[）)。；;，,、|]|$)", re.M)  # `已定（QUES-A 除外）` says nothing about QUES-A
 _NAMED = re.compile(r"([A-Za-z\0][A-Za-z0-9_\0 -]*?)\s*(?:的\s*|/)$")
-_FIELD = re.compile(r"^[ \t]*(?:\*\*)?(?:status|状态)[ \t]*(?:\*\*)?[ \t]*[:：.。](?P<value>.*)", re.I | re.M)
-# A field value gives its status by how it begins: before the first status word only dates, marks,
-# light punctuation, an emoji and `_MODIFIERS`; a negation (`not`, 不, 未解决) gives no status.
-_VALUE = re.compile(
-    r"(?:\d{4}-\d\d-\d\d|[\s*`~,:：，、()（）\[\]【】\-\u2600-\u27bf\ufe0f\U0001f000-\U0001faff]"
-    rf"|(?:{_MODIFIERS})(?![a-z]))*(?:({_OPEN_WORD})|{_CLOSED_WORD})", re.I)
+# An entry's Status field, else its answer field, is closed when it begins with a closed word (after
+# marks, dates and `_MODIFIERS`; SPEC-STANDARD: an answer starts with `decided`); any other value is open.
+_FIELD = r"^[ \t]*(?:\*\*)?(?:{})[ \t]*(?:\*\*)?[ \t]*[:：.。](?P<value>.*)"
+_STATUS_FIELD = re.compile(_FIELD.format("status|状态"), re.I | re.M)
+_ANSWER_FIELD = re.compile(_FIELD.format("answer(?: so far)?|目前的答案|答案|回答"), re.I | re.M)
+_QUESTION_FIELD = re.compile(_FIELD.format("question|问题"), re.I | re.M)
+_CLOSED_VALUE = re.compile(rf"(?:\W|\d{{4}}-\d\d-\d\d|(?:{_MODIFIERS})(?![a-z]))*{_CLOSED_WORD}", re.I)
 _TYPES = {"prd", "design", "impl-plan", "test-plan", "decision-history", "how-to", "synthesis"}
 
 
@@ -62,11 +63,11 @@ def _tracker_status(raw: str, ident: str) -> str | None:
     entry = re.search(rf"(?ms)^###\s+{ident}\b.*?(?=^#{{1,3}}\s|\Z)", without_fences(raw))
     if not entry:
         return None
-    field = _FIELD.search(entry[0])  # `Status: closed.`: when the entry has one, only how its value begins decides
+    field = _STATUS_FIELD.search(entry[0]) or _ANSWER_FIELD.search(entry[0])
     if field:
-        said = _VALUE.match(field["value"].replace("_", " "))  # `_resolved_`: \b needs no `_` before the word
-        return None if not said else "open" if said[1] else "closed"
-    return "open" if _OPEN.search(entry[0]) else "closed" if _CLOSED.search(entry[0]) else None
+        return "closed" if _CLOSED_VALUE.match(field["value"].replace("_", " ")) else "open"  # `_resolved_`
+    said = _QUESTION_FIELD.sub("", entry[0])  # the question's own text says nothing about its status
+    return "open" if _OPEN.search(said) else "closed" if _CLOSED.search(said) else None
 
 
 def _entry_of(feature: Path) -> Path | None:

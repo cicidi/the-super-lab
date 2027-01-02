@@ -616,8 +616,8 @@ def test_tracker_counts_leave_code_fences_out():
     [
         ("Status: closed (was open).", "[QUES-A](tracker.md) 未决。", "QUES-A is open here and closed in the tracker"),
         ("状态：已决（原来未决）", "[QUES-A](tracker.md) 未决。", "QUES-A is open here and closed in the tracker"),
-        ("Status: not yet closed", "[QUES-A](tracker.md) 未决。", None),
-        ("状态：不是已决", "[QUES-A](tracker.md) 已决。", None),
+        ("Status: not yet closed", "[QUES-A](tracker.md) 未决。", None),  # not closed is open
+        ("状态：不是已决", "[QUES-A](tracker.md) 已决。", "QUES-A is closed here and open in the tracker"),
     ],
 )
 def test_resolved_refs_reads_the_status_field_by_its_beginning(tmp_path, field, cited, says):
@@ -630,20 +630,33 @@ def test_resolved_refs_reads_the_status_field_by_its_beginning(tmp_path, field, 
 
 
 @pytest.mark.parametrize(
-    "field, found",
+    "field, status",
     [
-        ("Status: closed (was open).", []),
-        ("状态：已决（原来未决）", []),
-        ("Status: not yet closed", []),  # no status: the counts per status are not checked
+        ("Status: closed (was open).", "closed"),
+        ("状态：已决（原来未决）", "closed"),
+        ("Status: not yet closed", "open"),  # every value that does not begin closed is open
     ],
 )
-def test_tracker_count_per_status_reads_the_status_field_by_its_beginning(field, found):
+def test_tracker_count_per_status_reads_the_status_field_by_its_beginning(field, status):
     from checks.counts import check_counts
 
-    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.").replace("Status: closed.", field)
-    assert [f.message for f in check_counts(Path("x.md"), text)] == found
-    wrong = _OQ_ROLE.format(declared="All 2 questions: 2 open.").replace("Status: closed.", field)
-    assert bool(check_counts(Path("x.md"), wrong)) == ("not" not in field)
+    right, wrong = ("All 2 questions: 1 open, 1 closed.", "All 2 questions: 2 open.")[:: 1 if status == "closed" else -1]
+    assert not check_counts(Path("x.md"), _OQ_ROLE.format(declared=right).replace("Status: closed.", field))
+    assert check_counts(Path("x.md"), _OQ_ROLE.format(declared=wrong).replace("Status: closed.", field))
+
+
+def test_an_answered_question_is_closed_through_both_callers(tmp_path):
+    """Point 15: a question that names a status word, with an answer that begins `decided`."""
+    from checks.counts import check_counts
+    from checks.resolved_refs import check_resolved_refs
+
+    entry = "**Question.** Can we open the gate?\n\n**Answer.** decided: yes."
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.").replace("Status: closed.", entry)
+    assert not check_counts(Path("x.md"), text)
+    (tmp_path / "tracker.md").write_text(f"### QUES-A\n\n{entry}\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text("[QUES-A](tracker.md) 未决。\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ["QUES-A is open here and closed in the tracker"]
 
 
 def test_tracker_count_per_status_reads_the_status_field_of_an_entry():
@@ -689,9 +702,14 @@ _FIELD_VALUES = [
     ("already answered", "closed"),
     ("now closed, was open", "closed"),  # a remark behind the first status word changes nothing
     ("closed (was open).", "closed"),
-    ("not closed", None),  # a negation gives no status
-    ("no longer open", None),
-    ("not yet decided", None),
+    ("not closed", "open"),  # only a value that begins closed is closed; all else is open
+    ("no longer open", "open"),
+    ("not yet decided", "open"),
+    ("not yet closed", "open"),
+    ("waits for the owner", "open"),
+    ("", "open"),
+    ("2026-12-01 — **open**.", "open"),
+    ("2026-12-01 — **closed**.", "closed"),
     ("已决", "closed"),
     ("仍未决", "open"),
     ("还没定", "open"),
@@ -700,9 +718,11 @@ _FIELD_VALUES = [
     ("2026-12-01 已决（原来未决）", "closed"),
     ("未定", "open"),
     ("没定", "open"),
-    ("不是已决", None),
-    ("未解决", None),
-    ("未关闭", None),
+    ("不是已决", "open"),
+    ("未解决", "open"),
+    ("未关闭", "open"),
+    ("仍然未决", "open"),
+    ("尚未定", "open"),
 ]
 
 
@@ -713,7 +733,7 @@ def test_tracker_status_of_a_field_value(value, status):
     assert _tracker_status(f"### QUES-A\n\n**Question.** Can we open the gate?\n\nStatus: {value}\n", "QUES-A") == status
 
 
-@pytest.mark.parametrize("value", ["still open.", "2026-12-01 **open**.", "仍未决"])
+@pytest.mark.parametrize("value", ["still open.", "2026-12-01 **open**.", "仍未决", "仍然未决", "尚未定", "2026-12-01 — **open**."])
 def test_an_open_field_value_reaches_both_callers(tmp_path, value):
     from checks.counts import check_counts
     from checks.resolved_refs import check_resolved_refs
@@ -733,16 +753,30 @@ def test_an_open_field_value_reaches_both_callers(tmp_path, value):
         ("**Question.** Is it settled?\n\n**Status.** open", "open"),
         ("**Question.** Open or not?\n\n**Status:** resolved", "closed"),
         ("**问题。** 要不要打开？\n\n状态：已决", "closed"),
-        ("**Question.** Can we open the gate?\n\nStatus: see below.", None),
+        ("**Question.** Can we open the gate?\n\nStatus: see below.", "open"),
         ("Status: closed (was open).", "closed"),  # the value decides by how it begins (#165 review)
         ("Status: open (was closed).", "open"),
         ("**Status:** 2026-12-01 closed", "closed"),
-        ("Status: not yet closed", None),  # begins with neither: no status is better than a wrong one
+        ("Status: not yet closed", "open"),
         ("状态：已决（原来未决）", "closed"),
         ("状态：还没定，原来以为已决", "open"),
-        ("状态：不是已决", None),
+        ("状态：不是已决", "open"),
         ("```\nStatus: open\n```\nStatus: closed.", "closed"),  # a field in a fence right after the heading is an example
-        ("still open", "open"),  # no field: the entry as a whole, as before
+        ("Status: open\n\n**Answer.** decided: yes.", "open"),  # the status field comes before the answer
+        # without a status field the answer field decides, in the forms the templates use
+        ("**Question.** Can we open the gate?\n\n**Answer.** decided: yes.", "closed"),
+        ("**Question.** Is it settled?\n\n**Answer so far.** 已定（用户 2026-12-25）：不做", "closed"),
+        ("**Question.** Is it settled?\n\nAnswer so far: waits for the owner", "open"),
+        ("Answer: decided, closed", "closed"),
+        ("答案：已定", "closed"),
+        ("回答：还没定", "open"),
+        ("目前的答案：尚未定", "open"),
+        ("**Answer.** We have not closed it.", "open"),
+        # without either field the entry decides, as on master, but not the question's own text
+        ("still open", "open"),
+        ("**Question.** Can we open the gate?\n\nWe closed it.", "closed"),
+        ("**问题。** 要不要打开？\n\n已决。", "closed"),
+        ("**Question.** Can we open the gate?", None),
     ],
 )
 def test_tracker_status_of_an_entry_with_a_status_field(entry, status):
