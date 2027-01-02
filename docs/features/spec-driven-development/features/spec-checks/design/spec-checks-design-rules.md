@@ -151,7 +151,7 @@ spec-review 这个 skill 的机械检查一步跑的就是这个检查器，spec
 `counts` 把每个「all N questions」里的数和 QUES 的行数相比（SDD 的 ARD-BB）。
 按状态的数量只从一种固定写法里读：一句话以 `All N questions:` 开头，后面只有数和状态词，如 `All 2 questions: 1 open, 1 closed.`；或者是 `All 2 questions are open.`。
 别的句子、这句后面的句子和问句都不读。
-没有状态的行可能是任一种，所以只报怎么算都对不上的数。
+没有状态的行可能是任一种，所以只报怎么算都对不上的数。同一句同时声明两种状态时，两者合计必须等于问题的行数。
 
 `marks` 检查 impl-plan 里任务的状态一行和 test-plan 里用例的结果（PRD-V）。它只查已经写了的标记，没写标记的旧任务和旧用例不报。
 

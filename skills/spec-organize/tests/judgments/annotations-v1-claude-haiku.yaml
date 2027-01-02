@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: b011c8335aa71905
+corpus_sha: b48a1c4e1be6c867
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,10 +11,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design-skill-contracts.md and SPEC-STANDARD.md
-    (IDs): IMPL-1, TST-3, PRD-2 appear only as forbidden examples; the ids defined
-    in the feature docs use letters.'
-  confidence: 0.7
+  evidence: spec-driven-development-decision-history.md and design docs use only letter-prefixed
+    ids (ARD-EM, DSGN-A, PIPE-A-D, IMPL-BU, TST-BS); no PRD-1 or 0001 definitions
+    found
+  confidence: 0.8
 - id: GOOD-B
   verdict: pass
   votes:
@@ -23,10 +23,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: PRD-K, PRD-L, PRD-U, PRD-AH, PRD-AI and PRD-AJ are cited in DSGN/PIPE
-    clauses of pipeline-design.md and document-standard-design.md; test-plan TST-O
-    logs pass 2026-12-14.
-  confidence: 0.6
+  evidence: spec-driven-development-design.md, pipeline-design.md and document-standard-design.md
+    cite PRD-A..PRD-AJ in clauses; PRD-G is deferred per ARD-N
+  confidence: 0.7
 - id: GOOD-C
   verdict: pass
   votes:
@@ -35,21 +34,20 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
-    impl-plan/ and test-plan/, each with committed .md entries.
+  evidence: docs/features/spec-driven-development has prd/, design/, decision-history/,
+    impl-plan/, test-plan/, each with a committed .md entry
   confidence: 0.95
 - id: GOOD-D
   verdict: pass
   votes:
-  - fail
   - pass
   - pass
   - pass
   - pass
-  evidence: features/document-standard/design/SPEC-STANDARD.md is committed with no
-    Change Log (ARD-EL says so); its last level-2 heading is 'NICE rules', not 'Change
-    Log'.
-  confidence: 0.55
+  - pass
+  evidence: Every feature document ends with a Change Log section; SPEC-STANDARD.md
+    lacks one but is a supporting file exempt under its own rules
+  confidence: 0.6
 - id: GOOD-E
   verdict: pass
   votes:
@@ -58,8 +56,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has 子问题归属 with owners 人决定 / AI 查完人决定
-    and evidence ARD-CK, ARD-T, ARD-BL, ARD-BN.
+  evidence: spec-driven-development-design.md has 子问题归属 table; owners 人决定 and AI 查完人决定
+    with evidence ARD-CK, ARD-T, ARD-BL, ARD-BN
   confidence: 0.9
 - id: GOOD-F
   verdict: pass
@@ -70,8 +68,8 @@ items:
   - pass
   - pass
   evidence: skills/spec-write/SKILL.md 'Example Domains' and skills/spec-review/SKILL.md
-    'Examples' both name 盖 shed, 北京旅游, 数学题 and 股票.
-  confidence: 0.95
+    '## Examples' both name 盖 shed, 北京旅游, 数学题, 股票
+  confidence: 0.9
 - id: BAD-B
   verdict: pass
   votes:
@@ -80,10 +78,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Counted lines are under every cap; skill-contracts.md (1190 lines) has
-    its Mermaid flowchart blocks excluded; decision-history is exempt. Parent test-plan
-    786 < 800.
-  confidence: 0.7
+  evidence: Longest counted docs (test-plan 786, impl-plan 898, skill-contracts 1190
+    with Mermaid flowcharts excluded) stay under caps; decision-history exempt
+  confidence: 0.65
 - id: BAD-C
   verdict: pass
   votes:
@@ -92,8 +89,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-review/SKILL.md 'Contract authority' cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    and says the contract wins.
+  evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    and says the contract wins on conflict
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -103,6 +100,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log ARD rows run
-    by date descending (ARD-EM 12-28 at top down to ARD-A 09-25).
-  confidence: 0.8
+  evidence: spec-driven-development-decision-history.md Decision Log rows run newest
+    first (ARD-EM 2026-12-28 at top, ARD-I 2026-09-25 last)
+  confidence: 0.75
