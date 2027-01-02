@@ -158,13 +158,21 @@ def test_nested_claude_sessions_do_not_share_the_inherited_codex_claim(world, ru
     assert len(world.said(ticket)) == 1
 
 
-def test_resumed_codex_without_the_outer_claude_session_cannot_take_an_active_claim(world, run, monkeypatch):
+@pytest.mark.parametrize("resume_inside_claude", [False, True], ids=["leave-claude", "enter-claude"])
+def test_resumed_codex_in_a_different_claude_environment_cannot_take_an_active_claim(
+    world, run, monkeypatch, resume_inside_claude,
+):
     monkeypatch.setenv("CODEX_THREAD_ID", "resumed-codex")
-    ticket = world.issue("claimed inside Claude Code")
+    if resume_inside_claude:
+        monkeypatch.delenv("CLAUDE_CODE_SESSION_ID")
+    ticket = world.issue("claimed before changing the surrounding Claude session")
     assert run("claim", ticket)[0] == 0
     original = world.said(ticket)
 
-    monkeypatch.delenv("CLAUDE_CODE_SESSION_ID")
+    if resume_inside_claude:
+        monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "outer-claude")
+    else:
+        monkeypatch.delenv("CLAUDE_CODE_SESSION_ID")
     code, said = run("claim", ticket)
     assert code == 1 and "held by another session" in said
     assert run("done", ticket, "--no-commit", "work finished")[0] == 1

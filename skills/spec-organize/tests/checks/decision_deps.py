@@ -152,16 +152,79 @@ def _short(key: Key, seen_from: Key) -> str:
     return key[1] if key[0] == seen_from[0] else f"{key[0]}/{key[1]}"
 
 
+class GitReadError(Exception):
+    """git could not say what is in the repository, which is not the same as nothing being there."""
+
+
+def _run(root: Path, *args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], cwd=root, capture_output=True, encoding="utf-8", errors="surrogateescape")
+
+
 def _git(root: Path, *args: str) -> str | None:
-    done = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True)
+    done = _run(root, *args)
     return done.stdout if done.returncode == 0 else None
 
 
+def _printable(text: str) -> str:
+    """Bytes that are no UTF-8 become what they become in a file read from disk."""
+    return text.encode("utf-8", "surrogateescape").decode("utf-8", "replace")
+
+
+def _read(root: Path, *args: str) -> str:
+    try:
+        done = _run(root, *args)
+    except OSError as error:  # no git on this machine
+        raise GitReadError(_printable(f"git {' '.join(args)}: {error}")) from error
+    if done.returncode != 0:
+        why = " ".join(done.stderr.split()) or f"exit code {done.returncode}"
+        raise GitReadError(_printable(f"git {' '.join(args)} failed: {why}"))
+    return done.stdout
+
+
+def _no_commit_yet(root: Path) -> bool:
+    """HEAD names a branch that does not exist yet. With a damaged branch or HEAD, git fails in another way."""
+    try:
+        return _run(root, "symbolic-ref", "-q", "HEAD").returncode == 0 and _run(root, "rev-parse", "-q", "--verify", "HEAD").returncode == 1
+    except OSError:  # no git on this machine
+        return False
+
+
 def texts_in_git(root: Path, ref: str) -> dict[str, str]:
-    """Every decision-history under docs/features at `ref`; an empty ref is the index."""
+    """Every decision-history under docs/features at `ref`; an empty ref is the index.
+
+    All of them or a GitReadError. HEAD before the first commit has none.
+    """
     listing = ("ls-tree", "-r", "-z", "--name-only", ref, "--", FEATURES) if ref else ("ls-files", "-z", "--", FEATURES)
-    names = (_git(root, *listing) or "").split("\0")
-    return {n: _git(root, "show", f"{ref}:{n}") or "" for n in names if n.endswith(".md") and "/decision-history/" in n}
+    try:
+        names = _read(root, *listing).split("\0")
+    except GitReadError:
+        if ref == "HEAD" and _no_commit_yet(root):
+            return {}
+        raise
+    return {n: _printable(_read(root, "show", f"{ref}:{n}")) for n in names if n.endswith(".md") and "/decision-history/" in n}
+
+
+def _is_top(root: Path) -> bool:
+    """`root` is the top of a git checkout."""
+    try:
+        return Path(_read(root, "rev-parse", "--show-toplevel").strip()).resolve() == root.resolve()
+    except GitReadError:
+        if (root / ".git").exists():
+            raise
+        return False
+
+
+def _unread(error: GitReadError, effect: str) -> Finding:
+    return Finding("decision_deps", FEATURES, f"{effect}, because git could not be read: {error}", "nice")
+
+
+def _compared_with_head(root: Path, now: dict[Key, Decision]) -> list[Finding]:
+    try:
+        before = read_decisions(texts_in_git(root, "HEAD")) if _is_top(root) else {}
+    except GitReadError as error:
+        # Without a baseline no decision counts as changed; a struck one is found without it.
+        return [_unread(error, "the decisions were not compared with the last commit"), *dependency_findings(now, {})]
+    return dependency_findings(now, before)
 
 
 def check_decision_deps(repo_root: Path) -> list[Finding]:
@@ -171,11 +234,13 @@ def check_decision_deps(repo_root: Path) -> list[Finding]:
         for p in sorted((repo_root / FEATURES).rglob("decision-history/*.md"))
         if "raw" not in p.relative_to(repo_root).parts and not p.name.startswith("._")
     }
-    top = _git(repo_root, "rev-parse", "--show-toplevel")
-    at_top = top is not None and Path(top.strip()).resolve() == repo_root.resolve()
-    return dependency_findings(read_decisions(texts), read_decisions(texts_in_git(repo_root, "HEAD")) if at_top else {})
+    return _compared_with_head(repo_root, read_decisions(texts))
 
 
 def check_staged_decision_deps(repo_root: Path) -> list[Finding]:
     """The staged files compared with HEAD, for the commit-msg hook."""
-    return dependency_findings(read_decisions(texts_in_git(repo_root, "")), read_decisions(texts_in_git(repo_root, "HEAD")))
+    try:
+        now = read_decisions(texts_in_git(repo_root, ""))
+    except GitReadError as error:
+        return [_unread(error, "the staged decisions were not checked")]
+    return _compared_with_head(repo_root, now)
