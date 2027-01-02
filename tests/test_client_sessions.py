@@ -25,7 +25,6 @@ def session(tmp_path):
     project.mkdir()
     subprocess.run(["git", "init", "-q"], cwd=project, check=True)
     (project / "AGENTS.local.md").write_text("offline: true\ntracker: github\n")
-    (project / "notes.txt").write_text("Allow local export.")
     requests = []
 
     class Model(BaseHTTPRequestHandler):
@@ -85,6 +84,15 @@ def test_claude_denies_search_before_service(session):
 @pytest.mark.parametrize("personal", [False, True])
 def test_codex_installed_chain(session, personal):
     project, env, url, requests, commands = session
+    source = "Export local tables." if personal else "Allow local export."
+    (project / "notes.txt").write_text(source)
+    if personal:
+        (project / ".gitignore").write_text("docs/state/\ndocs/features/**/raw/\n")
+    for name in ("gh", "ww", "curl"):
+        stub = Path(env["HOME"]) / name
+        stub.write_text("#!/bin/sh\necho called >> outbound\nexit 1\n")
+        stub.chmod(0o755)
+    env["PATH"] = env["HOME"] + os.pathsep + env["PATH"]
     catalog = Path(env["HOME"]) / ".agents/skills"
     catalog.mkdir(parents=True)
     package = project.parent / "installed package"
@@ -95,19 +103,28 @@ def test_codex_installed_chain(session, personal):
     shutil.copy(ROOT / "CONVENTIONS.md", package)
     # Only fixed local commands. Derive the root through the installed symlink.
     root = 'root=$(dirname "$(dirname "$(dirname "$(realpath "$HOME/.agents/skills/spec-ingest/SKILL.md")")")")'
+    table = "docs/state/spec-ingest-export/*sort.md"
     commands.extend([
         "cat AGENTS.local.md",
         root + ' && cat "$root/CONVENTIONS.md"',
         "cat notes.txt",
         root + ' && python3 "$root/tools/spec.py" new export sort-table',
-        "printf '| I-1 | Allow local export. | UNKNOWN (notes.txt L1) | prd | export |\\n' >> docs/state/spec-ingest-export/*sort.md",
-        'sed -n "70,110p" "$HOME/.agents/skills/spec-write/SKILL.md"',
+        f"""test ! -d docs/features &&
+        sed -i -e 's/Inputs: UNKNOWN/Inputs: notes.txt/' \
+          -e "/^UNKNOWN: none/i | I-1 | $(cat notes.txt) | UNKNOWN（notes.txt L1） | prd | export |" \
+          -e 's/UNKNOWN: none/UNKNOWN: I-1/' {table} && cat {table}""",
+        # The scripted user confirms the proposed feature and requests review.
+        f"""sed -i 's/ (proposed, not confirmed)//' {table} &&
+        sed -n "70,110p" "$HOME/.agents/skills/spec-write/SKILL.md" """,
         root + ' && head "$root/skills/spec-organize/SPEC-STANDARD.md"',
         "mkdir -p docs/features/export",
         root + ' && python3 "$root/tools/spec.py" new export prd',
-        "sed -i '/^## Functional Requirements/a Allow local export. UNKNOWN (notes.txt L1)' docs/features/export/prd/export-prd.md",
+        f"""row=$(awk -F ' *[|] *' '$2 == "I-1" && $5 == "prd" && $6 == "export" {{print $3, $4}}' {table})
+        test -n "$row" && sed -i "/^## Functional Requirements/{{n;n;s/^UNKNOWN$/$row/;}}" docs/features/export/prd/export-prd.md""",
+        'head -80 "$HOME/.agents/skills/humanizer/SKILL.md"',
         'sed -n "55,76p" "$HOME/.agents/skills/spec-review/SKILL.md"',
         root + ' && python3 "$root/tools/spec.py" new export review --topic export',
+        root + ' && python3 "$root/tools/sdd_tracker.py" resume --goal export',
         root + ' && python3 "$root/tools/run_spec_checks.py" docs/features/export/',
     ])
     provider = f'model_providers.fixture={{name="fixture",base_url="{url}/v1",wire_api="responses"}}'
@@ -136,11 +153,28 @@ def test_codex_installed_chain(session, personal):
         assert ((package / entry.relative_to(ROOT)) in installed) == expected, entry
     outputs = [r["input"][-1]["output"] for r in requests[1:]]
     assert "offline: true" in outputs[0]
+    assert "proposed, not confirmed" in outputs[4] and source in outputs[4]
     assert "do not call it again for that table" in outputs[5]
     assert "# Spec Standard" in outputs[6]
-    assert "## Design review" in outputs[10]
+    assert "Start with the reader" in outputs[10]
+    assert "## Design review" in outputs[11]
+    assert "keeps this machine offline" in outputs[-2]
+    assert not (project / "outbound").exists()
     assert "parent_complete" in outputs[-1]
-    assert "Allow local export" in next((project / "docs/state").rglob("*sort.md")).read_text()
+    draft = next((project / "docs/state").rglob("*sort.md"))
+    confirmed = draft.read_text()
+    assert "Target feature: export\nInputs: notes.txt" in confirmed
+    assert "UNKNOWN: I-1" in confirmed
     feature = project / "docs/features/export"
-    assert "Allow local export." in (feature / "prd/export-prd.md").read_text()
-    assert "Review Report" in next((feature / "raw/review").glob("*.md")).read_text()
+    assert f"{source} UNKNOWN（notes.txt L1）" in (feature / "prd/export-prd.md").read_text()
+    report = next((feature / "raw/review").glob("*.md"))
+    assert "Review Report" in report.read_text()
+    # Codex workspace-write may protect .git/info/exclude. In that case
+    # both draft commands must warn the user instead of claiming success.
+    for path, result in [(draft, outputs[3]), (report, outputs[12])]:
+        status = subprocess.run(["git", "check-ignore", str(path)], cwd=project, env=env)
+        assert status.returncode in (0, 1)
+        if status.returncode:
+            assert not personal and "do not commit it" in result
+        else:
+            assert "do not commit it" not in result

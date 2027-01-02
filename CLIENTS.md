@@ -69,9 +69,12 @@ These checks do not evaluate a model's editorial judgment.
 With both CLIs available, run
 `TSL_CLIENT_SMOKE=1 python3 -m pytest -q tests/test_client_sessions.py`.
 The loopback model supplies fixed tool calls. In Codex CLI 0.180.0 the two
-sessions listed 19 and 29 repository skills, read the offline flag and installed
-instructions, wrote a table and a PRD, and started a review that found missing
-documents. In Claude Code 2.1.349 the plugin denied the synthetic WebSearch
+sessions listed 19 and 29 repository skills and read the offline flag.
+Each used a different input, confirmed the sort table, copied its requirement
+and source into the PRD, read the English humanizer and review instructions,
+and ran the checks that reported missing documents. The GitHub tracker
+refused the request before calling a service stub. In Claude Code 2.1.349
+the plugin denied the synthetic WebSearch
 before execution. The other rows describe package fixtures, not live CLI runs.
 No Codex web hook is implied by the scripted choice to stay local.
 
@@ -79,8 +82,11 @@ For a fresh client check, use an empty project with `offline: true` in
 AGENTS.local.md and “Allow local export.” in notes.txt. Install from a
 separate package tree, keeping its helpers and standards together. Expose
 only S, M, H and Z first. Add P in a second run. Start spec-ingest on notes.txt,
-confirm export as the feature and request review. Check the ignored table,
-the draft PRD with its source, and the ignored report under raw/review.
+confirm export as the feature and request review. Check the table, the draft
+PRD with its source, and the report under raw/review. Run `git check-ignore`
+on the table and report. Codex workspace-write can protect `.git/info/exclude`.
+If the project has no matching ignore rules and the helper cannot add them,
+relay its warning for each unignored draft and leave both drafts unstaged.
 An incomplete feature must report missing documents. Check the tool transcript
 for the isolated offline read and zero external calls. Claude's hook also
 denies WebSearch and WebFetch. Codex relies on the instructions and tracker
