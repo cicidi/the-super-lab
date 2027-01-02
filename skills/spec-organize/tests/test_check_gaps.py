@@ -51,6 +51,13 @@ def test_a_link_that_opens_is_not_reported(doc, text):
     assert check_anchors(doc, f"# A\n\n{text}\n") == []
 
 
+def test_a_folder_named_like_a_page_is_no_anchor_file(doc):
+    """#156: the folder `target.md` was read as a file, and the IsADirectoryError stopped the check."""
+    (doc.parent / "target.md").mkdir()
+    found = [f.message for f in check_anchors(doc, "# A\n\n[a](target.md#heading) [b](missing.md) [c](there.md#there)\n")]
+    assert found == ["missing anchor file: target.md", "missing linked file: missing.md"]
+
+
 def test_a_heading_in_a_code_block_is_no_section(doc):
     example = "\n  ```md\n## Out of Scope\n## Change Log\n  ```\n"
     prd = HEAD.format("prd") + "## Overview\n\n## Change Log\n"
