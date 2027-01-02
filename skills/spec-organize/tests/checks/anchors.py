@@ -84,6 +84,8 @@ def link_problem(path: Path, target: str, cache: dict[Path, set[str]]) -> str | 
     dest = dest.resolve() if file_part else dest
     if not frag or dest.suffix != ".md":
         return None
+    if dest.is_dir():  # a folder named like a page has no headings (#156)
+        return f"missing anchor file: {file_part}"
     if dest not in cache:
         cache[dest] = _ids(dest.read_text(encoding="utf-8", errors="replace"))
     return None if frag in cache[dest] else f"dead anchor: {frag}"
