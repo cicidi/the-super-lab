@@ -1,4 +1,4 @@
-<!-- SDD reader · source .md · git b93bb37c -->
+<!-- SDD reader · source .md · git 081033a9 -->
 <!DOCTYPE html>
 <html lang="zh-CN" data-theme="light">
 <head>
@@ -2740,8 +2740,8 @@ flowchart TD
   start([&quot;开始：人运行 spec_cleanup_apply.py&quot;])
   tty{&quot;它是在终端里运行的，&lt;br/&gt;或者带了 --dry-run 吗？&quot;}
   ref1([&quot;停止：拒绝；只有人在终端里&lt;br/&gt;才能运行它&quot;])
-  lock{&quot;同一个脚本正在&lt;br/&gt;另一个窗口里运行吗？&quot;}
-  ref2([&quot;停止：拒绝&quot;])
+  lock{&quot;取得工作目录的锁了吗？&quot;}
+  ref2([&quot;停止：报告已有实例&lt;br/&gt;或系统加锁错误&quot;])
   haslist{&quot;给了清单吗？&quot;}
   valid{&quot;清单能用吗：是为这个工作目录做的，&lt;br/&gt;不到 7 天，查过 tracker，行读得懂，&lt;br/&gt;docs/state 被 git 忽略？&quot;}
   ref3([&quot;停止：整份清单被拒绝；&lt;br/&gt;什么都不移动&quot;])
@@ -2760,8 +2760,8 @@ flowchart TD
   start --&gt; tty
   tty --&gt;|&quot;是&quot;| lock
   tty --&gt;|&quot;否&quot;| ref1
-  lock --&gt;|&quot;是&quot;| ref2
-  lock --&gt;|&quot;否&quot;| haslist
+  lock --&gt;|&quot;是&quot;| haslist
+  lock --&gt;|&quot;否&quot;| ref2
   haslist --&gt;|&quot;是&quot;| valid
   haslist --&gt;|&quot;否&quot;| trash
   valid --&gt;|&quot;是&quot;| conf
@@ -3065,6 +3065,11 @@ flowchart TD
 <td>0.7.1</td>
 <td>2026-12-28</td>
 <td>清理的两张图：tracker 是 spec-ticket 用的那个，也可以是本地文件（the-super-lab #147）</td>
+</tr>
+<tr>
+<td>0.7.2</td>
+<td>2027-01-02</td>
+<td>清理的执行流程图补全系统加锁错误的退出路径（#187）</td>
 </tr>
 </tbody></table>
 </div>

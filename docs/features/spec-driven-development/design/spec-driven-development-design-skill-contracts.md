@@ -1008,8 +1008,8 @@ flowchart TD
   start(["开始：人运行 spec_cleanup_apply.py"])
   tty{"它是在终端里运行的，<br/>或者带了 --dry-run 吗？"}
   ref1(["停止：拒绝；只有人在终端里<br/>才能运行它"])
-  lock{"同一个脚本正在<br/>另一个窗口里运行吗？"}
-  ref2(["停止：拒绝"])
+  lock{"取得工作目录的锁了吗？"}
+  ref2(["停止：报告已有实例<br/>或系统加锁错误"])
   haslist{"给了清单吗？"}
   valid{"清单能用吗：是为这个工作目录做的，<br/>不到 7 天，查过 tracker，行读得懂，<br/>docs/state 被 git 忽略？"}
   ref3(["停止：整份清单被拒绝；<br/>什么都不移动"])
@@ -1028,8 +1028,8 @@ flowchart TD
   start --> tty
   tty -->|"是"| lock
   tty -->|"否"| ref1
-  lock -->|"是"| ref2
-  lock -->|"否"| haslist
+  lock -->|"是"| haslist
+  lock -->|"否"| ref2
   haslist -->|"是"| valid
   haslist -->|"否"| trash
   valid -->|"是"| conf
@@ -1188,3 +1188,4 @@ flowchart TD
 | 0.6.0 | 2026-12-28 | spec-organize 改用脚本：Mode A、Mode B 两张图重画，Mode C、每个模式都适用的规则、撞名、拆分文档和两节 Lint 检查的说明跟着改；Design 写明固定的步骤由脚本做，spec-pipeline 只剩一页指路（ARD-EM）。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.7.0 | 2026-12-28 | Mode B 的图：旧的 docs/adr 只报告，用户同意后由 Mode C 搬。按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.7.1 | 2026-12-28 | 清理的两张图：tracker 是 spec-ticket 用的那个，也可以是本地文件（the-super-lab #147） |
+| 0.7.2 | 2027-01-02 | 清理的执行流程图补全系统加锁错误的退出路径（#187） |
