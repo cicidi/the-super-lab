@@ -1054,6 +1054,31 @@ def test_a_dry_run_starts_no_program_of_the_repository(repo, program):
     assert tree(repo.parent) == before
 
 
+def test_no_signature_is_checked(repo):
+    """`log.showSignature` starts a program for every signed commit, and what it says would stand among the texts that cite."""
+    ran = repo / "ran"
+    gpg = put(repo.parent, "gpg", f"""#!/bin/sh
+echo >> '{ran}'; cat > /dev/null
+echo '[GNUPG:] SIG_CREATED x' >&2
+echo '-----BEGIN PGP SIGNATURE-----'; echo; echo x; echo '-----END PGP SIGNATURE-----'
+""")
+    gpg.chmod(0o755)
+    git(repo, "config", "gpg.program", str(gpg))
+    put(repo, f"{F}/research/h.md", "old signed note\n")
+    git(repo, "commit", "-qS", "-am", "signed, see raw/b.md", days=OLD)
+    ran.unlink()  # git did start it
+    lists = []
+    for value in ("false", "true"):
+        git(repo, "config", "log.showSignature", value)
+        target = scan(repo)
+        lists.append(rows(target))
+        confirm(target, "raw/a.md")
+        assert "将要处理 1 项" in apply(repo, target, flags=["--dry-run"])
+        assert not ran.exists()
+    assert lists[0] == lists[1] and "research/h.md" in lists[0]
+    assert "raw/a.md" in apply(repo, target, 1) and not here(repo, "raw/a.md") and not ran.exists()
+
+
 def test_a_dry_run_follows_the_settings_for_this_git_folder(repo):
     target, home = outside(repo), repo.parent
     put(repo, ".gitignore", "raw/\n")

@@ -361,7 +361,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("list", nargs="?", type=Path)
     parser.add_argument("--repo", type=Path, help="default: the checkout the list is in")
-    parser.add_argument("--dry-run", action="store_true", help="check and print only")
+    parser.add_argument("--dry-run", action="store_true", help="check and print only; clean filters set up in git still run, as git needs them to compare")
     parser.add_argument("--issues", type=Path)
     args = parser.parse_args()
     if not args.dry_run and not sys.stdin.isatty():
