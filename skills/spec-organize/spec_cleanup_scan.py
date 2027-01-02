@@ -313,8 +313,13 @@ def load_issues(tracker: str | None, issues_file: Path | None, checkouts: tuple[
     """([(name, text of one open issue with its comments)], a line for the list); None when unreachable, and why is said on stderr.
     `checkouts`: an `offline:` line in one of them keeps GitHub from being asked. `may_lack`: walter-worker names this folder, so when it is not there, no ticket was made yet."""
     if issues_file:
-        data = [i for i in json.loads(issues_file.read_text(encoding="utf-8")) if i.get("state", "open").lower() == "open"]
         where = str(issues_file)
+        try:
+            items = json.loads(issues_file.read_text(encoding="utf-8"))
+        except (OSError, UnicodeDecodeError, json.JSONDecodeError) as why:
+            print(f"读不了工单文件 {where}：{why}", file=sys.stderr)
+            return None
+        data = [i for i in items if i.get("state", "open").lower() == "open"]
     else:
         if not tracker:
             return None

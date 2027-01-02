@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 64bd959f51d9e19f
+corpus_sha: 3d64e9ee8e6e3231
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md and design files use letter
-    ids (ARD-EM, PRD-AJ, TST-A); numeric forms appear only as forbidden examples in
-    SPEC-STANDARD.md
+  evidence: spec-driven-development-decision-history.md and design docs use only letter-suffixed
+    ids (ARD-EM, DSGN-N-B, PIPE-A-D); numeric forms appear only as forbidden examples
+    in SPEC-STANDARD.md
   confidence: 0.7
 - id: GOOD-B
   verdict: pass
@@ -23,10 +23,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: document-standard-design.md cites parent PRD-AB, PRD-AD, PRD-AF, PRD-AH,
-    PRD-AI, PRD-AJ; spec-driven-development-design.md cites PRD-L and PRD-R; PRD-G
-    deferred per TST-O
-  confidence: 0.7
+  evidence: spec-driven-development-test-plan.md TST-O result 'pass 2026-12-14'; design
+    docs cite PRD-A..PRD-AJ (e.g. DSGN-D, PIPE-K, document-standard DSGN-E)
+  confidence: 0.6
 - id: GOOD-C
   verdict: pass
   votes:
@@ -35,9 +34,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development/{prd,design,decision-history,impl-plan,test-plan}
-    each hold a committed .md entry
-  confidence: 0.95
+  evidence: spec-driven-development/ has prd/, design/, decision-history/, impl-plan/,
+    test-plan/ each with a committed entry .md
+  confidence: 0.9
 - id: GOOD-D
   verdict: pass
   votes:
@@ -46,9 +45,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Change Log is the last ## section in each feature document checked; SPEC-STANDARD.md
-    is a supporting file the standard exempts from Change Log'
-  confidence: 0.6
+  evidence: Feature docs end with '## Change Log'; SPEC-STANDARD.md (supporting file,
+    no frontmatter) is the only exception and ARD-EL exempts it
+  confidence: 0.55
 - id: GOOD-E
   verdict: pass
   votes:
@@ -57,8 +56,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design.md 子问题归属 table: owners from the allowed
-    set, evidence as ARD-CK, ARD-CJ, ARD-BL, ARD-BN ids'
+  evidence: 'spec-driven-development-design.md ''### 子问题归属'' table: owners 人决定/AI
+    查完人决定 and evidence ARD-CK, ARD-BL, ARD-BN, ARD-T'
   confidence: 0.85
 - id: GOOD-F
   verdict: pass
@@ -68,8 +67,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md each name shed,
-    北京旅游, 数学题 and 股票
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name 盖
+    shed, 北京旅游, 数学题, 股票 in their example sections
   confidence: 0.9
 - id: BAD-B
   verdict: pass
@@ -79,9 +78,10 @@ items:
   - pass
   - pass
   - pass
-  evidence: No committed document exceeds its cap; largest counted design skill-contracts.md
-    is under 1000 after excluding mermaid flowcharts; test-plan 786 lines under 800
-  confidence: 0.55
+  evidence: No committed doc over cap on counted lines; skill-contracts.md 1191 total
+    lines but most are flowchart blocks excluded by ARD-DH; test-plan 786 and impl-plan
+    898 under limits
+  confidence: 0.6
 - id: BAD-C
   verdict: pass
   votes:
@@ -90,9 +90,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    and states the contract wins on conflict
-  confidence: 0.85
+  evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    and says 'the contract wins' on conflict
+  confidence: 0.9
 - id: BAD-D
   verdict: pass
   votes:
@@ -101,6 +101,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-decision-history.md Decision Log rows run newest
-    first by date (ARD-EM 12-28 down to ARD-I 09-25)
+  evidence: spec-driven-development-decision-history.md Decision Log ARD rows run
+    newest first (ARD-EM 2026-12-28 at top, descending by date through ARD-A)
   confidence: 0.7
