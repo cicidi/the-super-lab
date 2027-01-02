@@ -46,6 +46,8 @@ TST-AN 到 TST-AS 不给这个参数：它们用假的 `gh`、假的 `ww` 和一
 执行一组的用例开始之前，清单里文本文件的“内容已读”栏都已经填好，除非用例另外说明。
 
 脚本的用例都在 `skills/spec-organize/tests/test_spec_cleanup.py`。它还测了表里没有单列的情况：各种写引用的方式、不是 UTF-8 的文本、损坏的字节、网页用到的素材、等待输入时才出现的引用、同时运行两次、处理到一半出错、怪文件名。
+
+`test_apply_reports_why_the_checkout_lock_failed` 模拟锁竞争和系统加锁错误，核对两个诊断分支都在处理清单或回收目录之前退出（DSGN-J）。
 TST-O、TST-P、TST-AE 最近一次在 2026-12-14 用三个临时仓库各跑了三次（Sonnet），全部符合。已知的弱点：agent 可能漏读用户没点名的文件，TST-P 因此失败过一次；为此改过 `CLEANUP.md`，改后的这三次里没有再出现。
 
 ## Test Cases

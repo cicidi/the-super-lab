@@ -118,7 +118,8 @@
 </tbody></table></div>
 <p>测试仓库还有第二个工作目录，里面有一份没提交的文档，引用了 <code>raw/p.md</code>（旧，别处没有引用）。</p>
 <p>tracker 用一份假的 issue 列表文件代替，脚本通过一个参数读它，测试不访问网络。要测“查不到 tracker”时，用一个总是失败的假 <code>gh</code> 命令。 <a class="id-ref" href="#TST-AN">TST-AN</a> 到 <a class="id-ref" href="#TST-AS">TST-AS</a> 不给这个参数：它们用假的 <code>gh</code>、假的 <code>ww</code> 和一个临时的用户主目录。 执行一组的用例开始之前，清单里文本文件的“内容已读”栏都已经填好，除非用例另外说明。</p>
-<p>脚本的用例都在 <a href="../../../../../../../skills/spec-organize/tests/test_spec_cleanup.py"><code>skills/spec-organize/tests/test_spec_cleanup.py</code></a>。它还测了表里没有单列的情况：各种写引用的方式、不是 UTF-8 的文本、损坏的字节、网页用到的素材、等待输入时才出现的引用、同时运行两次、处理到一半出错、怪文件名。 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 最近一次在 2026-12-14 用三个临时仓库各跑了三次（Sonnet），全部符合。已知的弱点：agent 可能漏读用户没点名的文件，<a class="id-ref" href="#TST-P">TST-P</a> 因此失败过一次；为此改过 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a>，改后的这三次里没有再出现。</p>
+<p>脚本的用例都在 <a href="../../../../../../../skills/spec-organize/tests/test_spec_cleanup.py"><code>skills/spec-organize/tests/test_spec_cleanup.py</code></a>。它还测了表里没有单列的情况：各种写引用的方式、不是 UTF-8 的文本、损坏的字节、网页用到的素材、等待输入时才出现的引用、同时运行两次、处理到一半出错、怪文件名。</p>
+<p><code>test_apply_reports_why_the_checkout_lock_failed</code> 模拟锁竞争和系统加锁错误，核对两个诊断分支都在处理清单或回收目录之前退出（<a class="id-ref" href="../design/spec-cleanup-design.html#DSGN-J">DSGN-J</a>）。 <a class="id-ref" href="#TST-O">TST-O</a>、<a class="id-ref" href="#TST-P">TST-P</a>、<a class="id-ref" href="#TST-AE">TST-AE</a> 最近一次在 2026-12-14 用三个临时仓库各跑了三次（Sonnet），全部符合。已知的弱点：agent 可能漏读用户没点名的文件，<a class="id-ref" href="#TST-P">TST-P</a> 因此失败过一次；为此改过 <a href="../../../../../../../skills/spec-organize/CLEANUP.md"><code>CLEANUP.md</code></a>，改后的这三次里没有再出现。</p>
 <h3 id="test-cases">Test Cases</h3>
 <h4 id="扫描">扫描</h4>
 <div class="table-wrap"><table><thead><tr>
