@@ -333,6 +333,21 @@ def test_a_decision_changed_in_part_keeps_its_row_and_gets_a_last_line(repo, his
     assert "demo/ARD-B" in said and "UNKNOWN" in said
 
 
+@pytest.mark.parametrize("first_separator", [" ", "\t"])
+def test_decision_update_stays_above_the_next_tab_heading(repo, history, first_separator):
+    history.write_text(
+        history.read_text().replace("### ARD-B", f"###{first_separator}ARD-B").replace("### ARD-A", "###\tARD-A")
+    )
+
+    spec(repo, "decide", "demo", *GIVEN, "none", "--changes", "ARD-B")
+
+    text = history.read_text()
+    before_next, after_next = text.split("###\tARD-A", 1)
+    update = "**后来的修改。** [ARD-C](#ard-c): three"
+    assert update in before_next.split(f"###{first_separator}ARD-B", 1)[1]
+    assert update not in after_next
+
+
 def test_a_decision_of_another_feature_can_be_superseded(repo, history):
     other = doc(repo, "decision-history", HISTORY + LOG, feature="other")
     said = spec(repo, "decide", "demo", *GIVEN, "other/ARD-B", "--supersedes", "other/ARD-A")

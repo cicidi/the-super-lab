@@ -51,7 +51,7 @@ def _entries(text: str) -> dict[str, tuple[str, str]]:
     """id -> (title, body) of each appendix entry."""
     out = {}
     for m in _HEAD.finditer(text):
-        body = re.split(rf"(?m)^#{{1,{len(m.group(1))}}} ", text[m.end():], maxsplit=1)[0]
+        body = re.split(rf"(?m)^#{{1,{len(m.group(1))}}}[ \t]+", text[m.end():], maxsplit=1)[0]
         out.setdefault(m.group(2), (m.group(3).strip(), body))
     return out
 

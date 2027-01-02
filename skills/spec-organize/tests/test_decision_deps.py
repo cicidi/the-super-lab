@@ -56,6 +56,16 @@ def _named(repo: Path) -> list[str]:
 A, B, C = ("ARD-A", "**依赖：** 无"), ("ARD-B", "**依赖：** ARD-A"), ("ARD-C", "Depends on: [ARD-B](#ard-b)")
 
 
+@pytest.mark.parametrize("heading", ["### ", "###\t", "### \t", "##\t", "#\t"])
+def test_entry_body_ends_at_same_or_higher_heading(heading):
+    body = "First decision.\n####\tRationale\nKeep this subsection.\n"
+    entries = decision_deps._entries(f"### ARD-A\n{body}{heading}ARD-B\n**Depends on:** ARD-C\n")
+
+    assert entries["ARD-A"][1].strip() == body.strip()
+    if heading.startswith("##"):
+        assert entries["ARD-B"][1].strip() == "**Depends on:** ARD-C"
+
+
 @pytest.fixture
 def repo(tmp_path):
     _git(tmp_path, "init", "-q")
