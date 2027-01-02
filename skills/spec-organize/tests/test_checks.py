@@ -551,6 +551,14 @@ Status: open.
         # a question declares nothing
         ("All 2 questions are closed?", []),
         ("All 2 questions: 2 closed？", []),
+        ("All 2 questions (2 closed)?", []),  # a question mark after the bracket (#165 review)
+        ("All 2 questions（2 个已决）？", []),
+        ("All 2 questions (2 closed) ?", []),
+        ("All 2 questions: 2 closed.?", []),
+        ("All 2 questions: 2 closed!?", []),
+        ("All 2 questions: 2 closed**?", []),
+        ("All 2 questions: 2 closed. Right?", ["2 closed questions but 1 closed QUES row"]),  # a new sentence
+        ("All 2 questions: 2 closed\n```\ncode\n```\nprose", ["2 closed questions but 1 closed QUES row"]),  # a fence ends the block
     ],
 )
 def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
@@ -603,6 +611,41 @@ def test_tracker_counts_leave_code_fences_out():
     assert not check_counts(Path("x.md"), text + "\n```\n### QUES-C\n\nall 5 questions\n```\n")
 
 
+@pytest.mark.parametrize(
+    "field, cited, says",
+    [
+        ("Status: closed (was open).", "[QUES-A](tracker.md) 未决。", "QUES-A is open here and closed in the tracker"),
+        ("状态：已决（原来未决）", "[QUES-A](tracker.md) 未决。", "QUES-A is open here and closed in the tracker"),
+        ("Status: not yet closed", "[QUES-A](tracker.md) 未决。", None),
+        ("状态：不是已决", "[QUES-A](tracker.md) 已决。", None),
+    ],
+)
+def test_resolved_refs_reads_the_status_field_by_its_beginning(tmp_path, field, cited, says):
+    from checks.resolved_refs import check_resolved_refs
+
+    (tmp_path / "tracker.md").write_text(f"### QUES-A\n\n**Question.** Can we open the gate?\n\n{field}\n", encoding="utf-8")
+    doc = tmp_path / "doc.md"
+    doc.write_text(cited + "\n", encoding="utf-8")
+    assert [f.message for f in check_resolved_refs(doc)] == ([says] if says else [])
+
+
+@pytest.mark.parametrize(
+    "field, found",
+    [
+        ("Status: closed (was open).", []),
+        ("状态：已决（原来未决）", []),
+        ("Status: not yet closed", []),  # no status: the counts per status are not checked
+    ],
+)
+def test_tracker_count_per_status_reads_the_status_field_by_its_beginning(field, found):
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared="All 2 questions: 1 open, 1 closed.").replace("Status: closed.", field)
+    assert [f.message for f in check_counts(Path("x.md"), text)] == found
+    wrong = _OQ_ROLE.format(declared="All 2 questions: 2 open.").replace("Status: closed.", field)
+    assert bool(check_counts(Path("x.md"), wrong)) == ("not" not in field)
+
+
 def test_tracker_count_per_status_reads_the_status_field_of_an_entry():
     from checks.counts import check_counts
 
@@ -637,6 +680,14 @@ def test_tracker_status_of_an_entry_ends_at_the_next_heading():
         ("**Question.** Open or not?\n\n**Status:** resolved", "closed"),
         ("**问题。** 要不要打开？\n\n状态：已决", "closed"),
         ("**Question.** Can we open the gate?\n\nStatus: see below.", None),
+        ("Status: closed (was open).", "closed"),  # the value decides by how it begins (#165 review)
+        ("Status: open (was closed).", "open"),
+        ("**Status:** 2026-12-01 closed", "closed"),
+        ("Status: not yet closed", None),  # begins with neither: no status is better than a wrong one
+        ("状态：已决（原来未决）", "closed"),
+        ("状态：还没定，原来以为已决", "open"),
+        ("状态：不是已决", None),
+        ("```\nStatus: open\n```\nStatus: closed.", "closed"),  # a field in a fence right after the heading is an example
         ("still open", "open"),  # no field: the entry as a whole, as before
     ],
 )
