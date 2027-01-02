@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 5f58218ac2dcc532
+corpus_sha: b6cb2515b83c50cc
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,21 +11,21 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design-skill-contracts.md and decision-history
-    use letter ids throughout; numeric ids appear only as forbidden examples, not
-    definitions
-  confidence: 0.55
+  evidence: spec-driven-development-design.md and decision-history use letter ids
+    (ARD-EM, DSGN-A, PIPE-A-D); numeric forms appear only as forbidden examples in
+    SPEC-STANDARD.md
+  confidence: 0.7
 - id: GOOD-B
   verdict: pass
   votes:
   - pass
+  - fail
   - pass
   - pass
   - pass
-  - pass
-  evidence: document-standard-design.md cites parent PRD-A..PRD-F, PRD-H..PRD-V, PRD-AA..PRD-AJ;
-    PRD-G is deferred (ARD-N), exempt
-  confidence: 0.7
+  evidence: Parent PRD ids PRD-A..PRD-AJ are each cited in a DSGN/PIPE clause (e.g.
+    PRD-C in design DSGN-A, PRD-AH in document-standard DSGN-H); PRD-G is deferred
+  confidence: 0.75
 - id: GOOD-C
   verdict: pass
   votes:
@@ -34,8 +34,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: docs/features/spec-driven-development has prd/, design/, decision-history/,
-    impl-plan/, test-plan/, each with a committed entry .md
+  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
+    impl-plan/, test-plan/ each with a committed .md entry
   confidence: 0.9
 - id: GOOD-D
   verdict: pass
@@ -44,10 +44,10 @@ items:
   - pass
   - pass
   - pass
-  - pass
-  evidence: 'Every committed feature .md in the SDD tree ends with a ## Change Log
-    section; SPEC-STANDARD.md is a supporting file without frontmatter'
-  confidence: 0.75
+  - fail
+  evidence: 'Every feature document in the corpus ends with ## Change Log; SPEC-STANDARD.md
+    is a supporting file and exempt'
+  confidence: 0.7
 - id: GOOD-E
   verdict: pass
   votes:
@@ -56,8 +56,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-design.md 子问题归属 table: owners 人决定 / AI 查完人决定,
-    evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN'
+  evidence: 'spec-driven-development-design.md has ### 子问题归属 with owners AI 查 / 人决定
+    / AI 查完人决定 and evidence citing ARD-CK, ARD-CJ, ARD-BL, ARD-BN, ARD-T'
   confidence: 0.85
 - id: GOOD-F
   verdict: pass
@@ -67,9 +67,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
-    shed, 北京旅游, 数学题 and 股票
-  confidence: 0.85
+  evidence: 'spec-write/SKILL.md ## Example Domains and spec-review/SKILL.md ## Examples
+    both name 盖 shed, 北京旅游, 数学题, 股票'
+  confidence: 0.9
 - id: BAD-B
   verdict: pass
   votes:
@@ -78,9 +78,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Largest committed docs: test-plan 786 lines (cap 800), impl-plan 897
-    (cap 1000), skill-contracts 1190 raw lines but mostly Mermaid flowcharts; none
-    over cap'
+  evidence: 'No doc over cap: test-plan 786 <800, impl-plan 897 <1000; skill-contracts
+    1190 lines is mostly excluded Mermaid flowcharts, well under 1000 after exclusion'
   confidence: 0.6
 - id: BAD-C
   verdict: pass
@@ -90,9 +89,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'skills/spec-review/SKILL.md: ''Contract authority'' cites skill-factory/.../spec-review-design.md
-    and says the contract wins on conflict'
-  confidence: 0.9
+  evidence: spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
+    as Contract authority and states the contract wins on conflict
+  confidence: 0.85
 - id: BAD-D
   verdict: pass
   votes:
@@ -101,6 +100,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'spec-driven-development-decision-history.md Decision Log: ARD-EM 2026-12-28
-    at top, dates descend monotonically to ARD-A 2026-09-25'
-  confidence: 0.75
+  evidence: spec-driven-development-decision-history.md Decision Log rows run ARD-EM
+    2026-12-28 down through ARD-A 2026-09-25 with dates non-increasing
+  confidence: 0.7
