@@ -345,7 +345,8 @@ def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
     with tempfile.TemporaryDirectory() as folder:
         # No optional locks, and an index that is to be split stays whole here.
         env = {**os.environ, "GIT_INDEX_FILE": f"{folder}/index", "GIT_OPTIONAL_LOCKS": "0"}
-        call = ["git", "-C", str(cwd), "-c", "core.splitIndex=false"]
+        call = ["git", "-C", str(cwd), "-c", "core.splitIndex=false",
+                "-c", "core.hooksPath=/dev/null", "-c", "core.fsmonitor=false"]  # programs of the repository, which may write into it
         if index.exists():
             shutil.copy2(index, f"{folder}/index")  # with its time, by which git knows what it has to compare again
         if parts := list(own.glob("sharedindex.*")):  # join them, in a git folder made for it; all else is asked in the real one
