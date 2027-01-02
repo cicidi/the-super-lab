@@ -20,6 +20,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import datetime
 from pathlib import Path
 
@@ -332,6 +333,21 @@ def empty_trash(root: Path, dry: bool) -> None:
     print(f"彻底删除了 {count} 个文件。")
 
 
+def dry_git(cwd: Path, *args: str, git=scan.git) -> str:
+    """scan.git for a dry run. `git diff` notes new file times in the index, so it gets a copy, each checkout of its own index."""
+    if args[0] != "diff":
+        return git(cwd, *args)
+    index = cwd / git(cwd, "rev-parse", "--git-path", "index").removesuffix("\n")
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder) / "index"
+        if index.exists():
+            shutil.copy2(index, copy)  # with its time, by which git knows what it has to compare again
+        # The second variable is for the submodules, the option keeps git from writing a part of a split index next to the real one.
+        env = {**os.environ, "GIT_INDEX_FILE": str(copy), "GIT_OPTIONAL_LOCKS": "0"}
+        out = subprocess.run(["git", "-C", str(cwd), "-c", "core.splitIndex=false", *args], capture_output=True, check=True, env=env)
+    return out.stdout.decode("utf-8", "replace")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("list", nargs="?", type=Path)
@@ -344,16 +360,16 @@ def main() -> int:
         return 2
     where = args.repo or (args.list.resolve().parent if args.list else Path.cwd())
     root = Path(scan.git(where, "rev-parse", "--show-toplevel").strip())
-    state = root / scan.STATE
-    if not args.dry_run:
-        state.mkdir(parents=True, exist_ok=True)
-    if state.is_dir():  # missing only in a dry run, and then no real run is going on
-        lock = os.open(state, os.O_RDONLY)  # held until the process ends
-        try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-        except OSError:
-            print("拒绝：另一个窗口里正在运行同一个脚本。", file=sys.stderr)
-            return 2
+    lock = os.open(root, os.O_RDONLY)  # the checkout's own folder: it is always there. Held until the process ends
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        print("拒绝：另一个窗口里正在运行同一个脚本。", file=sys.stderr)
+        return 2
+    if args.dry_run:
+        scan.git = dry_git
+    else:
+        (root / scan.STATE).mkdir(parents=True, exist_ok=True)
     try:
         if args.list:
             apply_list(root, args.list, args.dry_run, args.issues)

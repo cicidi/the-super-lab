@@ -955,20 +955,24 @@ def test_wrong_number_and_dry_run_change_nothing(repo):
     assert "raw/a.md" in out and "输入" not in out and sums(repo) == before  # TST-V
 
 
-def tree(repo):
-    """Every file with its content and every folder, `.git` left out."""
-    return sums(repo), {p.relative_to(repo).as_posix() for p in repo.rglob("*") if p.is_dir() and ".git" not in p.relative_to(repo).parts}
+def tree(folder):
+    """Every file with its content and every folder, those of `.git` too."""
+    return {p.relative_to(folder).as_posix(): p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() for p in folder.rglob("*")}
+
+
+def outside(repo):
+    """A confirmed list that lies outside the repository, which has no state folder yet."""
+    made = scan(repo)
+    confirm(made, "raw/a.md")
+    target = Path(shutil.move(made, repo.parent / "list.md"))
+    shutil.rmtree(repo / "docs/state")
+    return target
 
 
 @pytest.mark.parametrize("state", [False, True])
 @pytest.mark.parametrize("with_list", [False, True])
 def test_a_dry_run_leaves_every_file_and_folder_alone(repo, with_list, state):
-    target = None
-    if with_list:  # the list lies outside, so that the state folder can be missing
-        made = scan(repo)
-        confirm(made, "raw/a.md")
-        target = Path(shutil.move(made, repo.parent / "list.md"))
-        shutil.rmtree(repo / "docs/state")
+    target = outside(repo) if with_list else None
     if state:
         put(repo, "docs/state/spec-cleanup/log.md", "- old\n")
         put(repo, f"docs/state/spec-cleanup/trash/2020-01-01-120000/{F}/raw/z.md", "z\n")
@@ -978,6 +982,32 @@ def test_a_dry_run_leaves_every_file_and_folder_alone(repo, with_list, state):
     assert tree(repo) == before  # issue #157
     apply(repo, None, "")
     assert (repo / "docs/state/spec-cleanup").is_dir()  # a real run still makes it
+
+
+@pytest.mark.parametrize("index", ["whole", "split", "none"])
+def test_a_dry_run_leaves_the_index_of_git_alone(repo, index):
+    target, side = outside(repo), repo.parent / "side"
+    git(repo, "-c", "protocol.file.allow=always", "submodule", "--quiet", "add", str(repo), "sub")
+    git(repo, "commit", "-qm", "sub")
+    for checkout in (repo, side):
+        if index == "split":
+            git(checkout, "config", "core.splitIndex", "true")  # the next write would split it
+        for file in (checkout / "other.txt", repo / "sub/other.txt"):
+            os.utime(file, (1, 1))  # git diff wants to note the new time in the index
+    if index == "none":
+        (repo / ".git/index").unlink()
+    before = tree(repo.parent)
+    out = apply(repo, target, flags=["--repo", str(repo), "--dry-run"])
+    assert "将要处理 1 项" in out and tree(repo.parent) == before, out  # the linked checkout and the submodule too
+
+
+def test_a_dry_run_still_sees_an_uncommitted_change(repo):
+    target = scan(repo)
+    confirm(target, "research/h.md")
+    changed = put(repo, f"{F}/research/h.md", "another text\n")
+    digest = hashlib.sha256(changed.read_bytes()).hexdigest()
+    edit(target, lambda row: row.update({"校验和": digest} if row["确认"] else {}))
+    assert "有没提交的改动" in apply(repo, target, flags=["--dry-run"])
 
 
 def test_a_dry_run_of_the_script_in_its_own_repository_leaves_no_bytecode(repo):
@@ -1023,10 +1053,10 @@ def test_a_new_reference_stops_it(repo):
     assert "已被引用" in apply(repo, target, 1) and here(repo, "raw/a.md")  # TST-X
 
 
-def late(repo, target, change):
+def late(repo, target, change, *flags):
     """Start the script, change something while it waits for the number, then answer."""
     main, side = pty.openpty()
-    run = subprocess.Popen([sys.executable, "-u", str(APPLY), str(target), "--issues", str(repo.parent / "issues.json")],
+    run = subprocess.Popen([sys.executable, "-u", str(APPLY), str(target), "--issues", str(repo.parent / "issues.json"), *flags],
                            stdin=side, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     for line in run.stdout:
         if "输入将要处理的项数" in line:
@@ -1050,11 +1080,29 @@ def test_only_one_run_at_a_time(repo):
     assert "正在运行" in second[0] and not here(repo, "raw/a.md")
 
 
-def test_a_dry_run_is_refused_while_another_run_is_going(repo):
-    target, second = scan(repo), []
-    confirm(target, "raw/a.md")
-    late(repo, target, lambda: second.append(apply(repo, target, flags=["--dry-run"])))
-    assert "正在运行" in second[0] and "只是演练" not in second[0]
+@pytest.mark.parametrize("first", [False, True])
+def test_a_dry_run_is_refused_while_a_real_run_is_going(repo, first):
+    target, second = outside(repo), []
+    if not first:
+        (repo / "docs/state/spec-cleanup").mkdir(parents=True)
+    flags = ("--repo", str(repo))
+    late(repo, target, lambda: second.append(apply(repo, target, flags=[*flags, "--dry-run"])), *flags)
+    assert "正在运行" in second[0] and "只是演练" not in second[0] and not here(repo, "raw/a.md")
+
+
+def test_a_real_run_is_refused_while_the_first_dry_run_is_going(repo):
+    target, file = outside(repo), repo.parent / "issues.json"
+    issues_text = file.read_text(encoding="utf-8")
+    file.unlink()
+    os.mkfifo(file)  # the dry run stops where it reads the issues
+    run = subprocess.Popen([sys.executable, str(APPLY), str(target), "--repo", str(repo), "--issues", str(file), "--dry-run"],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+    with file.open("w", encoding="utf-8") as feed:  # opens when the dry run does
+        second = apply(repo, None)
+        made = (repo / "docs/state").exists()
+        feed.write(issues_text)
+    assert "只是演练" in run.communicate(timeout=60)[0]
+    assert "正在运行" in second and not made
 
 
 def test_a_changed_reference_stops_it(repo):
@@ -1276,7 +1324,7 @@ def test_the_trash_is_emptied_after_30_days_and_a_second_yes(repo):
 def test_no_option_skips_the_question():
     text = APPLY.read_text(encoding="utf-8")
     assert set(re.findall(r'add_argument\("(--[a-z-]+)"', text)) == {"--repo", "--dry-run", "--issues"}
-    assert "environ" not in text
+    assert re.findall(r".*(?:environ|getenv).*", text) == ['        env = {**os.environ, "GIT_INDEX_FILE": str(copy), "GIT_OPTIONAL_LOCKS": "0"}']  # for git; none is asked
 
 
 def test_the_trash_must_be_ignored_by_git(repo):
