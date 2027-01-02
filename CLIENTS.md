@@ -39,7 +39,7 @@ judgment, hardware and external accounts are outside these fixture results.
 | spec-pipeline | S | spec-write, spec-review, wayfinder, spec-ticket | references | Route to standards | Route to standards |
 | spec-publish | S | none | git, Python, ww dashboard, curl | Limited without dashboard | Limited without dashboard |
 | spec-review | S | spec-organize, reviewers or sequential passes | Python, YAML, optional search | Fixture report | Fixture report |
-| spec-ticket | S | none | Python, local tracker or gh or Jira | Fixture offline refusal | Fixture offline refusal |
+| spec-ticket | S | spec-organize (Python checks) | Python, local tracker or gh or Jira | Fixture local add and next, offline refusal | Fixture offline refusal |
 | spec-write | S | spec-organize, spec-ingest, humanizer, humanizer-zh, spec-review, wayfinder, spec-ticket, research | Python, git, optional ww | Fixture PRD | Fixture PRD |
 | domain-modeling | M | spec-write | chat, local glossary | Fixture confirmed glossary | Route to file structure |
 | humanizer | H | none | text | Route to reader | Route to reader |
@@ -57,6 +57,16 @@ judgment, hardware and external accounts are outside these fixture results.
 | video-production-pip-style | P | none | production guidance | Route to equipment | Route to equipment |
 | youtube-research-pipeline | P | pic-to-txt, three parallel agents, image reviewer | search, browser, Python | Limited without concurrency | Limited without concurrency |
 | youtube-summarize | P | local transcription and OCR | yt-dlp, captions, ffmpeg, Whisper | Limited without video data | Limited without video data |
+
+Keep `skills/spec-organize/tests/checks` with the installed tools. Even a
+local `spec-ticket add` imports these modules through `tools/sdd_tracker_store.py`.
+Put `--feature` after the subcommand, for example
+`add "Write CSV" --feature export --type ticket --body-file ticket.txt`.
+In two offline Codex sessions the first added a ticket and the second ran
+`next export` and listed the same file without changing it. A local stub
+for `ww tracker resolve` pointed to a writable fixture directory. If the
+actual tracker is outside the writable workspace, request access before
+writing. Never redirect a user's tickets into the project as a fallback.
 
 ## Reproduce
 

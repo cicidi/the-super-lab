@@ -83,6 +83,10 @@ def test_claude_denies_search_before_service(session):
                str(r["messages"]) for r in requests)
 
 
+def offline_command(package):
+    return (package / "CONVENTIONS.md").read_text().split("## Offline\n")[1].split("```bash\n")[1].split("```")[0]
+
+
 def run_codex(project, env, url, prompt):
     provider = f'model_providers.fixture={{name="fixture",base_url="{url}/v1",wire_api="responses"}}'
     return subprocess.run(
@@ -146,7 +150,7 @@ def test_codex_installed_chain(session, personal):
     # Keep the original draft path even when confirmation changes the name.
     target = (f"""feature=$(awk '/^Target feature: / && NF == 3 {{print $3}}' {table}) && """
               'case "$feature" in export|local-export) ;; *) exit 1 ;; esac && ')
-    offline = (package / "CONVENTIONS.md").read_text().split("## Offline\n")[1].split("```bash\n")[1].split("```")[0]
+    offline = offline_command(package)
     if personal:
         # The new context holds only tracker settings. Fall back per key.
         (project / "AGENTS.local.md").write_text("tracker: github\n")
@@ -296,3 +300,49 @@ def test_codex_glossary_waits_for_clarification(session):
     assert original in context and "Bold other glossary terms" in context
     assert glossary.read_text() == original + addition
     assert not (project / "docs/adr").exists()
+
+
+def test_codex_local_ticket_survives_restart(session):
+    project, env, url, requests, commands, _ = session
+    package = project.parent / "installed package"
+    for group in ("skills/spec-ticket", "skills/spec-organize", "tools"):
+        shutil.copytree(ROOT / group, package / group)
+    shutil.copy(ROOT / "CONVENTIONS.md", package)
+    home = Path(env["HOME"])
+    catalog = home / ".agents/skills"
+    catalog.mkdir(parents=True)
+    (catalog / "spec-ticket").symlink_to(package / "skills/spec-ticket")
+    (project / "AGENTS.local.md").write_text("offline: true\ntracker: local\n")
+    (project / "ticket.txt").write_text("Export tables.\nVerify: compare the CSV.\n")
+    # Resolve a local store inside the sandbox. No access to the user's tracker.
+    resolve = """if [ "$1 $2" = "tracker resolve" ]; then
+    echo '{"kind":"local","path":"tracker"}'
+    exit 0
+fi
+"""
+    for name in ("ww", "gh", "curl"):
+        stub = home / name
+        handler = resolve if name == "ww" else ""
+        stub.write_text(f"#!/bin/sh\n{handler}echo called >> outbound\nexit 1\n")
+        stub.chmod(0o755)
+    env["PATH"] = str(home) + os.pathsep + env["PATH"]
+    offline = offline_command(package)
+    tracker = ('skill=$(realpath "$HOME/.agents/skills/spec-ticket") && '
+               'python3 "$skill/../../tools/sdd_tracker.py" ')
+    commands.extend([offline, tracker + 'add "Write CSV" --feature export --type ticket --body-file ticket.txt'])
+    run_codex(project, env, url, "$spec-ticket Add Write CSV for export from ticket.txt.")
+    assert "sdd_tracker.py" in str(requests[0]["input"])
+    assert "offline: true" in requests[1]["input"][-1]["output"]
+    assert "Opened:" in requests[-1]["input"][-1]["output"]
+    ticket, = (project / "tracker/export/issues").glob("TICKET-*.md")
+    before = ticket.read_bytes()
+    assert b"Verify: compare the CSV." in before
+
+    requests.clear()
+    commands[:] = [offline, tracker + "next export"]
+    run_codex(project, env, url, "$spec-ticket What can I take next for export?")
+    assert "offline: true" in requests[1]["input"][-1]["output"]
+    listing = requests[-1]["input"][-1]["output"]
+    assert "May be taken" in listing and ticket.name in listing and "Write CSV" in listing
+    assert ticket.read_bytes() == before
+    assert not (project / "outbound").exists()

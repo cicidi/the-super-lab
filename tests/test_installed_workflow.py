@@ -189,6 +189,7 @@ def test_installed_routes_and_optional_inventory(tmp_path, client):
 
 
 @pytest.mark.parametrize("skill, dependencies", [
+    ("spec-ticket", {"spec-organize (Python checks)"}),
     ("domain-modeling", {"spec-write"}),
     ("research", {"domain-modeling", "spec-write"}),
     ("skill-builder", {"spec-write"}),
