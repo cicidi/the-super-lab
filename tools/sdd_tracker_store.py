@@ -95,10 +95,17 @@ def who() -> str:
 
 def session_alias() -> str:
     """A stable public alias, independent of the checkout and branch."""
-    for client, key in (("codex", "CODEX_THREAD_ID"), ("claude", "CLAUDE_CODE_SESSION_ID"), ("sdd", "SDD_SESSION_ID")):
-        if value := os.environ.get(key, "").strip():
-            return client + "-" + hashlib.sha256(value.encode()).hexdigest()[:16]
-    return ""
+    codex = os.environ.get("CODEX_THREAD_ID", "").strip()
+    claude = os.environ.get("CLAUDE_CODE_SESSION_ID", "").strip()
+    if codex and claude:
+        client, value = "codex-claude", f"{codex}\0{claude}"
+    elif codex:
+        client, value = "codex", codex
+    elif claude:
+        client, value = "claude", claude
+    else:
+        client, value = "sdd", os.environ.get("SDD_SESSION_ID", "").strip()
+    return client + "-" + hashlib.sha256(value.encode()).hexdigest()[:16] if value else ""
 
 
 def owns(claim: str) -> bool:

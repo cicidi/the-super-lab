@@ -98,7 +98,7 @@ For every command:
 
 `claim <n>`, before the first edit. When it refuses, because the issue is closed, blocked or held by another session, report that and do not work on it. Take another one from `next` only when the user did not ask for this one. Reopening a closed issue is the user's call.
 
-On GitHub and local trackers, Codex supplies CODEX_THREAD_ID and Claude Code supplies CLAUDE_CODE_SESSION_ID. In other clients set SDD_SESSION_ID to a unique random value once per session and keep it across commands. Never reuse another session’s value. Only a client name and digest identify the owner on tickets. Without an identity, stop before claiming. Only the owning session can finish or hand off a live claim. Wait for legacy claims without a session alias to expire (24 hours) or for their original client to hand off. Use `next` to refresh ownership from the tracker.
+On GitHub and local trackers, Codex supplies CODEX_THREAD_ID and Claude Code supplies CLAUDE_CODE_SESSION_ID. If both are present, the tracker uses both to distinguish nested sessions. When neither is present, set SDD_SESSION_ID to a unique random value once per session and keep it across commands. Never reuse another session’s value. Only client names and a digest identify the owner on tickets. Without an identity, stop before claiming. Only the owning session can finish or hand off a live claim. A handoff recorded by an older script only releases a legacy claim if its branch and worktree match exactly one earlier legacy claim. Otherwise wait for the claim to expire (24 hours). Use `next` to refresh ownership from the tracker.
 
 ### done
 

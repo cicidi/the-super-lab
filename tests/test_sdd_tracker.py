@@ -42,7 +42,7 @@ def test_claim_stops_at_a_closed_or_blocked_one(world, run):
     ([(ago(1), "claimed-by: 2026 /srv/x PST")], False),                                   # not in the written form
     ([(ago(25), "claimed-by: other @ tree x")], True),
     ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "handed-off: other @ tree x — see #1")], True),
-    ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "handed-off: work @ code x — see #1")], True),
+    ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "handed-off: work @ code x — see #1")], False),
     ([(ago(3), "claimed-by: codex-aaaaaaaaaaaaaaaa work @ code x"),
       (ago(2), "handed-off: codex-aaaaaaaaaaaaaaaa @ tree x — see #1")], False),
     ([(ago(3), "handed-off: other @ tree x"), (ago(2), "claimed-by: other @ tree x")], False),
@@ -61,6 +61,35 @@ def test_a_live_claim_counts_also_when_somebody_took_the_label_off(world, run):
     n = world.issue("a", comments=[(ago(1), "claimed-by: other @ tree x")])
     assert "held by other @ tree" in run("next")[1]
     assert run("claim", n)[0] == 1 and not world.writes()
+
+
+def test_legacy_handoffs_preserve_other_claims_in_mixed_history(world, run):
+    current = "codex-aaaaaaaaaaaaaaaa main @ code x"
+    comments = [
+        (ago(8), "claimed-by: first @ shared tree x"),
+        (ago(7), f"claimed-by: {current}"),
+        (ago(6), "claimed-by: second @ shared tree x"),
+        (ago(5), "handed-off: first @ shared tree x — see #1"),
+        (ago(4), "handed-off: unrelated @ shared tree x — see #1"),
+    ]
+    ticket = world.issue("mixed", comments=comments)
+    code, said = run("claim", ticket)
+    assert code == 1 and current in said
+
+    comments.append((ago(3), f"handed-off: {current} — see #1"))
+    ticket = world.issue("mixed after the Codex handoff", comments=comments)
+    code, said = run("claim", ticket)
+    assert code == 1 and "second @ shared tree" in said and not world.writes()
+
+
+def test_late_legacy_handoff_cannot_release_a_reused_context(world, run):
+    ticket = world.issue("reused workspace", comments=[
+        (ago(5), "claimed-by: other @ tree x"),
+        (ago(4), "handed-off: other @ tree x — see #1"),
+        (ago(3), "claimed-by: other @ tree x"),
+        (ago(2), "handed-off: other @ tree x — see #1"),
+    ])
+    assert run("claim", ticket)[0] == 1 and not world.writes()
 
 
 def test_a_claim_left_from_before_a_reopening_does_not_count(world, run):
@@ -94,6 +123,39 @@ def test_of_two_claims_at_once_the_earlier_wins(world, run):
     code, said = run("claim", n)
     assert code == 1 and "other @ tree" in said
     assert world.said(n)[-1] == f"released: {ME}"
+
+
+def test_claim_reports_a_write_that_is_not_yet_visible(world, run, monkeypatch):
+    from sdd_tracker_store import GitHub
+
+    read_issue = GitHub.issue
+
+    def delayed_issue(self, number):
+        issue = read_issue(self, number)
+        issue["comments"] = []
+        return issue
+
+    ticket = world.issue("delayed comment")
+    monkeypatch.setattr(GitHub, "issue", delayed_issue)
+    code, said = run("claim", ticket)
+    assert code == 1 and "Could not confirm" in said and "retry" in said
+    assert "Another session claimed" not in said
+    assert world.said(ticket)[-1] == f"released: {ME}"
+    monkeypatch.setattr(GitHub, "issue", read_issue)
+    assert run("claim", ticket)[0] == 0
+
+
+def test_nested_claude_sessions_do_not_share_the_inherited_codex_claim(world, run, monkeypatch):
+    monkeypatch.setenv("CODEX_THREAD_ID", "outer-codex")
+    ticket = world.issue("nested sessions")
+    assert run("claim", ticket)[0] == 0
+    code, said = run("claim", ticket)
+    assert code == 0 and "This session holds it already" in said
+
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "inner-claude-two")
+    code, said = run("claim", ticket)
+    assert code == 1 and "held by another session" in said
+    assert len(world.said(ticket)) == 1
 
 
 def test_claim_refuses_the_main_issue(world, run):
@@ -453,6 +515,8 @@ def test_a_local_claim_of_another_session(world, run):
     file.write_text(text.format(ago(2)))
     assert run("claim", "TICKET-01")[0] == 1
     file.write_text(text.format(ago(2)) + f"\nhanded-off: work @ code {ago(1)} — see map\n")
+    assert run("claim", "TICKET-01")[0] == 1
+    file.write_text(text.format(ago(2)) + f"\nhanded-off: other @ tree {ago(1)} — see map\n")
     assert run("claim", "TICKET-01")[0] == 0
     assert file.read_text().count("Claimed-by:") == 1
     file.write_text(text.format(ago(25)))

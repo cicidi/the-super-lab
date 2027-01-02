@@ -150,8 +150,8 @@ tracker 是 jira 时五个操作也有写法，在 `JIRA.md` 里，没有测过�
 
 | 命令 | 做什么 | 什么时候停下，tracker 上什么都不写 |
 |---|---|---|
-| `claim <n>` | 认领一张工单或 brief，然后打印标题、网址、提交说明要用的 `Tracker:` 一行和正文 | 已关闭；还在等别的 issue；别的会话占着；它是总 issue |
-| `done <n>` | 工单：写下提交号，关闭，去掉 `claimed` 标签。默认用最后一个提交，`--commit <sha>` 指定别的；没有提交的工作用 `--no-commit "<做了什么>"`。brief：用 `--answer-file <文件> --gist "<一行>"`，答案写在 brief 上，那一行写进地图。不做了：用 `--out-of-scope "<为什么>"` | 它是总 issue；没有指定提交，而最后一个提交比认领还早；brief 没有给答案；已经以另一种结果关闭（做完了却要标成不做，或者反过来） |
+| `claim <n>` | 认领一张工单或 brief，然后打印标题、网址、提交说明要用的 `Tracker:` 一行和正文 | 已关闭；还在等别的 issue；缺会话标识；别的会话占着；它是总 issue |
+| `done <n>` | 工单：写下提交号，关闭，去掉 `claimed` 标签。默认用最后一个提交，`--commit <sha>` 指定别的；没有提交的工作用 `--no-commit "<做了什么>"`。brief：用 `--answer-file <文件> --gist "<一行>"`，答案写在 brief 上，那一行写进地图。不做了：用 `--out-of-scope "<为什么>"` | 它是总 issue；有效认领归属其他会话或未知；没有指定提交，而最后一个提交比认领还早；brief 没有给答案；已经以另一种结果关闭（做完了却要标成不做，或者反过来） |
 | `add "<标题>" --type <类型> --body-file <文件>` | 建一张工单（`ticket`）、一张地图（`map`）或一个 brief（`research`、`prototype`、`grilling`、`task`）；`--blocked-by <n>,<n>` 写它要等谁。工单的标题前面自动加上 `[<feature>] ` | 工单没有 `Verify:` 一行（只认这个英文写法）；地图没有 `phase:` 一行，或者已经有地图；要建 brief 却没有地图；有一张同名的还开着；总 issue 已关闭 |
 | `next [<feature> 或 <地图>]` | 给 feature 列工单，给地图列 brief：先列现在能做的，再列其余的在等什么。不写任何东西 | — |
 | `open <feature 或 impl-plan 的路径> [--yes]` | 按 impl-plan 开工单（DSGN-S） | 见 DSGN-S |
@@ -180,8 +180,8 @@ feature 默认是 `AGENTS.local.md`（旧名字见 skill-factory 的 [DSGN-BV](.
 **DSGN-R 认领和完成的规则。** 认领什么时候有效、两个会话同时认领谁算数，见 PIPE-H-D。命令另外守下面几条：
 
 - 只看评论，不看标签：标签被人去掉了，有效的认领照样算；后面有 `done:` 的认领不算。
-- GitHub 上按评论自己的时间算，不看文字里写的时间，因为那是写的人填的。本地文件只有文字里的时间，就按它算。
-- 同一个会话再认领一次，保留原来的认领。别名用客户端名和会话标识的 SHA-256 前 16 位十六进制字符。依次取 CODEX_THREAD_ID、CLAUDE_CODE_SESSION_ID、SDD_SESSION_ID。没有标识不能认领，旧认领没有别名，不能推断归属。
+- GitHub 用评论的服务器时间计算过期。本地用文字里的时间计算过期，并按 PIPE-H-D 的事件位置区分认领前后的交接。回读没有有效认领时放弃本次认领，提示重试。
+- 同一会话重领保留原认领。别名是客户端名加会话标识的 SHA-256 前 16 位十六进制字符（[ARD-Z](../decision-history/spec-ticket-decision-history.md#ard-z)）。CODEX_THREAD_ID 和 CLAUDE_CODE_SESSION_ID 同时存在时，以 NUL 分隔后一起计算摘要；两者都缺时用 SDD_SESSION_ID。没有标识不能认领。
 - `done` 中途停下，再跑同一条命令就会补完，不会重复写。提交号写错了，用 `done <n> --commit <sha>` 再跑一次，它补上正确的一条。
 - 有效认领只有原会话能完成或交出。交接表的标题不能证明归属。
 - 标成不做的 issue 挡着别的 issue 时，命令列出它们：要改那几张的内容，或者也标成不做。它打印的 `gh` 命令写明 tracker 的仓库，因为代码通常在另一个仓库里。
@@ -385,10 +385,10 @@ flowchart TD
   main{"脚本：它是总 issue 吗？"}
   closed{"脚本：已经关闭了吗？"}
   blk{"脚本：它在等别的 issue 吗？"}
-  held{"脚本：有别的会话的有效认领吗：<br/>不到 24 小时，之后没有<br/>handed-off:、done: 或 released:？"}
+  held{"脚本：有有效认领吗：<br/>不到 24 小时，之后没有取消认领的事件？<br/>历史交接按 PIPE-H-D 的匹配规则处理"}
   mine{"脚本：是这个会话自己的认领吗？"}
   put["写 claimed 标签和 claimed-by: 评论<br/>（本地写在文件头），再读一遍"]
-  race{"脚本：别人更早认领了吗？"}
+  race{"脚本：回读确认了自己的认领吗？"}
   lost["写 released:（本地不写）"]
   refused["报告原因，不做这一张；已关闭的<br/>要不要重新打开由用户定"]
   asked{"是用户点名要这一张吗？"}
@@ -414,8 +414,8 @@ flowchart TD
   held -->|"是"| refused
   held -->|"否"| put
   put --> race
-  race -->|"是"| lost
-  race -->|"否"| done
+  race -->|"否（已有其他认领或回读为空）"| lost
+  race -->|"是"| done
   lost --> refused
   refused --> asked
   asked -->|"是"| stop
@@ -1053,9 +1053,9 @@ flowchart TD
   start(["开始：local tracker（离线和测试用）；<br/>这里的东西都不提交"])
   anchor["总 issue 是 PATH/F/map.md（wayfinder）或<br/>PATH/F/issues/_feature.md；PATH 是<br/>本地 tracker 根目录（通常是 ~/.ww/tracker）"]
   op{"哪个操作？"}
-  held{"已经 done，或者 Claimed-by: 不到 24 小时、<br/>而且没有时间比它新的 handed-off: 行吗？"}
+  held{"有拒绝条件吗？见 DSGN-P；<br/>交接按 PIPE-H-D 的事件顺序处理"}
   halt(["停止：报告已完成，或是谁认领的"])
-  claim["设置 Status: claimed，Status: 下面只留一行<br/>Claimed-by: BRANCH @ WORKTREE TIME；<br/>重读一遍，不是自己的就停止并报告"]
+  claim["在同一把锁内设置 Status: claimed、<br/>Claimed-by: ALIAS BRANCH @ WORKTREE TIME<br/>和 Claimed-after:，再重读核对"]
   dn["设置 Status: done，文件末尾加一行 done:<br/>（仓库和提交号）"]
   ho["把 Handoff 块追加到 map.md，没有就新建；在它列出的<br/>每张没做完的工单末尾加一行 handed-off:"]
   rs["读 map.md 里最后一个 Handoff 块，没有就看<br/>_feature.md；列出 Status: claimed 的<br/>工单；给了 --goal 就在总 issue 的文件末尾加一行 branch:；<br/>给出回顾"]
@@ -1375,3 +1375,4 @@ GitHub 和 Jira 上已开的工单通常只能关闭，删除需要管理员权�
 | 0.10.0 | 2026-12-28 | 旧文件名什么时候算数，跟上 skill-factory 的 DSGN-BV（issue #138） |
 | 0.11.0 | 2026-12-28 | DSGN-C、DSGN-T、DSGN-U 和 Flow：离线开关打开时命令自己不运行 `gh`，以及它的限制；交接表什么时候不查 PR，没有 remote 时写什么（issue #143） |
 | 0.12.0 | 2026-12-28 | DSGN-I 和 Flow：gh 早于 2.94.0 时，上级和依赖用 `gh api` 补上；最低版本改为 2.48.0（issue #141） |
+| 0.13.0 | 2027-01-02 | DSGN-P、DSGN-R、DSGN-T 和 Flow：按会话认领、完成和交接（ARD-Z、#167） |

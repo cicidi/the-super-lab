@@ -78,6 +78,8 @@ def _claim(tracker, args) -> None:
         first = holds(tracker.issue(issue["id"]))
         if not owns(first):
             tracker.lost(issue["id"], me)
+            if not first:
+                sys.exit(f"Could not confirm the claim for {named(issue)}. Do not work on it yet; retry the claim.")
             sys.exit(f"Another session claimed {named(issue)} first: {first}. Do not work on it; `next` lists what may be taken.")
     print(f"Claimed: {named(issue)}\n{issue['url']}\n{tracker_line(tracker, issue)}\n\n{issue['body'].strip()}")
 
