@@ -526,6 +526,13 @@ Status: open.
         ("all 2 questions: 2 open questions.", ["2 open questions but 1 open QUES row"]),
         ("all 2 questions: 1 open and 1 closed.", []),
         ("all 2 questions: 2 个未决问题.", ["2 open questions but 1 open QUES row"]),
+        # the noun after a line break, in bold or code, or after `and` without a count (#165 review)
+        ("We checked all 2 questions. There are 3 open\nissues.", []),
+        ("all 2 questions. There are 3 open **issues**.", []),
+        ("all 2 questions. There are 3 open `PR`s.", []),
+        ("all 2 questions. 3 open and unrelated issues.", []),
+        ("all 2 questions\nare open", ["2 open questions but 1 open QUES row"]),
+        ("all 2 questions: 1 open,\n1 closed", []),
     ],
 )
 def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
