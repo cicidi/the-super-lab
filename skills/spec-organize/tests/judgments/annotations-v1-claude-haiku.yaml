@@ -1,7 +1,7 @@
 model: claude-haiku-5-5
 runs: 5
 target: gold
-corpus_sha: 4b3b8a1ad4bd996f
+corpus_sha: a5e3e3827906f98e
 items:
 - id: GOOD-A
   verdict: pass
@@ -11,9 +11,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Ids use letters throughout, e.g. ARD-EM, DSGN-A, PIPE-A-D (parent decision-history;
-    design). Numeric forms appear only as forbidden examples in SPEC-STANDARD.md IDs.
-  confidence: 0.7
+  evidence: Ids use letter prefixes throughout (e.g. PRD-A, ARD-EM, IMPL-BU). Numeric
+    forms (PRD-2, IMPL-1, QUES-1) appear only as forbidden examples in SPEC-STANDARD.md.
+  confidence: 0.75
 - id: GOOD-B
   verdict: pass
   votes:
@@ -22,8 +22,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent PRD ids are cited in DSGN/PIPE clauses, e.g. PRD-AH in document-standard
-    design DSGN-H, PRD-O/PRD-Q in pipeline design PIPE-K; PRD-G is the deferred exemption.
+  evidence: Parent PRD ids are cited in design docs (e.g. PRD-C in parent design DSGN-A,
+    PRD-AH in document-standard design DSGN-H). Only PRD-G is deferred, as allowed.
   confidence: 0.6
 - id: GOOD-C
   verdict: pass
@@ -33,9 +33,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: Parent feature has prd/, design/, decision-history/, impl-plan/ and test-plan/
-    directories, each with a committed entry .md file (listed in docs/INDEX.md).
-  confidence: 0.9
+  evidence: docs/features/spec-driven-development/ has prd/, design/, decision-history/,
+    impl-plan/ and test-plan/, each with a committed entry .md.
+  confidence: 0.95
 - id: GOOD-D
   verdict: pass
   votes:
@@ -44,10 +44,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: The last level-2 heading is Change Log in parent PRD, design, decision-history,
-    impl-plan, test-plan, skill-contracts and the document-standard and pipeline docs.
-    SPEC-STANDARD.md is a supporting file with no Change Log.
-  confidence: 0.6
+  evidence: Every committed feature doc shown ends with a '## Change Log' section,
+    e.g. spec-cleanup-design.md, research-standard-design.md, spec-driven-development-test-plan.md.
+  confidence: 0.7
 - id: GOOD-E
   verdict: pass
   votes:
@@ -56,9 +55,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: spec-driven-development-design.md has 子问题归属 table; owners are 人决定 / AI
-    查完人决定 with evidence ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN.
-  confidence: 0.9
+  evidence: spec-driven-development-design.md has a 子问题归属 table; owners are from the
+    allowed set and evidence cites ARD-CK, ARD-T, ARD-CJ, ARD-BL, ARD-BN.
+  confidence: 0.85
 - id: GOOD-F
   verdict: pass
   votes:
@@ -67,8 +66,8 @@ items:
   - pass
   - pass
   - pass
-  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both name 盖
-    shed, 北京旅游, 数学题, 股票 under Example Domains / Examples.
+  evidence: skills/spec-write/SKILL.md and skills/spec-review/SKILL.md both mention
+    shed, 北京旅游, 数学题 and 股票 in their bodies.
   confidence: 0.9
 - id: BAD-B
   verdict: pass
@@ -78,9 +77,9 @@ items:
   - pass
   - pass
   - pass
-  evidence: 'Longest non-decision-history docs: impl-plan 898, test-plan 786, skill-contracts
-    1190 total but mostly Mermaid flowchart blocks (uncounted); none over its cap
-    in the corpus.'
+  evidence: Line counts are under caps (e.g. skill-contracts design 1190 lines but
+    mostly Mermaid flowcharts, uncounted; test-plan 786 < 800). No over-cap document
+    found.
   confidence: 0.6
 - id: BAD-C
   verdict: pass
@@ -91,7 +90,7 @@ items:
   - pass
   - pass
   evidence: skills/spec-review/SKILL.md cites docs/features/skill-factory/features/spec-review/design/spec-review-design.md
-    under Contract authority and states the contract wins on conflict.
+    as 'Contract authority' and states the contract wins on conflict.
   confidence: 0.9
 - id: BAD-D
   verdict: pass
@@ -101,6 +100,6 @@ items:
   - pass
   - pass
   - pass
-  evidence: parent decision-history Decision Log rows are in date-descending order,
-    newest first (ARD-EM 2026-12-28 at top, ARD-A 2026-09-25 last).
-  confidence: 0.75
+  evidence: spec-driven-development-decision-history.md Decision Log rows are in date-descending
+    order, newest at top (ARD-EM 2026-12-28 first, ARD-A 2026-09-25 last).
+  confidence: 0.85
