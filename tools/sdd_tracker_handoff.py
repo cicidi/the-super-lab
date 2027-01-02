@@ -11,7 +11,7 @@ from pathlib import Path
 import ww_folder
 from sdd_tracker_docs import blocking, feature_dir, standing
 from sdd_tracker_issues import holds, is_brief, is_main, main_issue, named, need_feature, tracker_line
-from sdd_tracker_store import NO_FEATURE, Local, checkout, git, now, offline, run, who, written
+from sdd_tracker_store import NO_FEATURE, Local, checkout, git, now, offline, owns, run, session_alias, who, written
 
 HINT = "<fill in"  # what a line that nobody filled in still holds
 FIELDS = {"phase": "Create | Map | Converge | Downstream", "本次做了": "3 to 6 items, results not steps",
@@ -55,7 +55,7 @@ def _unfinished(tracker) -> str:
 
 def _form(tracker) -> str:
     root, me = checkout(), who()
-    mine = [i for i in tracker.items() if i["open"] and not is_main(i) and holds(i).startswith(f"{me} ")]
+    mine = [i for i in tracker.items() if i["open"] and not is_main(i) and owns(holds(i))]
     folder = feature_dir(root, tracker.feature)
     known = {"phase": _phase(main_issue(tracker)), "已认领没做完": "、".join(f"{i['ref']}（Note: {HINT}: what is left>）" for i in mine) or "无",
              "没提交、没推送或没合并的改动": _unfinished(tracker), "阻塞中的问题": "; ".join(blocking(root, folder) if folder else []) or "无",
@@ -131,12 +131,16 @@ def handoff(tracker, args) -> None:
     main, me = main_issue(tracker, create=tracker.private), who()
     seen = _send(tracker, args.file, text, main)
     for one in (i for i in listed if i["open"]):
-        held = holds(one)
-        if held and not held.startswith((f"{me} ", f"{place[1]} ")):
-            print(f"Not released, another session holds it: {named(one)} — {held}")
-        else:
-            tracker.comment(one["id"], f"handed-off: {me} {now()} — see {seen}")
-            print(f"Released for the next session: {named(one)}")
+        with tracker.mutation(one["id"]):
+            current = tracker.issue(one["id"])
+            if not current["open"]:
+                continue
+            held = holds(current)
+            if held and not owns(held):
+                print(f"Not released, another session holds it: {named(one)} — {held}")
+            else:
+                tracker.comment(one["id"], f"handed-off: {session_alias() or 'unclaimed'} {me} {now()} — see {seen}")
+                print(f"Released for the next session: {named(one)}")
     if main and _phase(main):
         # On a public tracker no line of the handoff is shown, as its text is not.
         first = re.sub(r"^[-*\s]+", "", values["本次做了"].splitlines()[0]) if tracker.private else "handoff kept off this public tracker"

@@ -1,13 +1,17 @@
 """tools/sdd_tracker.py claim, done, add and next, on GitHub and in the local folder."""
 
+import fcntl
 import re
 import subprocess
 import sys
+from concurrent.futures import ThreadPoolExecutor
+from threading import Event, local
+from types import SimpleNamespace
 
 import pytest
 from test_sdd_tracker_fakes import ROOT, ago, run, world  # noqa: F401
 
-ME = "work @ code"
+ME = "claude-6a840baf5d8c3ff2 work @ code"
 TICKET = "Do it.\n\nVerify: it works.\n"
 MAP = "phase: Map\nfeature: demo\nlast_action: 2026-12-01 — made\n\n## Destination\n\nThere.\n\n## Decisions so far\n\n<!-- the index -->\n\n## Out of scope\n"
 
@@ -38,6 +42,9 @@ def test_claim_stops_at_a_closed_or_blocked_one(world, run):
     ([(ago(1), "claimed-by: 2026 /srv/x PST")], False),                                   # not in the written form
     ([(ago(25), "claimed-by: other @ tree x")], True),
     ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "handed-off: other @ tree x — see #1")], True),
+    ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "handed-off: work @ code x — see #1")], False),
+    ([(ago(3), "claimed-by: codex-aaaaaaaaaaaaaaaa work @ code x"),
+      (ago(2), "handed-off: codex-aaaaaaaaaaaaaaaa @ tree x — see #1")], False),
     ([(ago(3), "handed-off: other @ tree x"), (ago(2), "claimed-by: other @ tree x")], False),
     ([(ago(3), "claimed-by: other @ tree x"), (ago(2), "claimed-by: third @ t x"), (ago(2), "released: third @ t")], False),
     ([], True),
@@ -56,6 +63,35 @@ def test_a_live_claim_counts_also_when_somebody_took_the_label_off(world, run):
     assert run("claim", n)[0] == 1 and not world.writes()
 
 
+def test_legacy_handoffs_preserve_other_claims_in_mixed_history(world, run):
+    current = "codex-aaaaaaaaaaaaaaaa main @ code x"
+    comments = [
+        (ago(8), "claimed-by: first @ shared tree x"),
+        (ago(7), f"claimed-by: {current}"),
+        (ago(6), "claimed-by: second @ shared tree x"),
+        (ago(5), "handed-off: first @ shared tree x — see #1"),
+        (ago(4), "handed-off: unrelated @ shared tree x — see #1"),
+    ]
+    ticket = world.issue("mixed", comments=comments)
+    code, said = run("claim", ticket)
+    assert code == 1 and current in said
+
+    comments.append((ago(3), f"handed-off: {current} — see #1"))
+    ticket = world.issue("mixed after the Codex handoff", comments=comments)
+    code, said = run("claim", ticket)
+    assert code == 1 and "second @ shared tree" in said and not world.writes()
+
+
+def test_late_legacy_handoff_cannot_release_a_reused_context(world, run):
+    ticket = world.issue("reused workspace", comments=[
+        (ago(5), "claimed-by: other @ tree x"),
+        (ago(4), "handed-off: other @ tree x — see #1"),
+        (ago(3), "claimed-by: other @ tree x"),
+        (ago(2), "handed-off: other @ tree x — see #1"),
+    ])
+    assert run("claim", ticket)[0] == 1 and not world.writes()
+
+
 def test_a_claim_left_from_before_a_reopening_does_not_count(world, run):
     n = world.issue("a", comments=[(ago(1), "claimed-by: other @ tree x"), (ago(1), "done: code@abc")])
     assert run("claim", n)[0] == 0
@@ -69,7 +105,7 @@ def test_claiming_again_keeps_the_claim(world, run):
 
 
 def test_a_worktree_whose_name_begins_the_same_is_another_one(world, run):
-    n = world.issue("a", "claimed", comments=[(ago(1), f"claimed-by: {ME}-two x"), (ago(1), f"released: {ME}")])
+    n = world.issue("a", "claimed", comments=[(ago(1), "claimed-by: work @ code-two x"), (ago(1), "released: work @ code")])
     assert run("claim", n)[0] == 1
 
 
@@ -87,6 +123,39 @@ def test_of_two_claims_at_once_the_earlier_wins(world, run):
     code, said = run("claim", n)
     assert code == 1 and "other @ tree" in said
     assert world.said(n)[-1] == f"released: {ME}"
+
+
+def test_claim_reports_a_write_that_is_not_yet_visible(world, run, monkeypatch):
+    from sdd_tracker_store import GitHub
+
+    read_issue = GitHub.issue
+
+    def delayed_issue(self, number):
+        issue = read_issue(self, number)
+        issue["comments"] = []
+        return issue
+
+    ticket = world.issue("delayed comment")
+    monkeypatch.setattr(GitHub, "issue", delayed_issue)
+    code, said = run("claim", ticket)
+    assert code == 1 and "Could not confirm" in said and "retry" in said
+    assert "Another session claimed" not in said
+    assert world.said(ticket)[-1] == f"released: {ME}"
+    monkeypatch.setattr(GitHub, "issue", read_issue)
+    assert run("claim", ticket)[0] == 0
+
+
+def test_nested_claude_sessions_do_not_share_the_inherited_codex_claim(world, run, monkeypatch):
+    monkeypatch.setenv("CODEX_THREAD_ID", "outer-codex")
+    ticket = world.issue("nested sessions")
+    assert run("claim", ticket)[0] == 0
+    code, said = run("claim", ticket)
+    assert code == 0 and "This session holds it already" in said
+
+    monkeypatch.setenv("CLAUDE_CODE_SESSION_ID", "inner-claude-two")
+    code, said = run("claim", ticket)
+    assert code == 1 and "held by another session" in said
+    assert len(world.said(ticket)) == 1
 
 
 def test_claim_refuses_the_main_issue(world, run):
@@ -197,10 +266,10 @@ def test_what_was_closed_one_way_is_not_said_to_be_closed_the_other_way(world, r
     assert not world.writes()
 
 
-def test_done_says_when_another_session_held_it(world, run):
+def test_done_refuses_another_sessions_claim(world, run):
     n = world.issue("a", "claimed", comments=[(ago(1), "claimed-by: other @ tree x")])
     code, said = run("done", n, "--no-commit", "asked")
-    assert code == 0 and "other @ tree" in said
+    assert code == 1 and "other @ tree" in said and not world.writes()
 
 
 def test_a_file_that_is_missing_or_empty_is_named(world, run):
@@ -430,7 +499,7 @@ def test_the_same_in_local_files(world, run):
     assert code == 0 and said.index("TICKET-01") < said.index("Wait:") < said.index("TICKET-02")
     assert run("claim", "TICKET-02")[0] == 1
     assert run("claim", "TICKET-01")[0] == 0 and "Tracker: local:~/.ww/tracker/demo/issues/TICKET-01-" in run("claim", "TICKET-01-small-thing")[1]
-    assert re.search(rf"\n\nStatus: claimed\nClaimed-by: {ME} \S+Z\nParent: _feature\n\n", first.read_text())
+    assert re.search(rf"\n\nStatus: claimed\nClaimed-by: {ME} \S+Z\nParent: _feature\nClaimed-after: 0\n\n", first.read_text())
     world.git("commit", "-q", "--allow-empty", "-m", "the work")  # after the claim: done compares the two times, in seconds
     assert run("done", "TICKET-01")[0] == 0
     assert "Status: done\n" in first.read_text() and first.read_text().rstrip().splitlines()[-1].startswith("done: code@")
@@ -445,11 +514,64 @@ def test_a_local_claim_of_another_session(world, run):
     text = "# [demo] x\n\nStatus: claimed\nClaimed-by: other @ tree {}\nParent: _feature\n\nx\n"
     file.write_text(text.format(ago(2)))
     assert run("claim", "TICKET-01")[0] == 1
+    file.write_text(text.format(ago(2)) + f"\nhanded-off: work @ code {ago(1)} — see map\n")
+    assert run("claim", "TICKET-01")[0] == 1
     file.write_text(text.format(ago(2)) + f"\nhanded-off: other @ tree {ago(1)} — see map\n")
     assert run("claim", "TICKET-01")[0] == 0
     assert file.read_text().count("Claimed-by:") == 1
     file.write_text(text.format(ago(25)))
     assert run("claim", "TICKET-01")[0] == 0
+
+
+def test_two_local_claims_cannot_both_succeed(world, monkeypatch):
+    import sdd_tracker
+    import sdd_tracker_store as store
+
+    world.use_local()
+    tracker = store.open_tracker("demo")
+    ticket = tracker.create("ticket", "[demo] Race", "Verify: ok")
+    session = local()
+    first_at_write, second_at_lock_or_write, first_finished = Event(), Event(), Event()
+    lock, mark = fcntl.flock, tracker._mark
+
+    def alias():
+        return session.alias
+
+    def observe_lock(fd, operation):
+        if alias() == "second" and operation == fcntl.LOCK_EX:
+            second_at_lock_or_write.set()
+        return lock(fd, operation)
+
+    def pause_before_write(*args):
+        if alias() == "first":
+            first_at_write.set()
+            assert second_at_lock_or_write.wait(5)
+        else:
+            second_at_lock_or_write.set()
+            assert first_finished.wait(5)
+        mark(*args)
+
+    def attempt(name):
+        session.alias = name
+        try:
+            sdd_tracker.claim(tracker, SimpleNamespace(issue=ticket))
+        except SystemExit as error:
+            return str(error)
+        finally:
+            if name == "first":
+                first_finished.set()
+        return "success"
+
+    monkeypatch.setattr(sdd_tracker, "session_alias", alias)
+    monkeypatch.setattr(store, "session_alias", alias)
+    monkeypatch.setattr(fcntl, "flock", observe_lock)
+    monkeypatch.setattr(tracker, "_mark", pause_before_write)
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(attempt, "first")
+        assert first_at_write.wait(5)
+        second = pool.submit(attempt, "second")
+        assert first.result(timeout=6) == "success"
+        assert "held by another session: first" in second.result(timeout=6)
 
 
 def test_a_local_map_keeps_its_handoffs_and_gets_the_gists(world, run):
@@ -489,3 +611,17 @@ def test_it_runs_from_an_installed_copy_on_the_repository_of_the_current_folder(
     assert done.returncode == 2
     done = subprocess.run([sys.executable, "-B", str(ROOT / "tools/sdd_tracker.py"), "claim", n], cwd=world.base, capture_output=True, text=True)
     assert done.returncode == 1 and "git repository" in done.stderr
+
+
+def test_missing_identity_and_legacy_claims_fail_closed(world, run, monkeypatch):
+    monkeypatch.delenv("CLAUDE_CODE_SESSION_ID")
+    free = world.issue("free")
+    legacy = world.issue("legacy", comments=[(ago(1), "claimed-by: work @ code x")])
+    assert "SDD_SESSION_ID" in run("claim", free)[1]
+    assert run("done", legacy, "--no-commit", "test")[0] == 1
+    monkeypatch.setenv("SDD_SESSION_ID", "private-fallback")
+    assert run("claim", legacy)[0] == 1 and not world.writes()
+    assert run("claim", free)[0] == 0
+    assert "private-fallback" not in world.said(free)[0]
+    monkeypatch.delenv("SDD_SESSION_ID")
+    assert run("done", free, "--out-of-scope", "test")[0] == 1

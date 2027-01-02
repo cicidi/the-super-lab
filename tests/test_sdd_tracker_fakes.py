@@ -187,6 +187,8 @@ def world(tmp_path, monkeypatch) -> World:
                         "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@example.com", "GIT_COMMITTER_NAME": "t",
                         "GIT_COMMITTER_EMAIL": "t@example.com", "CLAUDE_CODE_SESSION_ID": "s-1"}.items():
         monkeypatch.setenv(name, str(value))
+    monkeypatch.delenv("CODEX_THREAD_ID", raising=False)
+    monkeypatch.delenv("SDD_SESSION_ID", raising=False)
     monkeypatch.delenv("CLAUDE_PROJECT_DIR", raising=False)  # its private files count for `offline:`
     here = World(tmp_path)
     here.repo.mkdir()
