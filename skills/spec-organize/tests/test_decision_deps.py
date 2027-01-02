@@ -1,12 +1,14 @@
 """TST-AQ: a struck or changed decision names the decisions that depend on it (ARD-DO)."""
 
+import os
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
-from checks.decision_deps import check_decision_deps
+from checks import decision_deps
+from checks.decision_deps import check_decision_deps, check_staged_decision_deps, texts_in_git
 
 ROOT = Path(__file__).resolve().parents[3]
 GATE = ROOT / "tools/check_commit_gates.py"
@@ -207,6 +209,149 @@ def test_the_commit_gate_reads_the_staged_text_not_the_working_tree(repo):
     _git(repo, "add", "-A")
     _log(repo, [C, B, A])
     assert "demo/ARD-B" in _gate(repo).stderr
+
+
+PAGE = "docs/features/demo/decision-history/demo-decision-history.md"
+CHANGED = ("ARD-A", "**依赖：** 无\n\n改了。")
+
+
+def _fail_git(monkeypatch, *start: str) -> None:
+    """Every git call that starts with these arguments exits with 128; the others run."""
+    real = subprocess.run
+
+    def run(cmd, *args, **kwargs):
+        if cmd[1:len(start) + 1] == list(start):
+            return subprocess.CompletedProcess(cmd, 128, "", "fatal: synthetic\n")
+        return real(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(decision_deps.subprocess, "run", run)
+
+
+def _object(repo: Path, name: str) -> Path:
+    sha = subprocess.run(["git", "rev-parse", name], cwd=repo, check=True, capture_output=True, text=True).stdout.strip()
+    return repo / ".git/objects" / sha[:2] / sha[2:]
+
+
+@pytest.mark.parametrize("ref, failing", [
+    ("HEAD", ["ls-tree"]), ("", ["ls-files"]), ("HEAD", ["show", f"HEAD:{PAGE}"]), ("", ["show", f":{PAGE}"]),
+])
+def test_a_failed_git_read_is_an_error_and_no_empty_text(repo, monkeypatch, ref, failing):
+    _log(repo, [B, A])
+    _commit(repo)
+    _fail_git(monkeypatch, *failing)
+    with pytest.raises(decision_deps.GitReadError, match=f"git {failing[0]} .*fatal: synthetic"):
+        texts_in_git(repo, ref)
+
+
+@pytest.mark.parametrize("failing", [["rev-parse", "--show-toplevel"], ["ls-tree"], ["show", "HEAD:docs/features/other/decision-history/other.md"]])
+def test_without_a_whole_baseline_nothing_is_compared_and_the_reason_is_named(repo, monkeypatch, failing):
+    """One page of two cannot be read: the other one is not compared either."""
+    _log(repo, [B, A])
+    other = repo / "docs/features/other/decision-history/other.md"
+    other.parent.mkdir(parents=True)
+    other.write_text("---\nfeature: other\ntype: decision-history\n---\n", encoding="utf-8")
+    _commit(repo)
+    _log(repo, [B, CHANGED])
+    assert _named(repo) == ["demo/ARD-B"]
+    _fail_git(monkeypatch, *failing)
+    (message,) = _messages(repo)
+    assert "fatal: synthetic" in message and "not compared with the last commit" in message
+
+
+def test_what_the_files_alone_show_is_still_found_without_a_baseline(repo, monkeypatch):
+    _log(repo, [("ARD-D", "**依赖：** 无"), B, (*A, "2026-12-27", "ARD-D")])
+    _commit(repo)
+    _fail_git(monkeypatch, "ls-tree")
+    reason, struck = _messages(repo)
+    assert "fatal: synthetic" in reason
+    assert struck.startswith("demo/ARD-B (title ARD-B) depends on ARD-A, which is struck")
+
+
+def test_staged_pages_that_cannot_be_read_are_not_checked_at_all(repo, monkeypatch):
+    """ARD-A is on the page that fails: ARD-B must not be said to rest on an unknown decision."""
+    _log(repo, [A], feature="base")
+    _log(repo, [("ARD-B", "**依赖：** base/ARD-A")])
+    _git(repo, "add", "-A")
+    assert check_staged_decision_deps(repo) == []
+    _fail_git(monkeypatch, "show", ":docs/features/base/decision-history/base-decision-history.md")
+    (found,) = check_staged_decision_deps(repo)
+    assert found.level == "nice" and "fatal: synthetic" in found.message and "staged decisions were not checked" in found.message
+
+
+@pytest.mark.parametrize("damage", ["tree", "page", "branch", "HEAD"])
+def test_a_damaged_repository_is_no_new_repository(repo, damage):
+    _log(repo, [B, A])
+    _commit(repo)
+    _log(repo, [B, CHANGED])
+    if damage == "tree":
+        _object(repo, "HEAD:docs/features/demo").unlink()
+    elif damage == "page":
+        _object(repo, f"HEAD:{PAGE}").unlink()
+    elif damage == "branch":
+        (ref,) = (repo / ".git/refs/heads").iterdir()
+        ref.write_text("garbage\n", encoding="utf-8")
+    else:
+        (repo / ".git/HEAD").write_text("garbage\n", encoding="utf-8")
+    (message,) = _messages(repo)
+    assert "not compared with the last commit" in message
+
+
+def test_the_commit_gate_says_why_it_could_not_compare(repo):
+    _log(repo, [B, A])
+    _commit(repo)
+    page = _object(repo, f"HEAD:{PAGE}")
+    _log(repo, [B, CHANGED])
+    _git(repo, "add", "-A")
+    page.unlink()
+    result = _gate(repo)
+    assert result.returncode == 0
+    assert "git show" in result.stderr and "not compared with the last commit" in result.stderr
+
+
+def test_bytes_that_are_no_utf8_do_not_stop_the_check(repo):
+    _log(repo, [B, A])
+    page = repo / PAGE
+    page.write_bytes(page.read_bytes() + b"\n\xe9\n")
+    odd = Path(os.fsdecode(os.fsencode(page.parent) + b"/\xe9.md"))
+    try:
+        odd.write_text("only here", encoding="utf-8")
+    except OSError:
+        pytest.skip("this file system takes only UTF-8 names")
+    _commit(repo)
+    assert _messages(repo) == []
+    _object(repo, "HEAD:" + str(odd.relative_to(repo))).unlink()
+    (message,) = _messages(repo)
+    assert "\ufffd.md" in message and message.encode("utf-8")  # it can be printed
+
+
+def test_a_repository_without_a_commit_has_no_baseline_and_no_error(repo):
+    _log(repo, [B, A])
+    _git(repo, "add", "-A")
+    assert texts_in_git(repo, "HEAD") == {}
+    assert _messages(repo) == [] and check_staged_decision_deps(repo) == []
+    _commit(repo)
+    _git(repo, "checkout", "-q", "--orphan", "new")
+    _log(repo, [B, CHANGED])
+    assert texts_in_git(repo, "HEAD") == {} and _messages(repo) == []
+
+
+def test_a_commit_without_the_folder_or_the_page_is_read_as_it_is(repo):
+    (repo / "README.md").write_text("x\n", encoding="utf-8")
+    _commit(repo)
+    _log(repo, [B, A])
+    assert texts_in_git(repo, "HEAD") == {} and _messages(repo) == []
+    _commit(repo)
+    _log(repo, [A], feature="later")
+    assert list(texts_in_git(repo, "HEAD")) == [PAGE] and _messages(repo) == []
+
+
+def test_an_empty_page_in_git_is_empty_text(repo):
+    _log(repo, [B, A])
+    (repo / PAGE).write_text("", encoding="utf-8")
+    _commit(repo)
+    assert texts_in_git(repo, "HEAD") == texts_in_git(repo, "") == {PAGE: ""}
+    _log(repo, [B, A])
+    assert _messages(repo) == []
 
 
 def test_the_commit_msg_hook_runs_the_warning():
