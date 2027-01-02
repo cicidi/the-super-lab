@@ -37,15 +37,16 @@ GitHub 上的 tracker 用 `gh` 查；读哪个 tracker、读到哪里为止、�
 
 ## IMPL-B — 执行命令
 
-**状态：** 已完成 2026-12-14（分支 feat/spec-cleanup）
+**状态：** 已完成 2027-01-02（分支 fix/183-codex-cleanup-temp）
 
 **目标：** 写执行脚本 `skills/spec-organize/spec_cleanup_apply.py`，和扫描脚本是两个文件。它读一份清单，按 design 的 [DSGN-J](../design/spec-cleanup-design.md) 做：终端上的当场确认、删之前的逐项复查、怎么移走文件、写日志。
 回收目录和到期清空按 [DSGN-N](../design/spec-cleanup-design.md) 做。
 部分清理也由它做，按 [DSGN-F](../design/spec-cleanup-design.md) 裁剪。
+裁剪时为每次写入独占创建临时文件，在替换失败时清理它。
 
 **依赖：** IMPL-A。**挡住：** IMPL-E。
 
-**Verify:** test-plan 的 TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK 通过；TST-O 里裁剪的那一半通过。
+**Verify:** test-plan 的 TST-J 到 TST-N、TST-U 到 TST-Y、TST-AH 到 TST-AK、TST-AT 通过；TST-O 里裁剪的那一半通过。
 
 ## IMPL-C — agent 的步骤
 
@@ -119,3 +120,4 @@ the-super-lab 自己也扫一遍，包括每个工作目录；2026-12-14 只读�
 | 0.1.1 | 2026-12-27 | Global Constraints、IMPL-A、IMPL-B、IMPL-D、IMPL-E、IMPL-F 里抄的规则去掉，改成引用 design 的 DSGN-B 到 DSGN-F、DSGN-H 到 DSGN-L、DSGN-N 和 SDD 的 PRD-C（SDD 的 ARD-EF；用户说这次是大规模改动，按例外做，ARD-ED） |
 | 0.1.2 | 2026-12-27 | 按 ARD-EK（SDD 的决定）删减：IMPL-A 到 IMPL-D、IMPL-F 去掉动手时的提醒，IMPL-B 里哪些清单要拒绝的那句移到 design 的 DSGN-J，IMPL-E 去掉预览和试算的细节，Global Constraints 里重复 design 的话改成引用；状态、依赖和 Verify 没有动；按例外做（ARD-ED；这次改动是用户要求的） |
 | 0.1.3 | 2026-12-28 | IMPL-A：tracker 不一定在 GitHub 上（the-super-lab #147） |
+| 0.2.0 | 2027-01-02 | 实现并验证裁剪临时文件的独占创建与清理 |
