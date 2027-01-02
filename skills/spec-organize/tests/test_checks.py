@@ -893,9 +893,11 @@ def _rows(closed: int, open_: int, unknown: int) -> str:
         ]),
         ("All 12 questions: 4 open, 8 closed.", []),  # possible: the unknown row may be open
         ("All 12 questions: 3 open, 9 closed.", []),
-        # both statuses in one sentence: their sum may not pass the rows (#165 review, point 16)
+        # Both statuses together must account for every row.
         ("All 12 questions: 4 open, 9 closed.", ["4 open and 9 closed questions but 12 QUES rows"]),
-        ("All 12 questions: 3 open, 8 closed.", []),  # under the rows: the unknown row may be either
+        ("All 12 questions: 3 open, 8 closed.", ["3 open and 8 closed questions but 12 QUES rows"]),
+        ("All 12 questions: 3 open.", []),  # the unknown row may be closed
+        ("All 12 questions: 8 closed.", []),  # the unknown row may be open
         ("All 12 questions: 5 open, 9 closed.", ["5 open questions but 3 open QUES rows and 1 without a status"]),  # once
         ("All 12 questions: 2 open, 10 closed.", [
             "2 open questions but 3 open QUES rows and 1 without a status",
