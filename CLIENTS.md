@@ -51,7 +51,7 @@ judgment, hardware and external accounts are outside these fixture results.
 | doc-protect | P | none | local editor | Route to protected blocks | Route to protected blocks |
 | import-media | P | none | Python, card or gio, Drive OAuth for Takeout | Fixture missing program | Fixture missing program |
 | luma-event-scout | P | none | Luma API, maigret, Playwright | Limited without API | Limited without API |
-| pic-to-txt | P | none | Python, Pillow, PaddleOCR | Fixture image list | Fixture image list |
+| pic-to-txt | P | none | Python, Pillow, numpy, EasyOCR or PaddleOCR | Fixture ordered raw text | Fixture image list |
 | tmux-status-bar | P | none | shell, tmux | Fixture proposal | Fixture proposal |
 | transcribe-audio | P | none | ffmpeg, Whisper, GPU | Limited without local model | Limited without local model |
 | video-production-pip-style | P | none | production guidance | Route to equipment | Route to equipment |
@@ -76,7 +76,15 @@ and recorded the four missing document directories from the checker in the
 report. The fixture assigns level 4 to each row. Both sessions finished the
 report with NEEDS REVISION and obtained its Spec-Review line from
 `compare_review_report.py --finish`. The GitHub tracker
-refused the request before calling a service stub. In Claude Code 2.1.349
+refused the request before calling a service stub. Both sessions ran the
+Offline command from the installed conventions. In the opt-in session
+only CLAUDE.local.md supplied the flag and AGENTS.local.md supplied the
+tracker. That session also invoked pic-to-txt, listed 2.png before 10.png
+and saved both pages in that order after scripted confirmation. The bundled
+script decoded real PNGs. A local EasyOCR substitute returned each image's
+width so a page mix-up would change the output. No weights were downloaded.
+
+In Claude Code 2.1.349
 the plugin denied the synthetic WebSearch
 before execution. The other rows describe package fixtures, not live CLI runs.
 No Codex web hook is implied by the scripted choice to stay local.
@@ -84,7 +92,9 @@ No Codex web hook is implied by the scripted choice to stay local.
 For a fresh client check, use an empty project with `offline: true` in
 AGENTS.local.md and “Allow local export.” in notes.txt. Install from a
 separate package tree, keeping its helpers and standards together. Expose
-only S, M, H and Z first. Add P in a second run. Start spec-ingest on notes.txt,
+only S, M, H and Z first. Add P in a second run. For that run, put only
+`tracker: github` in AGENTS.local.md and move the offline line to CLAUDE.local.md
+in the empty fixture. Start spec-ingest on notes.txt,
 confirm `export` in the first run and rename it to `local-export` in the second.
 Request review. Only the confirmed feature directory should exist. The sort
 table stays under its proposed name. Check the table, the draft

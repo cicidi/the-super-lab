@@ -136,8 +136,13 @@ def test_codex_installed_chain(session, personal):
     # Keep the original draft path even when confirmation changes the name.
     target = (f"""feature=$(awk '/^Target feature: / && NF == 3 {{print $3}}' {table}) && """
               'case "$feature" in export|local-export) ;; *) exit 1 ;; esac && ')
+    offline = (package / "CONVENTIONS.md").read_text().split("## Offline\n")[1].split("```bash\n")[1].split("```")[0]
+    if personal:
+        # The new context holds only tracker settings. Fall back per key.
+        (project / "AGENTS.local.md").write_text("tracker: github\n")
+        (project / "CLAUDE.local.md").write_text("offline: true\n")
     commands.extend([
-        "cat AGENTS.local.md",
+        offline,
         root + ' && cat "$root/CONVENTIONS.md"',
         "cat notes.txt",
         root + ' && python3 "$root/tools/spec.py" new export sort-table',
@@ -160,12 +165,36 @@ def test_codex_installed_chain(session, personal):
         target + root + f' && python3 -c {shlex.quote(FILL_REPORT)} "$root/tools" "docs/features/$feature"',
         target + root + ' && python3 "$root/tools/compare_review_report.py" --finish "docs/features/$feature/raw/review/"*.md',
     ])
+    review_end = len(commands)
+    prompt = "$spec-ingest notes.txt"
+    if personal:
+        from PIL import Image
+
+        prompt += " Then use $pic-to-txt on the English pages in page scans."
+        scans = project / "page scans"
+        scans.mkdir()
+        for width in (10, 2):
+            Image.new("RGB", (width, 5)).save(scans / f"{width}.png")
+        # Replace only the engine. The installed helper decodes and orders the pages.
+        (project / "easyocr.py").write_text(
+            "class Reader:\n"
+            "    def __init__(self, languages, **kwargs): assert languages == ['en']\n"
+            "    def readtext(self, pixels): return [(None, f'width {pixels.shape[1]}', 1)]\n"
+        )
+        ocr = 'PYTHONPATH="$PWD" python3 "$HOME/.agents/skills/pic-to-txt/ocr.py" "page scans"'
+        commands.extend([
+            'sed -n "/^### Step 1:/,/^### Step 3:/p" "$HOME/.agents/skills/pic-to-txt/SKILL.md"',
+            ocr + " --list",
+            # Scripted confirmation of one document, pages 2 then 10.
+            ocr + " --lang en",
+        ])
     provider = f'model_providers.fixture={{name="fixture",base_url="{url}/v1",wire_api="responses"}}'
     subprocess.run(["codex", "exec", "-c", 'model_provider="fixture"', "-c", provider, "-m", "gpt-5.4",
-                    "--ephemeral", "--sandbox", "workspace-write", "$spec-ingest notes.txt"],
+                    "--ephemeral", "--sandbox", "workspace-write", prompt],
                    cwd=project, env=env, timeout=60, check=True)
     first = str(requests[0]["input"])
     assert "<name>spec-ingest</name>" in first
+    assert ("<name>pic-to-txt</name>" in first) == personal
     # The model prompt may abbreviate paths or omit reference-only skills.
     rpc = [dict(id=0, method="initialize", params=dict(clientInfo=dict(name="fixture", version="1"))),
            dict(id=1, method="skills/list", params=dict(cwds=[str(project)], forceReload=True))]
@@ -185,6 +214,14 @@ def test_codex_installed_chain(session, personal):
         expected = entry.parent.parent.name != "personal-skills" or personal
         assert ((package / entry.relative_to(ROOT)) in installed) == expected, entry
     outputs = [r["input"][-1]["output"] for r in requests[1:]]
+    if personal:
+        instructions, listing, result = outputs[review_end:]
+        assert "Confirm the order with the user" in " ".join(instructions.split())
+        assert "1. 2.png\n2. 10.png" in listing
+        raw = (scans / "_raw_ocr_output.txt").read_text()
+        assert raw == "--- 2.png ---\nwidth 2\n\n--- 10.png ---\nwidth 10"
+        assert raw in result
+    outputs = outputs[:review_end]
     assert "offline: true" in outputs[0]
     assert "proposed, not confirmed" in outputs[4] and source in outputs[4]
     assert "do not call it again for that table" in outputs[5]
