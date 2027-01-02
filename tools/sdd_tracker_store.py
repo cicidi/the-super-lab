@@ -6,6 +6,7 @@ are not completed, comments [(time, text)].
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -13,9 +14,12 @@ import subprocess
 import sys
 import time
 from calendar import timegm
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
+from contextlib import contextmanager, nullcontext
 from functools import cache
 from pathlib import Path
+from stat import S_IMODE
+from tempfile import NamedTemporaryFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "skills/spec-organize/tests"))
 
@@ -85,8 +89,28 @@ def offline() -> Path | None:
 
 
 def who() -> str:
-    """What stands in a claim: the branch and the folder's name, never the full path."""
+    """Display context for claims and handoffs: the branch and the folder's name, never the full path."""
     return f"{git('branch', '--show-current') or 'no-branch'} @ {checkout().name}"
+
+
+def session_alias() -> str:
+    """A stable public alias, independent of the checkout and branch."""
+    codex = os.environ.get("CODEX_THREAD_ID", "").strip()
+    claude = os.environ.get("CLAUDE_CODE_SESSION_ID", "").strip()
+    if codex and claude:
+        client, value = "codex-claude", f"{codex}\0{claude}"
+    elif codex:
+        client, value = "codex", codex
+    elif claude:
+        client, value = "claude", claude
+    else:
+        client, value = "sdd", os.environ.get("SDD_SESSION_ID", "").strip()
+    return client + "-" + hashlib.sha256(value.encode()).hexdigest()[:16] if value else ""
+
+
+def owns(claim: str) -> bool:
+    alias = session_alias()
+    return bool(alias and re.match(rf"{alias} \S+ @ .+ \S+$", claim))
 
 
 def code_repo() -> str:
@@ -305,6 +329,10 @@ class GitHub:
     def comment(self, number: str, text: str) -> None:
         self._issue("comment", number, "--body-file", "-", text=text)
 
+    def mutation(self, _issue: str):
+        """GitHub resolves competing claim comments in server order."""
+        return nullcontext()
+
     def claim(self, number: str, claim: str) -> None:
         self._issue("edit", number, "--add-label", *self._labels("claimed"))
         self.comment(number, f"claimed-by: {claim}")
@@ -368,6 +396,7 @@ class Local:
     """<tracker>/<feature>/map.md and issues/*.md; an id is a file name without .md. A line at the end of a file is its comment."""
 
     private, host, repo = True, "", ""
+    events = re.compile(r"(?m)^(?:(?:handed-off|done|branch):|## Handoff\b).*$")
 
     def __init__(self, folder: Path, feature: str):
         self.dir, self.feature = folder, feature
@@ -377,8 +406,25 @@ class Local:
 
     def _parts(self, name: str) -> tuple[str, str, str]:
         """The title line, the header lines and the rest of the file."""
-        title, header, rest = (self._path(name).read_text(encoding="utf-8") + "\n\n").split("\n\n", 2)
+        return self._split(self._path(name).read_text(encoding="utf-8"))
+
+    @staticmethod
+    def _split(text: str) -> tuple[str, str, str]:
+        title, header, rest = (text + "\n\n").split("\n\n", 2)
         return title, header, rest.rstrip()
+
+    @contextmanager
+    def mutation(self, said: str) -> Iterator[None]:
+        """Keep ownership checks and writes under the same feature lock."""
+        import fcntl
+
+        self.number(said)
+        fd = os.open(self.dir, os.O_RDONLY)
+        try:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+            yield
+        finally:
+            os.close(fd)
 
     def number(self, said: str) -> str:
         said = said.removesuffix(".md")
@@ -395,23 +441,32 @@ class Local:
     def issue(self, said: str) -> dict:
         name = self.number(said)
         text = self._path(name).read_text(encoding="utf-8")
-        said_later = [(_seconds(m[0]), m[0]) for m in re.finditer(r"(?m)^(?:(?:handed-off|done|branch):|## Handoff\b).*$", text)]
+        title, header, rest = self._split(text)
+        said_later = [(_seconds(line), line) for line in self.events.findall(rest if name not in ("map", "_feature") else text)]
         if name == "map":
             text = re.split(r"(?m)^(?=## Handoff\b)", text)[0]
-        title, header = self._parts(name)[:2]
         fields = dict(re.findall(r"(?m)^([A-Z][\w -]*):[ \t]*(.*)$", header)) if name not in ("map", "_feature") else {}
         blockers = [m[1] or self.number(m[2]) for m in re.finditer(r"\(([^()]+)\.md\)|(?<![\w-])(\d\d)\b", fields.get("Blocked by", ""))]
-        state = self._state(name)
+        found = re.search(r"(?m)^Status:[ \t]*(\S+)", header)
+        state = found[1] if found else "open"
         labels = {"claimed"} if state == "claimed" else {"wayfinder:map"} if name == "map" else set()
         if re.match(r"\d\d(-|$)", name):
             labels.add(f"wayfinder:{fields.get('Type', '')}")
         claims = [(_seconds(fields["Claimed-by"]), f"claimed-by: {fields['Claimed-by']}")] if "Claimed-by" in fields else []
+        after = fields.get("Claimed-after", "")
+        if claims and after.isdecimal():
+            # The header holds only the latest claim. Insert it where it was
+            # written so an older handoff cannot release it in the same second.
+            position = int(after)
+            comments = said_later[:position] + claims + said_later[position:]
+        else:
+            comments = sorted(claims + said_later, key=lambda c: c[0])
         return {"id": name, "ref": name, "title": title.removeprefix("# "), "url": str(self._path(name)), "link": f"issues/{name}.md",
                 "body": text.partition("\n\n")[2], "open": state in ("open", "claimed"),
                 "dropped": state == "out-of-scope", "labels": labels,
                 "parent": "map" if self.is_map() else "_feature",
                 "blockers": blockers, "waits": [(b, s) for b in blockers if (s := self._ended(b)) != "COMPLETED"],
-                "comments": sorted(claims + said_later, key=lambda c: c[0])}
+                "comments": comments}
 
     def _ended(self, name: str) -> str:
         return {"done": "COMPLETED", "resolved": "COMPLETED", "out-of-scope": "NOT_PLANNED"}.get(self._state(name), "OPEN")
@@ -432,8 +487,23 @@ class Local:
 
     def _write(self, path: Path, text: str, new: bool = False) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "x" if new else "w", encoding="utf-8") as f:
-            f.write(text.rstrip() + "\n")
+        text = text.rstrip() + "\n"
+        if new or not path.exists():
+            with path.open("x" if new else "w", encoding="utf-8") as file:
+                file.write(text)
+            return
+        # Readers such as `next` can see the old or new file without taking
+        # the lock. Replacing the file keeps them from seeing a partial write.
+        mode = S_IMODE(path.stat().st_mode)
+        with NamedTemporaryFile(dir=path.parent, encoding="utf-8", mode="w", delete=False) as file:
+            temp = Path(file.name)
+            try:
+                file.write(text)
+                file.close()
+                temp.chmod(mode)
+                temp.replace(path)
+            finally:
+                temp.unlink(missing_ok=True)
 
     def create(self, kind: str, title: str, body: str, parent: str = "", blockers: tuple[str, ...] | list[str] = ()) -> str:
         if kind == "map":
@@ -474,7 +544,9 @@ class Local:
     def _mark(self, name: str, state: str, claim: str = "") -> None:
         title, header, rest = self._parts(name)
         lines = [f"Status: {state}"] + [f"Claimed-by: {claim}"] * bool(claim)
-        lines += [x for x in header.splitlines() if not x.startswith("Status:") and not (claim and x.startswith("Claimed-by:"))]
+        lines += [x for x in header.splitlines() if not x.startswith("Status:") and not (claim and x.startswith(("Claimed-by:", "Claimed-after:")))]
+        if claim:
+            lines.append(f"Claimed-after: {len(self.events.findall(rest))}")
         self._write(self._path(name), "\n\n".join([title, "\n".join(lines), rest]))
 
     def claim(self, name: str, claim: str) -> None:
@@ -492,6 +564,10 @@ class Local:
         """A finished file has another status, so no claim is left on it."""
 
     def add_blocker(self, name: str, blocker: str) -> None:
+        with self.mutation(name):
+            self._add_blocker(name, blocker)
+
+    def _add_blocker(self, name: str, blocker: str) -> None:
         title, header, rest = self._parts(name)
         entry = _entry(blocker)
         header = re.sub(r"(?m)^Blocked by:[ \t]*(.*)$", lambda m: f"Blocked by: {entry if m[1] == 'none' else m[1] + ', ' + entry}", header)

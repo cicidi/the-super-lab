@@ -4,6 +4,7 @@ from __future__ import annotations
 import re
 import sys
 import time
+from collections import Counter
 from pathlib import Path
 
 import ww_folder
@@ -11,6 +12,9 @@ from sdd_tracker_docs import parent_body, web_base
 from sdd_tracker_store import NO_FEATURE, checkout, private_files, run
 
 HOURS = 24  # a claim ends after that
+SESSION_PREFIX = re.compile(r"(\S+) \S+ @ ")  # alias, then branch and checkout separator
+LEGACY_CLAIM = re.compile(r"(\S+ @ .+) \S+")  # branch and checkout, then time
+LEGACY_HANDOFF = re.compile(r"(\S+ @ .+) \S+ — (?:see|见) .+")
 
 
 # ── what an issue is ────────────────────────────────────────────────────────
@@ -29,15 +33,25 @@ def named(issue: dict) -> str:
 
 
 def live_claims(issue: dict) -> list[str]:
-    """`<branch> @ <worktree> <time>` of each claim that still counts, the earliest first."""
+    """`<alias> <branch> @ <worktree> <time>` of each claim that still counts, the earliest first."""
     live = []
+    legacy_claims = Counter()
     for at, text in issue["comments"]:
-        if re.match(r"\s*(?:handed-off|done):", text):
+        if handoff := re.match(r"\s*handed-off:\s*(.*)", text):
+            if actor := SESSION_PREFIX.match(handoff[1]):
+                live = [c for c in live if not c[1].startswith(f"{actor[1]} ") or not SESSION_PREFIX.match(c[1])]
+            elif (legacy := LEGACY_HANDOFF.fullmatch(handoff[1])) and legacy_claims[legacy[1]] == 1:
+                # A reused context cannot distinguish a delayed handoff from the current claim.
+                live = [c for c in live if c[1].rpartition(" ")[0] != legacy[1]]
+        elif re.match(r"\s*done:", text):
             live = []
         elif gone := re.match(r"\s*released:\s*(.*)", text):
             live = [c for c in live if not f"{c[1]} ".startswith(f"{gone[1].strip()} ")]
         elif claim := re.match(r"\s*claimed-by:\s*(.*)", text):
-            live.append((at, claim[1].strip()))
+            owner = claim[1].strip()
+            if legacy := LEGACY_CLAIM.fullmatch(owner):
+                legacy_claims[legacy[1]] += 1
+            live.append((at, owner))
     return [text for at, text in live if time.time() - at < HOURS * 3600]
 
 
