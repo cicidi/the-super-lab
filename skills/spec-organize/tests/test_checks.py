@@ -552,6 +552,10 @@ Status: open.
         ("all 2 questions, of which 2 are closed.", ["2 closed questions but 1 closed QUES row"]),
         ("all 2 questions, namely 1 open and 1 closed.", []),
         ("all 2 questions，其中 2 个已决。", ["2 closed questions but 1 closed QUES row"]),
+        # a count said again, or part of it named, in a later sentence is not added up (#165 review)
+        ("All 2 questions: 1 open, 1 closed. 1 question is closed.", []),
+        ("all 2 questions: 1 open, 1 closed. 5 are closed.", ["5 closed questions but 1 closed QUES row"]),
+        ("all 2 questions: 0 closed.", ["0 closed questions but 1 closed QUES row"]),
     ],
 )
 def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
@@ -561,6 +565,24 @@ def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
     findings = check_counts(Path("x.md"), _OQ_ROLE.format(declared=declared))
     assert [f.message for f in findings] == found
     assert all(f.level == "nice" for f in findings)
+
+
+@pytest.mark.parametrize(
+    "declared, found",
+    [
+        ("all 2 questions: 2 closed. 1 is answered.", []),  # a part named after the total
+        ("all 2 questions. 1 is decided. 1 is answered.", []),  # split over two sentences
+        ("all 2 questions: 1 decided, 1 answered.", []),  # split over two words
+        ("all 2 questions: 2 closed. 3 are answered.", ["3 closed questions but 2 closed QUES rows"]),
+        ("all 2 questions. 1 is decided.", ["1 closed questions but 2 closed QUES rows"]),
+    ],
+)
+def test_tracker_count_per_status_over_several_sentences(declared, found):
+    """Per sentence: no finding when the running total reaches the rows and no sentence says more."""
+    from checks.counts import check_counts
+
+    text = _OQ_ROLE.format(declared=declared).replace("Status: open.", "Status: closed.")
+    assert [f.message for f in check_counts(Path("x.md"), text)] == found
 
 
 def test_tracker_count_per_status_in_a_table_is_compared_with_the_answers():
