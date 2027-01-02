@@ -2,6 +2,7 @@
 
 Every case works in a small repository made for it; nothing outside tmp_path is touched."""
 
+import errno
 import hashlib
 import json
 import os
@@ -1355,6 +1356,35 @@ def test_a_dry_run_is_refused_while_a_real_run_is_going(repo, first):
     flags = ("--repo", str(repo))
     late(repo, target, lambda: second.append(apply(repo, target, flags=[*flags, "--dry-run"])), *flags)
     assert "正在运行" in second[0] and "只是演练" not in second[0] and not here(repo, "raw/a.md")
+
+
+@pytest.mark.parametrize("lock_errno", [errno.EAGAIN, errno.EACCES, errno.ENOLCK, errno.EIO])
+def test_apply_reports_why_the_checkout_lock_failed(repo, monkeypatch, capsys, lock_errno):
+    monkeypatch.syspath_prepend(str(TOOLS))
+    monkeypatch.setattr(sys, "dont_write_bytecode", sys.dont_write_bytecode)
+    import spec_cleanup_apply as cleanup
+
+    error = OSError(lock_errno, os.strerror(lock_errno))
+
+    def reject_lock(fd, operation):
+        assert operation == cleanup.fcntl.LOCK_EX | cleanup.fcntl.LOCK_NB
+        raise error
+
+    def unexpected_cleanup(*args):
+        pytest.fail("cleanup started without holding the checkout lock")
+
+    monkeypatch.setattr(cleanup.fcntl, "flock", reject_lock)
+    monkeypatch.setattr(cleanup, "apply_list", unexpected_cleanup)
+    monkeypatch.setattr(cleanup, "empty_trash", unexpected_cleanup)
+    monkeypatch.setattr(sys, "argv", [str(APPLY), str(repo / "list.md"), "--repo", str(repo), "--dry-run"])
+
+    assert cleanup.main() == 2
+    stderr = capsys.readouterr().err
+    if lock_errno == errno.EAGAIN:
+        assert "另一个窗口里正在运行" in stderr
+    else:
+        assert "另一个窗口里正在运行" not in stderr
+        assert str(error) in stderr
 
 
 def test_a_real_run_is_refused_while_the_first_dry_run_is_going(repo):
