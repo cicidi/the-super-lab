@@ -568,20 +568,29 @@ def test_tracker_count_per_status_is_compared_with_the_rows(declared, found):
 
 
 @pytest.mark.parametrize(
-    "declared, found",
+    "status, declared, found",
     [
-        ("all 2 questions: 2 closed. 1 is answered.", []),  # a part named after the total
-        ("all 2 questions. 1 is decided. 1 is answered.", []),  # split over two sentences
-        ("all 2 questions: 1 decided, 1 answered.", []),  # split over two words
-        ("all 2 questions: 2 closed. 3 are answered.", ["3 closed questions but 2 closed QUES rows"]),
-        ("all 2 questions. 1 is decided.", ["1 closed questions but 2 closed QUES rows"]),
+        ("closed", "all 2 questions: 2 closed. 1 is answered.", []),  # a part named after the total
+        ("closed", "all 2 questions. 1 is decided. 1 is answered.", []),  # split over two sentences
+        ("closed", "all 2 questions: 1 decided, 1 answered.", []),  # split over two words
+        ("closed", "all 2 questions: 1 decided, 1 answered. 2 are closed.", []),
+        ("closed", "all 2 questions: 2 closed. 3 are answered.", ["3 closed questions but 2 closed QUES rows"]),
+        ("closed", "all 2 questions. 1 is decided.", ["1 closed questions but 2 closed QUES rows"]),
+        # the same word said again is a repeat, compared and not added (#165 review)
+        ("closed", "All 2 questions: 1 is closed. 1 is closed.", ["1 closed questions but 2 closed QUES rows"]),
+        ("closed", "all 2 questions: 1 closed. 2 are closed.", ["1 closed questions but 2 closed QUES rows"]),
+        ("closed", "all 2 questions，其中 1 个已决。1 个已决。", ["1 closed questions but 2 closed QUES rows"]),
+        ("closed", "all 2 questions，其中 1 个已决。1 个已解决。", []),
+        ("open", "all 2 questions: 1 is open. 1 is open.", ["1 open questions but 2 open QUES rows"]),
+        ("open", "all 2 questions: 1 is open. 1 is undecided.", []),
+        ("open", "all 2 questions：1 个未决。1 个待定。", []),
     ],
 )
-def test_tracker_count_per_status_over_several_sentences(declared, found):
-    """Per sentence: no finding when the running total reaches the rows and no sentence says more."""
+def test_tracker_count_per_status_over_several_sentences(status, declared, found):
+    """Per status: a word keeps its number, no sentence says more than the rows, the words together say enough."""
     from checks.counts import check_counts
 
-    text = _OQ_ROLE.format(declared=declared).replace("Status: open.", "Status: closed.")
+    text = _OQ_ROLE.format(declared=declared).replace("Status: open.", f"Status: {status}.").replace("Status: closed.", f"Status: {status}.")
     assert [f.message for f in check_counts(Path("x.md"), text)] == found
 
 

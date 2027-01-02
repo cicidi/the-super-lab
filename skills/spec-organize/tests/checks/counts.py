@@ -7,7 +7,6 @@ says (`resolved_refs`); when a row says neither, the counts per status are not c
 from __future__ import annotations
 
 import re
-from itertools import accumulate
 from pathlib import Path
 
 from checks.frontmatter import Finding, _parse_frontmatter
@@ -18,7 +17,7 @@ _ALL = re.compile(r"all\s+(\d+)\s+questions", re.I)
 _ROW = re.compile(r"^###\s+QUES-[A-Z]+\b", re.M)
 _OPEN = r"open|unresolved|undecided|未决|未定|待定"
 _STATUS = re.compile(
-    rf"(?<![\w-])(\d+)\s*个?\s*(?:questions?\s+)?(?:(?:are|is|still)\s+)*(?:({_OPEN})|closed|resolved|settled|decided|answered|已决|已定|已解决|已回答|已关闭)"
+    rf"(?<![\w-])(\d+)\s*个?\s*(?:questions?\s+)?(?:(?:are|is|still)\s+)*({_OPEN}|closed|resolved|settled|decided|answered|已决|已定|已解决|已回答|已关闭)"
     # A count of questions ends the paragraph or a clause, or goes on to the next count; anything else
     # (`3 open issues`, `3 open **issues**`, `3 个未决工单`) counts something else and is not read.
     r"(?=\s*(?:questions?(?![a-z])|问题)?\s*(?:\Z|[,.;:)|，。；：）、]|(?:and|or|和|或)\s*\d))",
@@ -37,6 +36,21 @@ def _chain(sentence: str, pos: int, skip: re.Pattern[str]) -> list[tuple[str, st
         found.append(m.groups())
         pos, skip = m.end(), _GAP
     return found
+
+
+def _wrong(sentences: list[dict[str, int]], actual: int) -> int | None:
+    """The number to report, or None. A word said again repeats its number; the words of one
+    sentence are parts, so they may not say more than the rows; the words of different sentences
+    may be parts or the whole, so together they must say at least as many as the rows."""
+    first: dict[str, int] = {}
+    for words in sentences:
+        for word, n in words.items():
+            if first.setdefault(word, n) != n:
+                return next(x for x in (first[word], n) if x != actual)
+    for words in sentences:
+        if sum(words.values()) > actual:
+            return sum(words.values())
+    return sum(first.values()) if sum(first.values()) < actual else None
 
 
 def check_counts(path: Path, text: str | None = None) -> list[Finding]:
@@ -61,7 +75,7 @@ def check_counts(path: Path, text: str | None = None) -> list[Finding]:
         return findings
     for para in re.split(r"\n\s*\n", raw):
         for total in _ALL.finditer(para):
-            declared: dict[str, list[int]] = {}
+            declared: dict[str, list[dict[str, int]]] = {}
             first, *rest = _END.split(para[total.start():])
             # `all 2 questions are open` counts with the total's own number; else counts follow the phrase.
             chains = [_chain(first, total.start(1) - total.start(), _SPACE) or _chain(first, total.end() - total.start(), _GAP)]
@@ -69,20 +83,16 @@ def check_counts(path: Path, text: str | None = None) -> list[Finding]:
                 if not (counts := _chain(sentence, 0, _SPACE)):
                     break  # the first sentence that does not begin with a count ends the declaration
                 chains.append(counts)
-            for chain in chains:  # one sum per status and sentence
-                said: dict[str, int] = {}
-                for n, open_word in chain:
-                    status = "open" if open_word else "closed"
-                    said[status] = said.get(status, 0) + int(n)
-                for status, n in said.items():
-                    declared.setdefault(status, []).append(n)
-            # A later sentence may repeat a count or name a part of it: no finding when the running
-            # total reaches the rows and no sentence says more; else the sentence too high, or the total.
-            for status, sums in declared.items():
+            for chain in chains:  # per status, one {word: number} per sentence
+                said: dict[str, dict[str, int]] = {}
+                for n, word in chain:
+                    words = said.setdefault("open" if re.fullmatch(_OPEN, word, re.I) else "closed", {})
+                    words[word.lower()] = words.get(word.lower(), 0) + int(n)
+                for status, words in said.items():
+                    declared.setdefault(status, []).append(words)
+            for status, sentences in declared.items():
                 actual = statuses.count(status)
-                running = list(accumulate(sums))
-                if not (actual in running and max(sums) <= actual):
-                    n = next((x for x in sums if x > actual), running[-1])
+                if (n := _wrong(sentences, actual)) is not None:
                     findings.append(Finding(
                         "counts", str(path), f"{n} {status} questions but {actual} {status} QUES row{'s' if actual != 1 else ''}", level="nice"))
     return findings
