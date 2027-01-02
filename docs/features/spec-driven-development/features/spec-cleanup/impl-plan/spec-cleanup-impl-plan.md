@@ -42,7 +42,6 @@ GitHub 上的 tracker 用 `gh` 查；读哪个 tracker、读到哪里为止、�
 **目标：** 写执行脚本 `skills/spec-organize/spec_cleanup_apply.py`，和扫描脚本是两个文件。它读一份清单，按 design 的 [DSGN-J](../design/spec-cleanup-design.md) 做：终端上的当场确认、删之前的逐项复查、怎么移走文件、写日志。
 回收目录和到期清空按 [DSGN-N](../design/spec-cleanup-design.md) 做。
 部分清理也由它做，按 [DSGN-F](../design/spec-cleanup-design.md) 裁剪。
-裁剪时为每次写入独占创建临时文件，在替换失败时清理它。
 
 **依赖：** IMPL-A。**挡住：** IMPL-E。
 
