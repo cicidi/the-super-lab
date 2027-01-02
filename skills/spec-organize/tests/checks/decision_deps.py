@@ -183,7 +183,10 @@ def _read(root: Path, *args: str) -> str:
 
 def _no_commit_yet(root: Path) -> bool:
     """HEAD names a branch that does not exist yet. With a damaged branch or HEAD, git fails in another way."""
-    return _run(root, "symbolic-ref", "-q", "HEAD").returncode == 0 and _run(root, "rev-parse", "-q", "--verify", "HEAD").returncode == 1
+    try:
+        return _run(root, "symbolic-ref", "-q", "HEAD").returncode == 0 and _run(root, "rev-parse", "-q", "--verify", "HEAD").returncode == 1
+    except OSError:  # no git on this machine
+        return False
 
 
 def texts_in_git(root: Path, ref: str) -> dict[str, str]:

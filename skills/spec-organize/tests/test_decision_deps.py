@@ -308,6 +308,13 @@ def test_the_commit_gate_says_why_it_could_not_compare(repo):
     assert "git show" in result.stderr and "not compared with the last commit" in result.stderr
 
 
+@pytest.mark.parametrize("ref", ["HEAD", ""])
+def test_without_a_git_program_the_read_fails_by_name(repo, monkeypatch, ref):
+    monkeypatch.setenv("PATH", "")
+    with pytest.raises(decision_deps.GitReadError, match="git ls-"):
+        texts_in_git(repo, ref)
+
+
 def test_bytes_that_are_no_utf8_do_not_stop_the_check(repo):
     _log(repo, [B, A])
     page = repo / PAGE
