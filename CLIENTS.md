@@ -82,7 +82,9 @@ For a fresh client check, use an empty project with `offline: true` in
 AGENTS.local.md and “Allow local export.” in notes.txt. Install from a
 separate package tree, keeping its helpers and standards together. Expose
 only S, M, H and Z first. Add P in a second run. Start spec-ingest on notes.txt,
-confirm export as the feature and request review. Check the table, the draft
+confirm `export` in the first run and rename it to `local-export` in the second.
+Request review. Only the confirmed feature directory should exist. The sort
+table stays under its proposed name. Check the table, the draft
 PRD with its source, and the report under raw/review. Run `git check-ignore`
 on the table and report. Codex workspace-write can protect `.git/info/exclude`.
 If the project has no matching ignore rules and the helper cannot add them,

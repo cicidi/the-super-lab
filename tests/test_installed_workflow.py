@@ -58,7 +58,8 @@ def helper(body, name):
     return re.search(r'python3 "([^"]+/tools/' + re.escape(name) + r')"', body)[1]
 
 
-def test_confirm_and_request_review(installation):
+@pytest.mark.parametrize("confirmed_name", ["demo", "local-export"])
+def test_confirm_and_request_review(installation, confirmed_name):
     project, load, run, _ = installation
     ingest = load("spec-ingest")
     source = project / "notes.txt"
@@ -70,10 +71,14 @@ def test_confirm_and_request_review(installation):
     assert run("git", "check-ignore", str(table)).strip()
     assert not (project / "docs/features").exists()
     # User confirms the name and classification. The writer consumes that same table.
-    table.write_text(table.read_text().replace(" (proposed, not confirmed)", ""))
+    table.write_text(table.read_text()
+                     .replace("Target feature: demo (proposed, not confirmed)", f"Target feature: {confirmed_name}")
+                     .replace("| demo |", f"| {confirmed_name} |"))
     writer = load(re.search(r"Load `([^\x60]+)` in this session", ingest)[1])
     assert "do not call it again for that table" in writer
     _, _, fact, evidence, kind, feature, _ = map(str.strip, row_from(table).split("|"))
+    assert feature == confirmed_name
+    assert f"Target feature: {feature}\n" in table.read_text()
     target = project / "docs/features" / feature
     target.mkdir(parents=True)
     script = helper(writer, "spec.py")
@@ -99,6 +104,7 @@ def test_confirm_and_request_review(installation):
         sys.executable, helper(review, "compare_review_report.py"), "--finish", report)
     assert run("git", "check-ignore", str(report)).strip()
     assert prd.read_bytes() == before
+    assert list(target.parent.iterdir()) == [target]
 
 
 def row_from(table):

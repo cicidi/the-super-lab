@@ -84,6 +84,7 @@ def test_claude_denies_search_before_service(session):
 @pytest.mark.parametrize("personal", [False, True])
 def test_codex_installed_chain(session, personal):
     project, env, url, requests, commands = session
+    confirmed_name = "local-export" if personal else "export"
     source = "Export local tables." if personal else "Allow local export."
     (project / "notes.txt").write_text(source)
     if personal:
@@ -104,6 +105,9 @@ def test_codex_installed_chain(session, personal):
     # Only fixed local commands. Derive the root through the installed symlink.
     root = 'root=$(dirname "$(dirname "$(dirname "$(realpath "$HOME/.agents/skills/spec-ingest/SKILL.md")")")")'
     table = "docs/state/spec-ingest-export/*sort.md"
+    # Keep the original draft path even when confirmation changes the name.
+    target = (f"""feature=$(awk '/^Target feature: / && NF == 3 {{print $3}}' {table}) && """
+              'case "$feature" in export|local-export) ;; *) exit 1 ;; esac && ')
     commands.extend([
         "cat AGENTS.local.md",
         root + ' && cat "$root/CONVENTIONS.md"',
@@ -113,19 +117,19 @@ def test_codex_installed_chain(session, personal):
         sed -i -e 's/Inputs: UNKNOWN/Inputs: notes.txt/' \
           -e "/^UNKNOWN: none/i | I-1 | $(cat notes.txt) | UNKNOWN（notes.txt L1） | prd | export |" \
           -e 's/UNKNOWN: none/UNKNOWN: I-1/' {table} && cat {table}""",
-        # The scripted user confirms the proposed feature and requests review.
-        f"""sed -i 's/ (proposed, not confirmed)//' {table} &&
+        # The scripted user accepts or renames the feature and requests review.
+        f"""sed -i -e 's/^Target feature: export (proposed, not confirmed)$/Target feature: {confirmed_name}/' -e 's/| export |$/| {confirmed_name} |/' {table} &&
         sed -n "70,110p" "$HOME/.agents/skills/spec-write/SKILL.md" """,
         root + ' && head "$root/skills/spec-organize/SPEC-STANDARD.md"',
-        "mkdir -p docs/features/export",
-        root + ' && python3 "$root/tools/spec.py" new export prd',
-        f"""row=$(awk -F ' *[|] *' '$2 == "I-1" && $5 == "prd" && $6 == "export" {{print $3, $4}}' {table})
-        test -n "$row" && sed -i "/^## Functional Requirements/{{n;n;s/^UNKNOWN$/$row/;}}" docs/features/export/prd/export-prd.md""",
+        target + 'mkdir -p "docs/features/$feature"',
+        target + root + ' && python3 "$root/tools/spec.py" new "$feature" prd',
+        target + f"""row=$(awk -v name="$feature" -F ' *[|] *' '$2 == "I-1" && $5 == "prd" && $6 == name {{print $3, $4}}' {table})
+        test -n "$row" && sed -i "/^## Functional Requirements/{{n;n;s/^UNKNOWN$/$row/;}}" "docs/features/$feature/prd/$feature-prd.md" """,
         'head -80 "$HOME/.agents/skills/humanizer/SKILL.md"',
         'sed -n "55,76p" "$HOME/.agents/skills/spec-review/SKILL.md"',
-        root + ' && python3 "$root/tools/spec.py" new export review --topic export',
-        root + ' && python3 "$root/tools/sdd_tracker.py" resume --goal export',
-        root + ' && python3 "$root/tools/run_spec_checks.py" docs/features/export/',
+        target + root + ' && python3 "$root/tools/spec.py" new "$feature" review --topic "$feature"',
+        target + root + ' && python3 "$root/tools/sdd_tracker.py" resume --goal "$feature"',
+        target + root + ' && python3 "$root/tools/run_spec_checks.py" "docs/features/$feature/"',
     ])
     provider = f'model_providers.fixture={{name="fixture",base_url="{url}/v1",wire_api="responses"}}'
     subprocess.run(["codex", "exec", "-c", 'model_provider="fixture"', "-c", provider, "-m", "gpt-5.4",
@@ -163,10 +167,11 @@ def test_codex_installed_chain(session, personal):
     assert "parent_complete" in outputs[-1]
     draft = next((project / "docs/state").rglob("*sort.md"))
     confirmed = draft.read_text()
-    assert "Target feature: export\nInputs: notes.txt" in confirmed
+    assert f"Target feature: {confirmed_name}\nInputs: notes.txt" in confirmed
     assert "UNKNOWN: I-1" in confirmed
-    feature = project / "docs/features/export"
-    assert f"{source} UNKNOWN（notes.txt L1）" in (feature / "prd/export-prd.md").read_text()
+    feature = project / "docs/features" / confirmed_name
+    assert list(feature.parent.iterdir()) == [feature]
+    assert f"{source} UNKNOWN（notes.txt L1）" in (feature / f"prd/{confirmed_name}-prd.md").read_text()
     report = next((feature / "raw/review").glob("*.md"))
     assert "Review Report" in report.read_text()
     # Codex workspace-write may protect .git/info/exclude. In that case
