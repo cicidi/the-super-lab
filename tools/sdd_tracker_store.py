@@ -6,6 +6,7 @@ are not completed, comments [(time, text)].
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -85,8 +86,21 @@ def offline() -> Path | None:
 
 
 def who() -> str:
-    """What stands in a claim: the branch and the folder's name, never the full path."""
+    """Display context for claims and handoffs: the branch and the folder's name, never the full path."""
     return f"{git('branch', '--show-current') or 'no-branch'} @ {checkout().name}"
+
+
+def session_alias() -> str:
+    """A stable public alias, independent of the checkout and branch."""
+    for client, key in (("codex", "CODEX_THREAD_ID"), ("claude", "CLAUDE_CODE_SESSION_ID"), ("sdd", "SDD_SESSION_ID")):
+        if value := os.environ.get(key, "").strip():
+            return client + "-" + hashlib.sha256(value.encode()).hexdigest()[:16]
+    return ""
+
+
+def owns(claim: str) -> bool:
+    alias = session_alias()
+    return bool(alias and re.match(rf"{alias} \S+ @ .+ \S+$", claim))
 
 
 def code_repo() -> str:

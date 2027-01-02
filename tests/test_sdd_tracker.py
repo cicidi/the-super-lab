@@ -7,7 +7,7 @@ import sys
 import pytest
 from test_sdd_tracker_fakes import ROOT, ago, run, world  # noqa: F401
 
-ME = "work @ code"
+ME = "claude-6a840baf5d8c3ff2 work @ code"
 TICKET = "Do it.\n\nVerify: it works.\n"
 MAP = "phase: Map\nfeature: demo\nlast_action: 2026-12-01 — made\n\n## Destination\n\nThere.\n\n## Decisions so far\n\n<!-- the index -->\n\n## Out of scope\n"
 
@@ -69,7 +69,7 @@ def test_claiming_again_keeps_the_claim(world, run):
 
 
 def test_a_worktree_whose_name_begins_the_same_is_another_one(world, run):
-    n = world.issue("a", "claimed", comments=[(ago(1), f"claimed-by: {ME}-two x"), (ago(1), f"released: {ME}")])
+    n = world.issue("a", "claimed", comments=[(ago(1), "claimed-by: work @ code-two x"), (ago(1), "released: work @ code")])
     assert run("claim", n)[0] == 1
 
 
@@ -197,10 +197,10 @@ def test_what_was_closed_one_way_is_not_said_to_be_closed_the_other_way(world, r
     assert not world.writes()
 
 
-def test_done_says_when_another_session_held_it(world, run):
+def test_done_refuses_another_sessions_claim(world, run):
     n = world.issue("a", "claimed", comments=[(ago(1), "claimed-by: other @ tree x")])
     code, said = run("done", n, "--no-commit", "asked")
-    assert code == 0 and "other @ tree" in said
+    assert code == 1 and "other @ tree" in said and not world.writes()
 
 
 def test_a_file_that_is_missing_or_empty_is_named(world, run):
@@ -489,3 +489,17 @@ def test_it_runs_from_an_installed_copy_on_the_repository_of_the_current_folder(
     assert done.returncode == 2
     done = subprocess.run([sys.executable, "-B", str(ROOT / "tools/sdd_tracker.py"), "claim", n], cwd=world.base, capture_output=True, text=True)
     assert done.returncode == 1 and "git repository" in done.stderr
+
+
+def test_missing_identity_and_legacy_claims_fail_closed(world, run, monkeypatch):
+    monkeypatch.delenv("CLAUDE_CODE_SESSION_ID")
+    free = world.issue("free")
+    legacy = world.issue("legacy", comments=[(ago(1), "claimed-by: work @ code x")])
+    assert "SDD_SESSION_ID" in run("claim", free)[1]
+    assert run("done", legacy, "--no-commit", "test")[0] == 1
+    monkeypatch.setenv("SDD_SESSION_ID", "private-fallback")
+    assert run("claim", legacy)[0] == 1 and not world.writes()
+    assert run("claim", free)[0] == 0
+    assert "private-fallback" not in world.said(free)[0]
+    monkeypatch.delenv("SDD_SESSION_ID")
+    assert run("done", free, "--out-of-scope", "test")[0] == 1

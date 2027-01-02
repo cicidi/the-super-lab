@@ -29,10 +29,14 @@ def named(issue: dict) -> str:
 
 
 def live_claims(issue: dict) -> list[str]:
-    """`<branch> @ <worktree> <time>` of each claim that still counts, the earliest first."""
+    """`<alias> <branch> @ <worktree> <time>` of each claim that still counts, the earliest first."""
     live = []
     for at, text in issue["comments"]:
-        if re.match(r"\s*(?:handed-off|done):", text):
+        if handoff := re.match(r"\s*handed-off:\s*(\S+)", text):
+            # A local file keeps only its newest claim. An older handoff can
+            # share its timestamp to the second, even after a takeover.
+            live = [c for c in live if c[1].partition(' ')[0] != handoff[1]]
+        elif re.match(r"\s*done:", text):
             live = []
         elif gone := re.match(r"\s*released:\s*(.*)", text):
             live = [c for c in live if not f"{c[1]} ".startswith(f"{gone[1].strip()} ")]

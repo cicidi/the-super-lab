@@ -53,7 +53,7 @@ def test_the_form_has_the_facts_filled_in(world, run):
     world.set(world.gh_file, prs=["https://github.com/me/code/pull/7"])
     world.git("remote", "add", "origin", "https://github.com/me/code.git")
     world.issue("the map", "wayfinder:map", body="phase: Converge\nfeature: demo\nlast_action: x\n")
-    world.issue("mine", "claimed", comments=[(ago(2), "claimed-by: work @ code x")])
+    world.issue("mine", "claimed", comments=[(ago(2), "claimed-by: claude-6a840baf5d8c3ff2 work @ code x")])
     world.issue("not mine", "claimed", comments=[(ago(2), "claimed-by: other @ tree x")])
     code, said = run("handoff", "--start")
     assert code == 0
@@ -167,7 +167,7 @@ def test_not_offline_a_tracker_on_github_works_as_before(world, run, line):
     world.git("remote", "add", "origin", "https://github.com/me/code.git")
     world.set(world.gh_file, prs=["https://github.com/me/code/pull/7"])
     world.file("CLAUDE.local.md", f"{line}## Active Feature: demo\n")
-    assert run("claim", n)[0] == 0 and world.said(n)[0].startswith("claimed-by: work @ code")
+    assert run("claim", n)[0] == 0 and world.said(n)[0].startswith("claimed-by: claude-6a840baf5d8c3ff2 work @ code")
     code, said = run("handoff", "--start")
     assert code == 0 and f"#{n}（Note" in said and "pull/7" in _changes(said)
 
@@ -217,7 +217,7 @@ def test_it_is_sent_once_the_claims_are_released_and_the_map_says_so(world, run,
     code, said = run("handoff", "--file", form(f"#{a}（Note: the tests, see #{b}）、#{closed}（Note: x）"))
     assert code == 0 and "On the tracker" in said
     assert len(world.ww("handoffs")) == 1 and world.ww("handoffs")[0].startswith("## Handoff — 2026-12-28")
-    assert re.fullmatch(rf"handed-off: work @ code \S+Z — see #{m}", world.said(a)[0]) and "claimed" in world.issues()[a]["labels"]
+    assert re.fullmatch(rf"handed-off: claude-6a840baf5d8c3ff2 work @ code \S+Z — see #{m}", world.said(a)[0]) and "claimed" in world.issues()[a]["labels"]
     assert not world.said(b) and not world.said(closed)
     body = world.issues()[m]["body"]
     assert re.search(r"(?m)^last_action: \d{4}-\d\d-\d\d — the reader is written$", body) and "## Notes\nlast_action: no\n" in body
@@ -231,7 +231,7 @@ def test_only_the_issues_that_the_line_lists_are_released(world, run, form):
 
 
 def test_a_claim_that_another_session_took_over_stays_its_own(world, run, form):
-    n = world.issue("a", "claimed", comments=[(ago(5), "claimed-by: work @ code x"), (ago(4), "handed-off: work @ code x"), (ago(3), "claimed-by: other @ tree x")])
+    n = world.issue("a", "claimed", comments=[(ago(5), "claimed-by: claude-6a840baf5d8c3ff2 work @ code x"), (ago(4), "handed-off: claude-6a840baf5d8c3ff2 work @ code x"), (ago(3), "claimed-by: other @ tree x")])
     code, said = run("handoff", "--file", form(f"#{n}"))
     assert code == 0 and "other @ tree" in said and len(world.said(n)) == 3
 
@@ -302,7 +302,7 @@ def test_a_local_handoff_releases_the_files_it_lists(world, run, form):
     run("add", "x", "--type", "ticket", "--body-file", str(world.file("b.md", "Do.\n\nVerify: ok\n")))
     run("claim", "TICKET-01")
     assert run("handoff", "--file", form("TICKET-01-x（Note: rest）"))[0] == 0
-    assert re.search(r"handed-off: work @ code \S+Z — see map\n$", (world.local / "issues/TICKET-01-x.md").read_text())
+    assert re.search(r"handed-off: claude-6a840baf5d8c3ff2 work @ code \S+Z — see map\n$", (world.local / "issues/TICKET-01-x.md").read_text())
     assert (world.local / "map.md").read_text().startswith("# demo\n\n## Handoff — 2026-12-28")
     code, said = run("resume")
     assert code == 0 and "the reader is written" in said and "TICKET-01-x" in said
@@ -372,9 +372,37 @@ def test_resume_without_ww_shows_the_newest_handoff_itself(world, run):
     assert "## Handoff — new" in said and "## Handoff — old" not in said
 
 
-def test_the_claim_of_a_folder_that_begins_with_the_same_word_is_not_released(world, run, form, monkeypatch):
+def test_form_cannot_authorize_either_legacy_claim(world, run, form, monkeypatch):
     n = world.issue("theirs", "claimed", comments=[(ago(1), "claimed-by: work @ my a x")])
     mine = world.issue("mine", "claimed", comments=[(ago(1), "claimed-by: work @ my b x")])
     file = world.file("raw/h.md", FORM.format(claimed=f"#{n}, #{mine}").replace("work @ code", "work @ my b"))
     code, said = run("handoff", "--file", str(file))
-    assert code == 0 and "Not released" in said and len(world.said(n)) == 1 and len(world.said(mine)) == 2
+    assert code == 0 and "Not released" in said and len(world.said(n)) == 1 and len(world.said(mine)) == 1
+
+
+@pytest.mark.parametrize("local", [False, True])
+def test_codex_sessions_in_one_checkout(world, run, form, monkeypatch, local):
+    if local:
+        world.use_local()
+        body = world.file("b.md", "Do.\n\nVerify: ok\n")
+        assert run("add", "x", "--type", "ticket", "--body-file", str(body))[0] == 0
+        ticket = listed = "TICKET-01-x"
+    else:
+        world.issue("[demo] feature")
+        ticket = world.issue("x")
+        listed = f"#{ticket}"
+    monkeypatch.setenv("CODEX_THREAD_ID", "private-thread-a")
+    assert run("claim", ticket)[0] == run("claim", ticket)[0] == 0
+    assert listed in run("handoff", "--start")[1]
+    monkeypatch.setenv("CODEX_THREAD_ID", "private-thread-b")
+    code, said = run("claim", ticket)
+    assert code == 1 and "codex-" in said and "private-thread" not in said
+    assert run("done", ticket, "--no-commit", "test")[0] == 1
+    assert "Not released" in run("handoff", "--file", form(listed))[1]
+    assert run("claim", ticket)[0] == 1
+    monkeypatch.setenv("CODEX_THREAD_ID", "private-thread-a")
+    assert "Released for" in run("handoff", "--file", form(listed))[1]
+    monkeypatch.setenv("CODEX_THREAD_ID", "private-thread-b")
+    assert run("claim", ticket)[0] == 0
+    monkeypatch.setenv("CODEX_THREAD_ID", "private-thread-a")
+    assert "Not released" in run("handoff", "--file", form(listed))[1]
